@@ -1,7 +1,7 @@
 /**
- * Agenda: cálculo de horários livres, formatação para WhatsApp e escolha por
+ * Agenda: cálculo de horários livres, formataçêo para WhatsApp e escolha por
  * número. Funções PURAS (sem banco, sem I/O) — a lista de ocupados vem da
- * função SQL public.horarios_ocupados (0005_v2_rls_funcoes.sql).
+ * funçêo SQL public.horarios_ocupados (0005_v2_rls_funcoes.sql).
  *
  * Regras (PLANO §7.2 "Agendar → oferece slots livres da agenda"):
  *   * nunca oferece horário no passado;
@@ -35,7 +35,7 @@ export interface EntradaSlots {
   duracao_min: number;
   ocupados: HorarioOcupado[];
   config: ConfigAgenda;
-  /** "Agora" — slots anteriores a este instante não são oferecidos. */
+  /** "Agora" — slots anteriores a este instante nêo sêo oferecidos. */
   agora?: Date;
   /** Máximo de slots retornados (default 20). */
   limite?: number;
@@ -180,8 +180,8 @@ export function formatarSlots(slots: SlotDisponivel[]): string {
 }
 
 /**
- * Resolve a resposta do familiar ("2", " 2 ", "opção 2") no slot escolhido.
- * Devolve null quando não for um número válido da lista.
+ * Resolve a resposta do familiar ("2", " 2 ", "opçêo 2") no slot escolhido.
+ * Devolve null quando nêo for um número válido da lista.
  */
 export function escolherSlot(
   slots: SlotDisponivel[],

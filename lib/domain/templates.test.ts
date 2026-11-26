@@ -70,7 +70,7 @@ describe("renderTemplate", () => {
   });
 });
 
-describe("formatação pt-BR", () => {
+describe("formataçêo pt-BR", () => {
   it("formata reais", () => {
     expect(formatarReais(118000).replace(/ /g, " ")).toBe("R$ 1.180,00");
     expect(formatarReais(null).replace(/ /g, " ")).toBe("R$ 0,00");
@@ -116,7 +116,7 @@ describe("montarRelatorio", () => {
     expect(texto).not.toMatch(/\{[a-z_]+\}/);
   });
 
-  it("usa o template vindo da configuração", () => {
+  it("usa o template vindo da configuraçêo", () => {
     const templates = parseTemplates([
       { chave: "template_relatorio", valor: "R: {acompanhado} / {tipo} / {extras}" },
       { chave: "valor_hora_centavos", valor: "7500" },
@@ -132,7 +132,7 @@ describe("montarRelatorio", () => {
     expect(texto.startsWith("R: Dona Alzira / Consulta médica /")).toBe(true);
   });
 
-  it("cai no template padrão quando a configuração está vazia", () => {
+  it("cai no template padrêo quando a configuraçêo está vazia", () => {
     const texto = montarRelatorio(atendimento, acompanhado, cliente, pacote, "");
     expect(texto.split("\n").length).toBe(TEMPLATE_RELATORIO_PADRAO.split("\n").length);
   });

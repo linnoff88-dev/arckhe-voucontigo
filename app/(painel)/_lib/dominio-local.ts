@@ -36,7 +36,7 @@ export interface EntradaHoras {
   minutos_espera: number;
 }
 
-/** Horas cobráveis (regra em lib/domain/horas.ts, espelha a função SQL). */
+/** Horas cobráveis (regra em lib/domain/horas.ts, espelha a funçêo SQL). */
 export function calcularHorasAtendimento(
   entrada: EntradaHoras,
   cfg: ConfigNumerica = CONFIG_PADRAO,

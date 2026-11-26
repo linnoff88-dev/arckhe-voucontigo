@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-/** Só dígitos; devolve null quando não parece um telefone. */
+/** Só dígitos; devolve null quando nêo parece um telefone. */
 function normalizarWhatsApp(valor: unknown): string | null {
   if (typeof valor !== "string") return null;
   const digitos = valor.replace(/\D/g, "");
@@ -10,7 +10,7 @@ function normalizarWhatsApp(valor: unknown): string | null {
 }
 
 /**
- * Callback do link mágico do familiar: troca o code por sessão, tenta vincular
+ * Callback do link mágico do familiar: troca o code por sessêo, tenta vincular
  * o auth.user ao cliente (RPC de service role) e manda para /minha-conta.
  */
 export async function GET(request: NextRequest) {
@@ -42,10 +42,10 @@ export async function GET(request: NextRequest) {
       p_whatsapp: whatsapp,
     });
   } catch {
-    // RPC ainda não publicada: segue para a verificação abaixo.
+    // RPC ainda nêo publicada: segue para a verificaçêo abaixo.
   }
 
-  // Verificação independente do retorno da RPC.
+  // Verificaçêo independente do retorno da RPC.
   let vinculado = false;
   try {
     const admin = createAdminClient();

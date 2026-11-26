@@ -78,7 +78,7 @@ export default function FormPacote({
           label="Válido até"
           required
           defaultValue={validoAte}
-          dica="Padrão: 30 dias."
+          dica="Padrêo: 30 dias."
         />
       </div>
 

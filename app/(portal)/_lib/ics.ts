@@ -1,6 +1,6 @@
 /**
- * Geração de VCALENDAR (RFC 5545) para os atendimentos futuros do cliente.
- * Função PURA — sem next/*, sem banco. Testada em ics.test.ts.
+ * Geraçêo de VCALENDAR (RFC 5545) para os atendimentos futuros do cliente.
+ * Funçêo PURA — sem next/*, sem banco. Testada em ics.test.ts.
  */
 
 import { FUSO } from "./datas";
@@ -25,7 +25,7 @@ export function escaparTextoICS(valor: string): string {
     .replace(/\r?\n/g, "\\n");
 }
 
-/** Dobra linhas com mais de 75 octetos (continuação com espaço). */
+/** Dobra linhas com mais de 75 octetos (continuaçêo com espaço). */
 export function dobrarLinha(linha: string): string {
   const bytes = Buffer.from(linha, "utf8");
   if (bytes.length <= 75) return linha;
@@ -34,11 +34,11 @@ export function dobrarLinha(linha: string): string {
   let limite = 75;
   while (inicio < bytes.length) {
     let fim = Math.min(inicio + limite, bytes.length);
-    // não cortar no meio de um caractere multibyte
+    // nêo cortar no meio de um caractere multibyte
     while (fim > inicio && fim < bytes.length && (bytes[fim] & 0xc0) === 0x80) fim -= 1;
     partes.push(bytes.subarray(inicio, fim).toString("utf8"));
     inicio = fim;
-    limite = 74; // linhas de continuação começam com um espaço
+    limite = 74; // linhas de continuaçêo começam com um espaço
   }
   return partes[0] + partes.slice(1).map((p) => `\r\n ${p}`).join("");
 }

@@ -14,9 +14,9 @@ export interface ConfiguracaoNegocio {
   minimo_horas_avulso: number;
   /** Raio de atendimento em km a partir da cidade base. */
   raio_km: number;
-  /** Cidade base da operação. */
+  /** Cidade base da operaçêo. */
   cidade_base: string;
-  /** Minutos de espera que NÃO contam como hora cobrável. */
+  /** Minutos de espera que NêO contam como hora cobrável. */
   tolerancia_espera_min: number;
   /** Antecedência (em horas) para cancelar sem taxa. */
   cancelamento_gratis_horas: number;

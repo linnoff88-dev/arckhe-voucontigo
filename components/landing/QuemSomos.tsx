@@ -18,7 +18,7 @@ export function QuemSomos() {
           <p className="mt-4 text-vc-texto/80">
             O Vou Contigo nasceu dentro de uma família, da vontade de resolver
             algo que quase todo mundo vive: alguém que a gente ama precisa sair,
-            e não dá para estar em dois lugares ao mesmo tempo.
+            e nêo dá para estar em dois lugares ao mesmo tempo.
           </p>
           <p className="mt-4 text-vc-texto/80">
             Quem acompanha é sempre a mesma pessoa de confiança, apresentada a
@@ -27,7 +27,7 @@ export function QuemSomos() {
             volta — e depois conta para você como foi.
           </p>
           <p className="mt-4 font-serif text-lg italic text-vc-marrom">
-            A gente não substitui a família. A gente fica junto quando ela não
+            A gente nêo substitui a família. A gente fica junto quando ela nêo
             pode.
           </p>
         </div>

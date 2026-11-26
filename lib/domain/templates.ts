@@ -1,5 +1,5 @@
 /**
- * Templates de WhatsApp (PLANO §6.2) — substituição de placeholders `{chave}`
+ * Templates de WhatsApp (PLANO §6.2) — substituiçêo de placeholders `{chave}`
  * e montagem do relatório pós-atendimento. Funções puras.
  */
 
@@ -12,10 +12,10 @@ import { calcularExtras, horasRestantes } from "./horas";
 
 export type VariaveisTemplate = Record<string, string | number | null | undefined>;
 
-/** Placeholder não preenchido fica visível para a gestora corrigir antes de enviar. */
+/** Placeholder nêo preenchido fica visível para a gestora corrigir antes de enviar. */
 const NAO_PREENCHIDO = (chave: string) => `{${chave}}`;
 
-/** Substitui `{chave}` pelo valor correspondente. Chaves ausentes ficam como estão. */
+/** Substitui `{chave}` pelo valor correspondente. Chaves ausentes ficam como estêo. */
 export function renderTemplate(template: string, vars: VariaveisTemplate): string {
   if (!template) return "";
   return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (_todo, chave: string) => {
@@ -79,7 +79,7 @@ export function formatarHoras(horas: number | null | undefined): string {
   return minutos === 0 ? `${inteiras}h` : `${inteiras}h${String(minutos).padStart(2, "0")}`;
 }
 
-/** Descrição dos extras para o relatório: "estacionamento R$ 12,00 · pedágio R$ 8,00". */
+/** Descriçêo dos extras para o relatório: "estacionamento R$ 12,00 · pedágio R$ 8,00". */
 export function descreverExtras(atendimento: Parameters<typeof calcularExtras>[0]): string {
   const e = calcularExtras(atendimento);
   if (e.vazio) return "nenhum";
@@ -90,7 +90,7 @@ export function descreverExtras(atendimento: Parameters<typeof calcularExtras>[0
   return `${partes.join(" · ")} (total ${formatarReais(e.total_centavos)})`;
 }
 
-/** Variáveis padrão disponíveis a qualquer template de atendimento. */
+/** Variáveis padrêo disponíveis a qualquer template de atendimento. */
 export function variaveisAtendimento(
   atendimento: Atendimento,
   acompanhado: Pick<Acompanhado, "nome" | "apelido">,
@@ -121,8 +121,8 @@ export function variaveisAtendimento(
 
 /**
  * Monta o texto do relatório pós-atendimento (PLANO §6.2).
- * `template` é o valor da configuração `template_relatorio`; quando ausente,
- * usa o modelo padrão embutido.
+ * `template` é o valor da configuraçêo `template_relatorio`; quando ausente,
+ * usa o modelo padrêo embutido.
  */
 export const TEMPLATE_RELATORIO_PADRAO = [
   "*Relatório — {acompanhado} · {dia}*",
@@ -146,7 +146,7 @@ export function montarRelatorio(
 
   let texto = renderTemplate(modelo, vars);
 
-  // Sem pacote não existe saldo: remove a linha inteira em vez de deixar "{horas_restantes}h".
+  // Sem pacote nêo existe saldo: remove a linha inteira em vez de deixar "{horas_restantes}h".
   if (!pacote) {
     texto = texto
       .split("\n")

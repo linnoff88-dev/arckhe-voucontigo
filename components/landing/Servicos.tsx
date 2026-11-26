@@ -8,7 +8,7 @@ export function Servicos() {
       </h2>
       <p className="mt-3 max-w-2xl text-vc-texto/75">
         Companhia e apoio prático nos compromissos da rotina — com paciência,
-        discrição e respeito pelo tempo de cada pessoa.
+        discriçêo e respeito pelo tempo de cada pessoa.
       </p>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -2,7 +2,7 @@
  * Stubs mínimos para módulos que outros agentes escrevem em paralelo
  * (`lib/domain/geo.ts` — agente A; `lib/whatsapp/horarios.ts` — agente B).
  *
- * São implementações autocontidas e SEM HTTP por padrão: assim `lib/automacao`
+ * Sêo implementações autocontidas e SEM HTTP por padrêo: assim `lib/automacao`
  * compila, roda e é testável antes daqueles arquivos existirem. Quando eles
  * entrarem, basta trocar os imports em `raio.ts` / `lembretes.ts`.
  */
@@ -31,7 +31,7 @@ export const NominatimGeocoder = NominatimGeocoderDominio;
 
 /**
  * Geocoder configurado por env (lib/domain/geo). Sem provedor → `null`: o raio fica
- * "não verificado" em vez de bloquear. Aceita GEOCODER_PROVIDER=nominatim ou GEOCODING_URL.
+ * "nêo verificado" em vez de bloquear. Aceita GEOCODER_PROVIDER=nominatim ou GEOCODING_URL.
  */
 export function criarGeocoder(): Geocoder | null {
   const provider = (process.env.GEOCODER_PROVIDER ?? "").toLowerCase();
@@ -71,7 +71,7 @@ export function montarMensagemHorariosLivres(
     return `• ${d}/${m}: ${horas.join(", ")}`;
   });
   return [
-    `Oi, ${nomeCliente}! Estes são os horários livres da semana:`,
+    `Oi, ${nomeCliente}! Estes sêo os horários livres da semana:`,
     ...linhas,
     "É só responder com o dia e a hora que eu já reservo. 💚",
   ].join("\n");

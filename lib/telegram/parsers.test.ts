@@ -23,14 +23,14 @@ describe("parseAgendar", () => {
     });
   });
 
-  it("mantém o ano corrente quando a data ainda não passou", () => {
+  it("mantém o ano corrente quando a data ainda nêo passou", () => {
     const r = parseAgendar("/agendar A | B | exame | 25/12 09:00 | 90 | Lab", HOJE);
     expect(r.ok && r.valor.data).toBe("2026-12-25");
   });
 
   it("aceita ano explícito e tipo com acento", () => {
     const r = parseAgendar(
-      "/agendar A | B | farmácia | 01/02/2027 08:05 | 60 | Farmácia São João",
+      "/agendar A | B | farmácia | 01/02/2027 08:05 | 60 | Farmácia Sêo Joêo",
       HOJE,
     );
     expect(r.ok).toBe(true);
@@ -40,7 +40,7 @@ describe("parseAgendar", () => {
     expect(r.valor.hora).toBe("08:05");
   });
 
-  it("aceita 'min' na duração", () => {
+  it("aceita 'min' na duraçêo", () => {
     const r = parseAgendar("/agendar A | B | banco | 20/12 10:00 | 45 min | Caixa", HOJE);
     expect(r.ok && r.valor.duracao_min).toBe(45);
   });
@@ -70,7 +70,7 @@ describe("parseAgendar", () => {
     );
   });
 
-  it("recusa duração fora da faixa", () => {
+  it("recusa duraçêo fora da faixa", () => {
     expect(parseAgendar("/agendar A | B | banco | 20/12 10:00 | 5 | X", HOJE).ok).toBe(
       false,
     );
@@ -104,7 +104,7 @@ describe("parseFinalizar", () => {
     });
   });
 
-  it("junta o resto como observação", () => {
+  it("junta o resto como observaçêo", () => {
     const r = parseFinalizar(`${base} dona ana bem disposta, sem intercorrências`);
     expect(r.ok && r.valor.observacoes_internas).toBe(
       "dona ana bem disposta, sem intercorrências",
@@ -154,7 +154,7 @@ describe("parseIdEResto", () => {
     expect(r.valor).toEqual({ id_curto: "a1b2c3d4", resto: "cliente remarcou" });
   });
 
-  it("aceita menção ao bot e id sem resto", () => {
+  it("aceita mençêo ao bot e id sem resto", () => {
     const r = parseIdEResto("/iniciar@voucontigobot a1b2c3d4", "iniciar");
     expect(r.ok && r.valor.resto).toBeNull();
   });
@@ -213,14 +213,14 @@ describe("montarRelatorio", () => {
     expect(texto).toContain("Relatório — Dona Ana · segunda-feira, 14 de setembro");
     expect(texto).toContain("Consulta médica em Hospital Moinhos");
     expect(texto).toContain("Saímos 13:00 e voltamos 15:00");
-    // Intl usa espaço não-quebrável depois de "R$"
+    // Intl usa espaço nêo-quebrável depois de "R$"
     expect(texto).toMatch(/Extras: .*R\$\s10,50/);
     expect(texto).toContain("Saldo do pacote: 6h");
   });
 
   it("diz 'nenhum' sem extras e omite saldo sem pacote", () => {
     const texto = montarRelatorio({
-      acompanhado: "Seu João",
+      acompanhado: "Seu Joêo",
       data: "2026-09-14",
       tipo: "Mercado",
       destino: "Zaffari",

@@ -1,7 +1,7 @@
 /**
- * Regras de aprovação/recusa de atendimentos `solicitado`.
+ * Regras de aprovaçêo/recusa de atendimentos `solicitado`.
  *
- * Uma única implementação usada por dois pontos de entrada:
+ * Uma única implementaçêo usada por dois pontos de entrada:
  *   - botões inline do Telegram (`lib/telegram/bot.ts`);
  *   - Server Actions do painel (`app/(painel)/_lib/acoes-inbox.ts`).
  *
@@ -18,7 +18,7 @@ export type ResultadoSolicitacao =
   | {
       ok: true;
       atendimento: AtendimentoJoin;
-      /** aprovar: a confirmação automática saiu para o cliente. */
+      /** aprovar: a confirmaçêo automática saiu para o cliente. */
       confirmacao_enviada?: boolean;
       /** recusar: o aviso de recusa saiu para o cliente. */
       aviso_enviado?: boolean;
@@ -37,7 +37,7 @@ export async function buscarAtendimento(
   return (data as unknown as AtendimentoJoin | null) ?? null;
 }
 
-/** Atendimentos aguardando aprovação da gestão, mais antigos primeiro. */
+/** Atendimentos aguardando aprovaçêo da gestêo, mais antigos primeiro. */
 export async function listarSolicitacoesPendentes(
   db: Admin = admin(),
   limite = 20,
@@ -62,18 +62,18 @@ export async function contarSolicitacoesPendentes(
   return count ?? 0;
 }
 
-/** ✅ Aprovar: `solicitado` → `agendado` + confirmação ao cliente. */
+/** ✅ Aprovar: `solicitado` → `agendado` + confirmaçêo ao cliente. */
 export async function aprovarSolicitacao(
   atendimentoId: string,
   opcoes: { canal?: CanalEvento; db?: Admin; por?: string } = {},
 ): Promise<ResultadoSolicitacao> {
   const db = opcoes.db ?? admin();
   const a = await buscarAtendimento(atendimentoId, db);
-  if (!a) return { ok: false, erro: "Solicitação não encontrada." };
+  if (!a) return { ok: false, erro: "Solicitaçêo nêo encontrada." };
   if (a.status !== "solicitado") {
     return {
       ok: false,
-      erro: `Esta solicitação já foi tratada (status ${a.status}).`,
+      erro: `Esta solicitaçêo já foi tratada (status ${a.status}).`,
     };
   }
 
@@ -104,11 +104,11 @@ export async function recusarSolicitacao(
 ): Promise<ResultadoSolicitacao> {
   const db = opcoes.db ?? admin();
   const a = await buscarAtendimento(atendimentoId, db);
-  if (!a) return { ok: false, erro: "Solicitação não encontrada." };
+  if (!a) return { ok: false, erro: "Solicitaçêo nêo encontrada." };
   if (a.status !== "solicitado") {
     return {
       ok: false,
-      erro: `Esta solicitação já foi tratada (status ${a.status}).`,
+      erro: `Esta solicitaçêo já foi tratada (status ${a.status}).`,
     };
   }
 
@@ -136,7 +136,7 @@ export async function recusarSolicitacao(
     avisoEnviado = await enviarMensagemGestao(
       a.cliente.whatsapp,
       [
-        `Oi, ${a.cliente.nome ?? ""}! Infelizmente não conseguimos confirmar o acompanhamento de ${a.data.split("-").reverse().join("/")} às ${a.hora_prevista_inicio.slice(0, 5)}.`,
+        `Oi, ${a.cliente.nome ?? ""}! Infelizmente nêo conseguimos confirmar o acompanhamento de ${a.data.split("-").reverse().join("/")} às ${a.hora_prevista_inicio.slice(0, 5)}.`,
         texto === "recusado" ? "" : `Motivo: ${texto}.`,
         "Quer que a gente procure outro horário? É só responder aqui. 💚",
       ]

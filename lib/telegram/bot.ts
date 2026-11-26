@@ -1,10 +1,10 @@
 /**
- * Instância grammy do bot da gestão.
+ * Instância grammy do bot da gestêo.
  *
  * - Criada preguiçosamente (`getBot()`): nada é construído em tempo de módulo,
- *   para que `next build` não quebre quando TELEGRAM_BOT_TOKEN não existe.
+ *   para que `next build` nêo quebre quando TELEGRAM_BOT_TOKEN nêo existe.
  * - Sem polling. O único ponto de entrada é o webhook em app/api/telegram.
- * - Só responde a chats autorizados (grupo de gestão + perfis/acompanhantes
+ * - Só responde a chats autorizados (grupo de gestêo + perfis/acompanhantes
  *   com telegram_chat_id cadastrado).
  */
 import { Bot } from "grammy";
@@ -45,14 +45,14 @@ export function getBot(): Bot | null {
 
   const bot = new Bot(token);
 
-  // Porteiro: nenhum handler roda para chat não autorizado.
+  // Porteiro: nenhum handler roda para chat nêo autorizado.
   bot.use(async (ctx, next) => {
     if (await guardaAutorizacao(ctx as CtxLike)) return next();
   });
 
   bot.command(["start", "ajuda", "help"], (ctx) => cmdAjuda(ctx as CtxLike));
   bot.command("hoje", (ctx) => cmdAgenda(ctx as CtxLike, "hoje"));
-  bot.command(["amanha", "amanhã"], (ctx) => cmdAgenda(ctx as CtxLike, "amanha"));
+  bot.command(["amanha", "amanhê"], (ctx) => cmdAgenda(ctx as CtxLike, "amanha"));
   bot.command("semana", (ctx) => cmdAgenda(ctx as CtxLike, "semana"));
   bot.command("agendar", (ctx) => cmdAgendar(ctx as CtxLike));
   bot.command("cancelar", (ctx) => cmdCancelar(ctx as CtxLike));

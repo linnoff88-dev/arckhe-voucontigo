@@ -1,6 +1,6 @@
 /**
  * Slots livres — stub LOCAL do portal enquanto lib/domain/agendamento.ts (agente A)
- * não existe. Funções PURAS: sem next/*, sem banco.
+ * nêo existe. Funções PURAS: sem next/*, sem banco.
  * Espelha a assinatura combinada: calcularSlotsLivres / formatarSlots.
  */
 
@@ -88,7 +88,7 @@ export function calcularSlotsLivres(e: EntradaSlots): SlotDisponivel[] {
 
 /** Texto agrupado por dia — usado no e-mail/WhatsApp de horários livres. */
 export function formatarSlots(slots: readonly SlotDisponivel[], duracaoMin?: number): string {
-  if (slots.length === 0) return "Não encontramos horários livres nos próximos dias.";
+  if (slots.length === 0) return "Nêo encontramos horários livres nos próximos dias.";
   const porDia = new Map<string, string[]>();
   for (const s of slots) {
     const lista = porDia.get(s.data) ?? [];

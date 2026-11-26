@@ -18,8 +18,8 @@ export type DadosPix = {
 };
 
 /**
- * Cartão da cobrança PIX gerada no Asaas: QR, copia-e-cola, link e envio.
- * Sem `asaas_id` mostra só o botão "Gerar PIX (Asaas)".
+ * Cartêo da cobrança PIX gerada no Asaas: QR, copia-e-cola, link e envio.
+ * Sem `asaas_id` mostra só o botêo "Gerar PIX (Asaas)".
  */
 export default function CobrancaPix({ pagamento }: { pagamento: DadosPix }) {
   const [aberto, setAberto] = useState(false);

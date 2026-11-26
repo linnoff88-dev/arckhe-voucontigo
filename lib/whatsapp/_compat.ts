@@ -5,7 +5,7 @@
  * tudo passa por aqui, para que mudanças de assinatura no domínio custem um
  * único arquivo. O cálculo de slots é DELEGADO ao domínio; aqui ficam só o
  * adaptador de shape (a RPC `horarios_ocupados` é tolerante) e o que é próprio
- * do bot: duração padrão por tipo, datas no fuso da operação e "amanhã"/"dd/mm".
+ * do bot: duraçêo padrêo por tipo, datas no fuso da operaçêo e "amanhê"/"dd/mm".
  *
  * Funções puras, sem I/O. Fuso fixo America/Sao_Paulo (Vercel roda em UTC).
  */
@@ -29,28 +29,28 @@ export { formatarSlotDominio as formatarSlot };
 
 export const FUSO = "America/Sao_Paulo";
 
-/** Duração padrão em minutos por tipo de atendimento (PLANO §7.2). */
+/** Duraçêo padrêo em minutos por tipo de atendimento (PLANO §7.2). */
 export function duracaoPadrao(tipo: TipoAtendimento | string): number {
   return tipo === "consulta" || tipo === "exame" ? 240 : 120;
 }
 
 // ---------------------------------------------------------------------------
-// Datas no fuso de operação
+// Datas no fuso de operaçêo
 // ---------------------------------------------------------------------------
 
-/** 'YYYY-MM-DD' no fuso da operação. */
+/** 'YYYY-MM-DD' no fuso da operaçêo. */
 export function dataLocal(momento: Date | string = new Date()): ISODate {
   const d = momento instanceof Date ? momento : new Date(momento);
   return d.toLocaleDateString("sv-SE", { timeZone: FUSO });
 }
 
-/** 'HH:MM' no fuso da operação. */
+/** 'HH:MM' no fuso da operaçêo. */
 export function horaLocal(momento: Date | string = new Date()): string {
   const d = momento instanceof Date ? momento : new Date(momento);
   return d.toLocaleTimeString("sv-SE", { timeZone: FUSO, hour12: false }).slice(0, 5);
 }
 
-/** Dia da semana (0 = domingo) no fuso da operação, a partir de 'YYYY-MM-DD'. */
+/** Dia da semana (0 = domingo) no fuso da operaçêo, a partir de 'YYYY-MM-DD'. */
 export function diaDaSemana(data: ISODate): number {
   return new Date(`${data}T12:00:00Z`).getUTCDay();
 }
@@ -67,8 +67,8 @@ export function interpretarData(texto: string, hoje: ISODate): ISODate | null {
   const limpo = (texto ?? "").trim().toLowerCase();
   if (limpo === "" ) return null;
   if (limpo === "hoje") return hoje;
-  if (limpo === "amanha" || limpo === "amanhã") return somarDias(hoje, 1);
-  if (limpo === "depois de amanha" || limpo === "depois de amanhã") return somarDias(hoje, 2);
+  if (limpo === "amanha" || limpo === "amanhê") return somarDias(hoje, 1);
+  if (limpo === "depois de amanha" || limpo === "depois de amanhê") return somarDias(hoje, 2);
 
   const iso = limpo.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (iso) return limpo;
@@ -88,7 +88,7 @@ export function interpretarData(texto: string, hoje: ISODate): ISODate | null {
 }
 
 // ---------------------------------------------------------------------------
-// Configuração de agenda (chaves v2 da tabela `configuracao`)
+// Configuraçêo de agenda (chaves v2 da tabela `configuracao`)
 // ---------------------------------------------------------------------------
 
 export function parseConfigAgenda(fonte: FonteConfiguracao | null | undefined): ConfigAgenda {
@@ -116,7 +116,7 @@ export function parseConfigAgenda(fonte: FonteConfiguracao | null | undefined): 
 export interface Ocupado {
   data: ISODate;
   /** `horarios_ocupados` (0005) devolve `hora_inicio` + `duracao_min`. Os demais
-   *  nomes são tolerância a outras fontes (agenda do painel, .ics). */
+   *  nomes sêo tolerância a outras fontes (agenda do painel, .ics). */
   hora_inicio?: string | null;
   hora_fim?: string | null;
   hora?: string | null;
@@ -151,7 +151,7 @@ export interface EntradaSlots {
   duracao_min: number;
   config: ConfigAgenda;
   ocupados: Ocupado[];
-  /** Momento atual — slots no passado são descartados. */
+  /** Momento atual — slots no passado sêo descartados. */
   agora: Date | string;
   /** Máximo de slots devolvidos (default 8). */
   limite?: number;

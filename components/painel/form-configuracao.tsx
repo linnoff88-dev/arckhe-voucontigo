@@ -37,7 +37,7 @@ export const GRUPOS: { titulo: string; campos: CampoCfg[] }[] = [
       {
         chave: "tolerancia_espera_min",
         rotulo: "Tolerância de espera (min)",
-        dica: "Minutos de espera que NÃO contam como hora.",
+        dica: "Minutos de espera que NêO contam como hora.",
         tipo: "numero",
       },
       {
@@ -68,7 +68,7 @@ export const GRUPOS: { titulo: string; campos: CampoCfg[] }[] = [
       },
       {
         chave: "telegram_chat_gestao",
-        rotulo: "Chat ID do grupo de gestão (Telegram)",
+        rotulo: "Chat ID do grupo de gestêo (Telegram)",
       },
     ],
   },
@@ -76,7 +76,7 @@ export const GRUPOS: { titulo: string; campos: CampoCfg[] }[] = [
     titulo: "Templates de WhatsApp",
     campos: [
       { chave: "template_resposta_lead", rotulo: "Resposta a lead", tipo: "area" },
-      { chave: "template_confirmacao", rotulo: "Confirmação", tipo: "area" },
+      { chave: "template_confirmacao", rotulo: "Confirmaçêo", tipo: "area" },
       { chave: "template_lembrete_d1", rotulo: "Lembrete D-1", tipo: "area" },
       { chave: "template_lembrete_2h", rotulo: "Lembrete 2h antes", tipo: "area" },
       { chave: "template_relatorio", rotulo: "Relatório", tipo: "area" },

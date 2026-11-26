@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { CanalEvento, Perfil } from "@/lib/domain/types";
 import { configNumerica, type ConfigNumerica } from "./dominio-local";
 
-/** Usuário logado + perfil. Redireciona para /login se não houver sessão. */
+/** Usuário logado + perfil. Redireciona para /login se nêo houver sessêo. */
 export async function exigirPerfil(): Promise<{
   perfil: Perfil;
   email: string | null;
@@ -20,7 +20,7 @@ export async function exigirPerfil(): Promise<{
     .eq("id", user.id)
     .maybeSingle();
 
-  // Sem linha em `perfil` = não é equipe (ex.: familiar logado pelo portal). Não sintetizar papel.
+  // Sem linha em `perfil` = nêo é equipe (ex.: familiar logado pelo portal). Nêo sintetizar papel.
   if (!data) redirect("/login?erro=sem_acesso");
   const perfil = data as Perfil;
 
@@ -53,7 +53,7 @@ export async function lerConfigNumerica(): Promise<{
   return { bruta, num: configNumerica(bruta) };
 }
 
-/** Registra um evento de auditoria. Nunca lança — auditoria não pode quebrar o fluxo. */
+/** Registra um evento de auditoria. Nunca lança — auditoria nêo pode quebrar o fluxo. */
 export async function registrarEvento(params: {
   tipo: string;
   atendimento_id?: string | null;

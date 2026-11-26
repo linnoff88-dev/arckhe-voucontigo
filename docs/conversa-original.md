@@ -4,17 +4,17 @@
 
 **Usuária:**
 
-> Quero criar um negócio para ser o braço direito de idosos, acompanhar no mercado, médico, levar, buscar. Minha irmã vai ser a que vai fazer o trabalho. Eu preciso criar identidade, nome e conteúdos de venda.
+> Quero criar um negócio para ser o braço direito de idosos, acompanhar no mercado, médico, levar, buscar. Minha irmê vai ser a que vai fazer o trabalho. Eu preciso criar identidade, nome e conteúdos de venda.
 
 **Assistente:**
 
-A recomendação inicial foi posicionar o negócio não como “cuidadora de idosos”, mas como um **serviço de acompanhamento e apoio à rotina**, ampliando o público e valorizando o trabalho.
+A recomendaçêo inicial foi posicionar o negócio nêo como “cuidadora de idosos”, mas como um **serviço de acompanhamento e apoio à rotina**, ampliando o público e valorizando o trabalho.
 
 ### Proposta central
 
-**“Quando a família não pode estar presente, nós estamos.”**
+**“Quando a família nêo pode estar presente, nós estamos.”**
 
-O serviço pode atender filhos e familiares que trabalham, moram longe ou simplesmente precisam de alguém de confiança para acompanhar pai, mãe, avó ou avô em tarefas do dia a dia.
+O serviço pode atender filhos e familiares que trabalham, moram longe ou simplesmente precisam de alguém de confiança para acompanhar pai, mêe, avó ou avô em tarefas do dia a dia.
 
 ### Possíveis serviços
 
@@ -24,22 +24,22 @@ O serviço pode atender filhos e familiares que trabalham, moram longe ou simple
 - Acompanhamento em passeios e atividades
 - Resolver pequenas demandas da rotina
 - Retirada de medicamentos, documentos ou encomendas
-- Acompanhamento em salão, fisioterapia, igreja, eventos etc.
+- Acompanhamento em salêo, fisioterapia, igreja, eventos etc.
 - Companhia em momentos em que a família precisa se ausentar
 - Relatório pelo WhatsApp para o familiar após o acompanhamento
 - Planos recorrentes semanais ou mensais
 
-Foi destacado que a comunicação deveria evitar prometer cuidados médicos, administração de medicamentos, enfermagem ou procedimentos de saúde, a menos que haja formação e habilitação para isso.
+Foi destacado que a comunicaçêo deveria evitar prometer cuidados médicos, administraçêo de medicamentos, enfermagem ou procedimentos de saúde, a menos que haja formaçêo e habilitaçêo para isso.
 
 ### Posicionamento
 
-A orientação foi não vender apenas “alguém para levar o idoso ao médico”, mas:
+A orientaçêo foi nêo vender apenas “alguém para levar o idoso ao médico”, mas:
 
 **Tranquilidade para os filhos + autonomia para os pais.**
 
-Exemplo de comunicação:
+Exemplo de comunicaçêo:
 
-> Sua mãe precisa ir ao médico e você não consegue sair do trabalho?  
+> Sua mêe precisa ir ao médico e você nêo consegue sair do trabalho?  
 > Seu pai precisa fazer compras, ir ao banco ou resolver algo na cidade?  
 > Nós acompanhamos, esperamos, ajudamos durante o compromisso e mantemos você informado.
 
@@ -76,7 +76,7 @@ Os três favoritos apresentados inicialmente foram:
 
 **Assistente:**
 
-A sugestão foi **Sempre Perto**, por transmitir presença, segurança e companhia.
+A sugestêo foi **Sempre Perto**, por transmitir presença, segurança e companhia.
 
 Sugestões de uso:
 
@@ -85,7 +85,7 @@ Sugestões de uso:
 
 Frase de marca:
 
-**Quando você não puder estar, a gente está por perto.**
+**Quando você nêo puder estar, a gente está por perto.**
 
 Também foi sugerido evitar nomes com “idoso”, “terceira idade”, “cuidador” ou “geriátrico”, para preservar a ideia de autonomia.
 
@@ -111,12 +111,12 @@ Foi criada uma primeira proposta visual com:
 
 **Usuária:**
 
-> Crie outra opção.
+> Crie outra opçêo.
 
-Foi criada uma nova opção com:
+Foi criada uma nova opçêo com:
 
 - Pessoas caminhando juntas
-- Um caminho em forma de coração
+- Um caminho em forma de coraçêo
 - Paleta em verde, terracota e bege
 - Texto:
   - **VouContigo**
@@ -129,12 +129,12 @@ Foi criada uma nova opção com:
 
 **Usuária:**
 
-> Não gostei. Quero algo mais simples, que transmita a ideia mas não tenha desenho de pessoas.
+> Nêo gostei. Quero algo mais simples, que transmita a ideia mas nêo tenha desenho de pessoas.
 
 Foi criada uma proposta mais minimalista, com:
 
 - Nome **VouContigo**
-- Símbolo abstrato em forma de coração/laço
+- Símbolo abstrato em forma de coraçêo/laço
 - Sem figuras humanas
 - Texto:
   - **Acompanhamento e apoio para o seu dia a dia**
@@ -166,13 +166,13 @@ Foi criada uma proposta com:
 
 A usuária reenviou a primeira proposta de logo e pediu:
 
-> Vamos fazer uma logo como essa, mas que não pareça nem mulher nem homem que seja acompanhado.
+> Vamos fazer uma logo como essa, mas que nêo pareça nem mulher nem homem que seja acompanhado.
 
 Foi criada nova proposta com:
 
 - Dois personagens totalmente abstratos e neutros
 - Sem traços de gênero
-- Forma de abraço/coração
+- Forma de abraço/coraçêo
 - Nome **VouContigo**
 - Texto:
   - **Acompanhamento e apoio para o seu dia a dia**
@@ -182,15 +182,15 @@ Foi criada nova proposta com:
 
 # Estrutura comercial do Vou Contigo
 
-## 9. Cobrança e divulgação
+## 9. Cobrança e divulgaçêo
 
 **Usuária:**
 
-> Agora vamos trabalhar na questão de cobrança e divulgação do serviço.
+> Agora vamos trabalhar na questêo de cobrança e divulgaçêo do serviço.
 
 **Assistente:**
 
-Foi recomendado não cobrar o serviço como “corrida” ou “favor por hora”, mas como um serviço que entrega:
+Foi recomendado nêo cobrar o serviço como “corrida” ou “favor por hora”, mas como um serviço que entrega:
 
 - presença;
 - confiança;
@@ -245,7 +245,7 @@ Para famílias que precisam de apoio recorrente.
 
 ### Tabela de valores sugeridos
 
-| Serviço | Sugestão inicial |
+| Serviço | Sugestêo inicial |
 |---|---:|
 | 2 horas | R$ 150 |
 | 4 horas | R$ 280 |
@@ -253,7 +253,7 @@ Para famílias que precisam de apoio recorrente.
 | 12 horas mensais | R$ 750 |
 | 20 horas mensais | R$ 1.180 |
 
-Esses valores foram tratados como **preço de validação**, a ser revisado depois de aproximadamente 10 a 20 atendimentos.
+Esses valores foram tratados como **preço de validaçêo**, a ser revisado depois de aproximadamente 10 a 20 atendimentos.
 
 A ideia é observar:
 
@@ -263,22 +263,22 @@ A ideia é observar:
 - combustível;
 - desgaste operacional;
 - procura pelos pacotes;
-- percepção de valor dos clientes.
+- percepçêo de valor dos clientes.
 
 ---
 
-# Divulgação
+# Divulgaçêo
 
 ## Posicionamento principal
 
-Evitar começar a comunicação falando em preço.
+Evitar começar a comunicaçêo falando em preço.
 
-Começar pela situação que a família vive.
+Começar pela situaçêo que a família vive.
 
 Exemplo:
 
-> Sua mãe precisa ir ao médico, mas você não consegue sair do trabalho?  
-> Seu pai precisa resolver coisas na rua, mas você prefere que ele não vá sozinho?  
+> Sua mêe precisa ir ao médico, mas você nêo consegue sair do trabalho?  
+> Seu pai precisa resolver coisas na rua, mas você prefere que ele nêo vá sozinho?  
 >
 > O **Vou Contigo** acompanha em consultas, exames, mercado, farmácia e compromissos do dia a dia.  
 >
@@ -287,18 +287,18 @@ Exemplo:
 
 Outro exemplo:
 
-> Você não precisa estar em dois lugares ao mesmo tempo.  
+> Você nêo precisa estar em dois lugares ao mesmo tempo.  
 >
-> Quando sua mãe, seu pai ou alguém da família precisar de companhia para uma consulta, compra ou compromisso, o **Vou Contigo** pode estar ao lado.  
+> Quando sua mêe, seu pai ou alguém da família precisar de companhia para uma consulta, compra ou compromisso, o **Vou Contigo** pode estar ao lado.  
 >
 > Acompanhamos. Esperamos. Levamos e buscamos.  
 > E mantemos a família informada.
 
-### Canais prioritários de divulgação
+### Canais prioritários de divulgaçêo
 
 - Instagram
 - WhatsApp
-- Indicação local
+- Indicaçêo local
 - Clínicas
 - Fisioterapeutas
 - Laboratórios
@@ -307,7 +307,7 @@ Outro exemplo:
 - Grupos de bairro
 - Familiares de pessoas mais velhas
 
-Foi destacado que a indicação local pode ser um dos canais mais fortes no início.
+Foi destacado que a indicaçêo local pode ser um dos canais mais fortes no início.
 
 ---
 
@@ -336,10 +336,10 @@ Foi criado um PDF com:
 - tabela de valores sugeridos;
 - planos Essencial, Consulta e Frequente;
 - regras comerciais;
-- custos extras e limites de atuação;
+- custos extras e limites de atuaçêo;
 - posicionamento da marca;
 - exemplo de anúncio;
-- canais prioritários de divulgação.
+- canais prioritários de divulgaçêo.
 
 Arquivo gerado anteriormente:
 
@@ -356,10 +356,10 @@ Como continuidade do projeto, foram sugeridos:
 - Criar política de espera
 - Criar política de cancelamento
 - Criar mensagem de WhatsApp
-- Criar os primeiros 10 conteúdos de divulgação
+- Criar os primeiros 10 conteúdos de divulgaçêo
 - Estruturar pacotes recorrentes
 - Validar os preços após os primeiros atendimentos
-- Criar um padrão de atendimento
+- Criar um padrêo de atendimento
 - Futuramente incorporar outras acompanhantes ao negócio
 
 ---
@@ -395,6 +395,6 @@ Filhos, familiares e responsáveis que precisam de alguém de confiança para ac
 
 ## Proposta de valor
 
-Quando a família não puder estar presente, o **Vou Contigo** oferece companhia, apoio e presença em momentos da rotina.
+Quando a família nêo puder estar presente, o **Vou Contigo** oferece companhia, apoio e presença em momentos da rotina.
 
 ---

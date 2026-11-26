@@ -1,5 +1,5 @@
 /**
- * Taxa de cancelamento exibida ao familiar — função PURA (sem next/*, sem banco).
+ * Taxa de cancelamento exibida ao familiar — funçêo PURA (sem next/*, sem banco).
  * Usa calcularTaxaCancelamento / calcularValorAvulso de lib/domain/horas.
  */
 
@@ -33,7 +33,7 @@ export function valorReferenciaCentavos(
 
 export interface TaxaExibida extends ResultadoCancelamento {
   valor_referencia_centavos: number;
-  /** Texto pronto para a tela de confirmação. */
+  /** Texto pronto para a tela de confirmaçêo. */
   mensagem: string;
 }
 

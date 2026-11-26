@@ -13,7 +13,7 @@ const atendimento: AtendimentoParaTaxa = {
 };
 
 describe("valorReferenciaCentavos", () => {
-  it("cobra a duração prevista pelo valor da hora", () => {
+  it("cobra a duraçêo prevista pelo valor da hora", () => {
     expect(valorReferenciaCentavos(atendimento, config)).toBe(30000);
   });
   it("respeita o mínimo de horas do avulso", () => {
@@ -24,7 +24,7 @@ describe("valorReferenciaCentavos", () => {
     const noPacote = { ...atendimento, pacote_id: "pac-1" };
     expect(valorReferenciaCentavos(noPacote, config, 6500)).toBe(26000);
   });
-  it("cai no avulso se o pacote não tem valor-hora conhecido", () => {
+  it("cai no avulso se o pacote nêo tem valor-hora conhecido", () => {
     const noPacote = { ...atendimento, pacote_id: "pac-1" };
     expect(valorReferenciaCentavos(noPacote, config, null)).toBe(30000);
   });
@@ -52,7 +52,7 @@ describe("taxaDeCancelamento", () => {
     expect(r.gratuito).toBe(true);
   });
 
-  it("interpreta data+hora no fuso de São Paulo (não em UTC)", () => {
+  it("interpreta data+hora no fuso de Sêo Paulo (nêo em UTC)", () => {
     // 2026-09-19T14:00Z = 11:00 em SP → faltam 22h → com taxa
     const r = taxaDeCancelamento(atendimento, new Date("2026-09-19T14:00:00Z"), config);
     expect(r.gratuito).toBe(false);
@@ -136,7 +136,7 @@ describe("formatarSlots", () => {
     expect(texto.split("•")).toHaveLength(3);
   });
 
-  it("avisa quando não há horários", () => {
-    expect(formatarSlots([])).toContain("Não encontramos");
+  it("avisa quando nêo há horários", () => {
+    expect(formatarSlots([])).toContain("Nêo encontramos");
   });
 });

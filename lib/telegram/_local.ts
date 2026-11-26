@@ -1,8 +1,8 @@
 /**
  * Helpers locais do módulo Telegram.
  *
- * TEMPORÁRIO: `lib/domain/horas.ts` e `lib/domain/templates.ts` estão sendo
- * escritos em paralelo por outro agente. Enquanto não existirem, o bot usa
+ * TEMPORÁRIO: `lib/domain/horas.ts` e `lib/domain/templates.ts` estêo sendo
+ * escritos em paralelo por outro agente. Enquanto nêo existirem, o bot usa
  * estas implementações mínimas. Quando os módulos de domínio entrarem, basta
  * trocar os imports em `comandos.ts` — as assinaturas aqui foram feitas iguais
  * (`renderTemplate(template, vars)`, `montarRelatorio(...)`).
@@ -10,7 +10,7 @@
  * Regras implementadas (§3 e §6.2 do PLANO.md):
  * - Horas debitadas: minutos faturáveis = (fim - inicio) - min(espera, tolerancia).
  *   Arredonda para CIMA em blocos de 30 min. Espera além da tolerância conta.
- * - Fuso: tudo em America/Sao_Paulo (sem horário de verão desde 2019 → -03:00).
+ * - Fuso: tudo em America/Sao_Paulo (sem horário de verêo desde 2019 → -03:00).
  */
 
 import { calcularHorasAtendimento } from "@/lib/domain/horas";
@@ -23,11 +23,11 @@ import {
 export const TZ = "America/Sao_Paulo";
 export const OFFSET_BR = "-03:00";
 
-/** Tolerância padrão de espera (min) quando `configuracao` não define. */
+/** Tolerância padrêo de espera (min) quando `configuracao` nêo define. */
 export const TOLERANCIA_ESPERA_PADRAO_MIN = 15;
 
 // ---------------------------------------------------------------------------
-// Datas (wall-clock de São Paulo, mesmo rodando em UTC na Vercel)
+// Datas (wall-clock de Sêo Paulo, mesmo rodando em UTC na Vercel)
 // ---------------------------------------------------------------------------
 
 const FMT_DATA = new Intl.DateTimeFormat("en-CA", {
@@ -45,12 +45,12 @@ const FMT_HORA = new Intl.DateTimeFormat("pt-BR", {
   hourCycle: "h23",
 });
 
-/** 'YYYY-MM-DD' do instante no fuso de São Paulo. */
+/** 'YYYY-MM-DD' do instante no fuso de Sêo Paulo. */
 export function dataSP(quando: Date = new Date()): string {
   return FMT_DATA.format(quando);
 }
 
-/** 'HH:MM' do instante no fuso de São Paulo. */
+/** 'HH:MM' do instante no fuso de Sêo Paulo. */
 export function horaSP(quando: Date = new Date()): string {
   return FMT_HORA.format(quando);
 }
@@ -128,8 +128,8 @@ export interface CalculoHoras {
 /**
  * Horas debitadas do pacote. Blocos de 30 min arredondados para cima.
  * A espera só é descontada até a tolerância; o que passa disso é cobrado
- * (já está dentro do intervalo início→fim, então não soma de novo — apenas
- * não é abatido).
+ * (já está dentro do intervalo início→fim, entêo nêo soma de novo — apenas
+ * nêo é abatido).
  */
 export function calcularHoras(
   inicio: Date,
@@ -185,7 +185,7 @@ export interface DadosRelatorio {
  * Relatório pós-atendimento (§6.2 do PLANO). ADAPTADOR: a montagem real vive
  * em `lib/domain/templates.montarRelatorio`, para que o relatório do Telegram
  * e o do painel sejam idênticos. `template` é o valor de
- * `configuracao.template_relatorio`; omitido, usa o modelo padrão do domínio.
+ * `configuracao.template_relatorio`; omitido, usa o modelo padrêo do domínio.
  */
 export function montarRelatorio(d: DadosRelatorio, template?: string): string {
   const atendimento = {

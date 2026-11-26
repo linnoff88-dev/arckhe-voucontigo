@@ -1,6 +1,6 @@
 /**
  * Regra de raio aplicada automaticamente (PLANO §7.2). NUNCA bloqueia:
- * devolve `dentro: null` quando a base não está configurada ou o endereço não
+ * devolve `dentro: null` quando a base nêo está configurada ou o endereço nêo
  * geocodificou — a gestora decide com o aviso na tela.
  */
 
@@ -9,7 +9,7 @@ import { criarRepoSupabase, type RepoAutomacao } from "./repo";
 import { criarGeocoder, distanciaKm, type Coordenada, type Geocoder } from "./_compat";
 
 export interface ResultadoRaio {
-  /** true dentro, false fora, null = não verificado. */
+  /** true dentro, false fora, null = nêo verificado. */
   dentro: boolean | null;
   distancia_km: number | null;
   raio_km: number;
@@ -19,7 +19,7 @@ export interface ResultadoRaio {
 export interface DepsRaio {
   repo?: RepoAutomacao;
   geocoder?: Geocoder | null;
-  /** Permite injetar a configuração já lida (evita segunda ida ao banco). */
+  /** Permite injetar a configuraçêo já lida (evita segunda ida ao banco). */
   config?: Record<string, string>;
 }
 
@@ -56,11 +56,11 @@ export async function verificarRaio(
 /** Frase curta para o painel e para o bot de WhatsApp. */
 export function descreverRaio(r: ResultadoRaio): string {
   if (r.dentro === null) {
-    if (r.motivo === "sem_base") return "Raio não verificado: endereço-base não configurado.";
+    if (r.motivo === "sem_base") return "Raio nêo verificado: endereço-base nêo configurado.";
     if (r.motivo === "endereco_nao_encontrado") {
-      return "Raio não verificado: não consegui localizar esse endereço.";
+      return "Raio nêo verificado: nêo consegui localizar esse endereço.";
     }
-    return "Raio não verificado.";
+    return "Raio nêo verificado.";
   }
   if (r.dentro) return `Dentro do raio (${r.distancia_km} km de ${r.raio_km} km).`;
   return `FORA do raio de atendimento: ${r.distancia_km} km (limite ${r.raio_km} km).`;

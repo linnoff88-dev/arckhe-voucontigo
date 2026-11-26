@@ -1,7 +1,7 @@
 /**
- * Leituras do portal do familiar. TUDO com o cliente de sessão (respeita as
+ * Leituras do portal do familiar. TUDO com o cliente de sessêo (respeita as
  * policies de SELECT do familiar: auth.uid() = cliente.auth_user_id).
- * O admin client entra só onde a RLS do familiar não permite (vincular, eventos).
+ * O admin client entra só onde a RLS do familiar nêo permite (vincular, eventos).
  */
 
 import { redirect } from "next/navigation";
@@ -39,7 +39,7 @@ export interface ContextoFamiliar {
   userEmail: string | null;
 }
 
-/** Garante sessão + cliente vinculado. Sem sessão → /entrar; sem cliente → /entrar/sem-cadastro. */
+/** Garante sessêo + cliente vinculado. Sem sessêo → /entrar; sem cliente → /entrar/sem-cadastro. */
 export async function exigirFamiliar(): Promise<ContextoFamiliar> {
   const supabase = await createClient();
   const {
@@ -62,7 +62,7 @@ export async function exigirFamiliar(): Promise<ContextoFamiliar> {
   };
 }
 
-/** Configuração visível ao familiar (policy parcial) + defaults do domínio. */
+/** Configuraçêo visível ao familiar (policy parcial) + defaults do domínio. */
 export async function lerConfiguracao() {
   const supabase = await createClient();
   const { data } = await supabase.from("configuracao").select("chave, valor");
@@ -228,7 +228,7 @@ export function valorHoraDoPacote(pacotes: PacotePortal[], pacoteId: string | nu
 /**
  * Horários ocupados via RPC `horarios_ocupados(p_de, p_ate)`.
  * Tolerante ao formato: aceita {data, hora, duracao_min} ou {inicio, fim}.
- * Se a RPC ainda não existir, devolve lista vazia + aviso (não quebra a página).
+ * Se a RPC ainda nêo existir, devolve lista vazia + aviso (nêo quebra a página).
  */
 export async function lerOcupados(
   de: string,
@@ -239,7 +239,7 @@ export async function lerOcupados(
   if (error) {
     return {
       ocupados: [],
-      aviso: "Não conseguimos conferir a agenda agora — confirmaremos o horário com você.",
+      aviso: "Nêo conseguimos conferir a agenda agora — confirmaremos o horário com você.",
     };
   }
   const linhas = Array.isArray(data) ? (data as Record<string, unknown>[]) : [];
@@ -285,7 +285,7 @@ export async function registrarEvento(
       .from("evento")
       .insert({ cliente_id: clienteId, atendimento_id: atendimentoId, tipo, canal, payload });
   } catch {
-    // auditoria nunca derruba a ação do familiar
+    // auditoria nunca derruba a açêo do familiar
   }
 }
 

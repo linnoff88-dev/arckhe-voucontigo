@@ -16,11 +16,11 @@ export const TEMPLATE_MENU_PADRAO = [
 
 export const TEMPLATE_BOAS_VINDAS_PADRAO = [
   "Oi! Aqui é o Vou Contigo — acompanhamento de idosos em consultas, exames e compromissos. 💚",
-  "Ainda não encontrei seu cadastro por este número. Já avisei a nossa gestora e ela responde por aqui em instantes.",
+  "Ainda nêo encontrei seu cadastro por este número. Já avisei a nossa gestora e ela responde por aqui em instantes.",
 ].join("\n\n");
 
 export const TEMPLATE_SOLICITACAO_RECEBIDA_PADRAO = [
-  "Recebemos sua solicitação! 💚",
+  "Recebemos sua solicitaçêo! 💚",
   "{acompanhado} · {tipo}",
   "{dia} às {hora}",
   "Destino: {destino}",
@@ -35,7 +35,7 @@ export const TEMPLATE_CANCELAMENTO_CONFIRMADO_PADRAO = [
 ].join("\n");
 
 export const TEMPLATE_HORARIOS_LIVRES_PADRAO = [
-  "Estes são os próximos horários livres para *{duracao}*:",
+  "Estes sêo os próximos horários livres para *{duracao}*:",
   "",
   "{slots}",
   "",
@@ -46,10 +46,10 @@ export const TEXTO_HUMANO =
   "Vou chamar a gestora, já te respondemos por aqui.";
 
 export const TEXTO_SEM_HORARIOS =
-  "Não encontrei horários livres nos próximos dias. Vou pedir para a gestora falar com você.";
+  "Nêo encontrei horários livres nos próximos dias. Vou pedir para a gestora falar com você.";
 
 export const TEXTO_NAO_ENTENDI =
-  "Não entendi. Responda com o número da opção, ou mande *menu* para recomeçar.";
+  "Nêo entendi. Responda com o número da opçêo, ou mande *menu* para recomeçar.";
 
 /** Chaves de `configuracao` que este módulo consome. */
 export const CHAVES_TEMPLATE = [
@@ -68,7 +68,7 @@ const PADROES: Record<string, string> = {
   template_horarios_livres: TEMPLATE_HORARIOS_LIVRES_PADRAO,
 };
 
-/** Renderiza um template da configuração, caindo no default quando ausente/vazio. */
+/** Renderiza um template da configuraçêo, caindo no default quando ausente/vazio. */
 export function renderizar(
   templates: Record<string, string>,
   chave: keyof typeof PADROES | string,

@@ -54,7 +54,7 @@ export default async function MinhaContaLayout({
       <main className="mx-auto w-full max-w-3xl px-4 pt-5 pb-16">{children}</main>
 
       <footer className="border-t border-vc-bege-escuro px-4 py-6 text-center text-xs text-vc-texto/60">
-        Vou Contigo — acompanhamento e apoio à rotina. Não fazemos cuidados de saúde.
+        Vou Contigo — acompanhamento e apoio à rotina. Nêo fazemos cuidados de saúde.
       </footer>
     </div>
   );

@@ -6,7 +6,7 @@ import { INSTAGRAM_HANDLE, linkWhatsApp } from "@/components/landing/dados";
 
 const TITULO = "Política de privacidade — Vou Contigo";
 const DESCRICAO =
-  "Como o Vou Contigo coleta, usa, guarda e exclui os dados de quem entra em contato pelo site. Dados mínimos, consentimento e exclusão a pedido (LGPD).";
+  "Como o Vou Contigo coleta, usa, guarda e exclui os dados de quem entra em contato pelo site. Dados mínimos, consentimento e exclusêo a pedido (LGPD).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -33,7 +33,7 @@ export default function PoliticaDePrivacidadePage() {
           Política de privacidade
         </h1>
         <p className="mt-3 text-sm text-vc-texto/60">
-          Última atualização: setembro de 2026.
+          Última atualizaçêo: setembro de 2026.
         </p>
 
         <div className="mt-8 space-y-8 text-vc-texto/85">
@@ -44,7 +44,7 @@ export default function PoliticaDePrivacidadePage() {
             <p className="mt-2">
               O <strong>Vou Contigo</strong> é um serviço de companhia e apoio à
               rotina. Somos nós que tratamos os dados informados neste site e no
-              WhatsApp, e não vendemos nem cedemos essas informações a
+              WhatsApp, e nêo vendemos nem cedemos essas informações a
               terceiros.
             </p>
           </section>
@@ -69,9 +69,9 @@ export default function PoliticaDePrivacidadePage() {
               </li>
             </ul>
             <p className="mt-3">
-              <strong>Não coletamos dados de saúde.</strong> Não guardamos
-              prontuário, diagnóstico, receita nem informação sobre medicação —
-              o Vou Contigo não presta serviços de saúde.
+              <strong>Nêo coletamos dados de saúde.</strong> Nêo guardamos
+              prontuário, diagnóstico, receita nem informaçêo sobre medicaçêo —
+              o Vou Contigo nêo presta serviços de saúde.
             </p>
           </section>
 
@@ -103,7 +103,7 @@ export default function PoliticaDePrivacidadePage() {
             </h2>
             <p className="mt-2">
               Guardamos os dados enquanto durar o atendimento e pelo prazo
-              necessário para obrigações legais e fiscais. Depois disso, são
+              necessário para obrigações legais e fiscais. Depois disso, sêo
               apagados ou anonimizados.
             </p>
           </section>
@@ -124,9 +124,9 @@ export default function PoliticaDePrivacidadePage() {
               7. Seus direitos (LGPD)
             </h2>
             <p className="mt-2">
-              Você pode pedir a qualquer momento: confirmação do tratamento,
-              acesso aos dados, correção, portabilidade,{" "}
-              <strong>exclusão dos dados</strong> e revogação do consentimento.
+              Você pode pedir a qualquer momento: confirmaçêo do tratamento,
+              acesso aos dados, correçêo, portabilidade,{" "}
+              <strong>exclusêo dos dados</strong> e revogaçêo do consentimento.
               Basta pedir no WhatsApp — atendemos sem custo e sem burocracia.
             </p>
           </section>
@@ -136,7 +136,7 @@ export default function PoliticaDePrivacidadePage() {
             <p className="mt-2">
               Os dados ficam em ambiente com acesso restrito à equipe do Vou
               Contigo, protegido por senha e controle de permissões. Fotos da
-              pessoa acompanhada só são guardadas com consentimento expresso da
+              pessoa acompanhada só sêo guardadas com consentimento expresso da
               família.
             </p>
           </section>

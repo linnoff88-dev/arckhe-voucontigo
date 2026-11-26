@@ -34,7 +34,7 @@ describe("calcularHorasAtendimento", () => {
     ).toBe(1.5);
   });
 
-  it("não arredonda quando já bate o bloco exato", () => {
+  it("nêo arredonda quando já bate o bloco exato", () => {
     expect(
       calcularHorasAtendimento({
         inicio_real: "2026-09-18T10:00:00Z",
@@ -45,7 +45,7 @@ describe("calcularHorasAtendimento", () => {
     ).toBe(2);
   });
 
-  it("espera dentro da tolerância não conta", () => {
+  it("espera dentro da tolerância nêo conta", () => {
     expect(
       calcularHorasAtendimento({
         inicio_real: "2026-09-18T10:00:00Z",
@@ -79,7 +79,7 @@ describe("calcularHorasAtendimento", () => {
     ).toBe(2.5);
   });
 
-  it("fim antes do início não gera horas negativas", () => {
+  it("fim antes do início nêo gera horas negativas", () => {
     expect(
       calcularHorasAtendimento({
         inicio_real: "2026-09-18T12:00:00Z",
@@ -156,7 +156,7 @@ describe("calcularExtras", () => {
     expect(e.vazio).toBe(false);
   });
 
-  it("marca vazio quando não há custo", () => {
+  it("marca vazio quando nêo há custo", () => {
     const e = calcularExtras({
       custo_estacionamento_centavos: null,
       custo_pedagio_centavos: null,

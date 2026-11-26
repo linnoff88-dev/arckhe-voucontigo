@@ -18,7 +18,7 @@ function escaparHtml(texto: string): string {
     .replace(/>/g, "&gt;");
 }
 
-/** Normaliza o WhatsApp para E.164 sem '+' (padrão do domínio: 5551999998888). */
+/** Normaliza o WhatsApp para E.164 sem '+' (padrêo do domínio: 5551999998888). */
 function normalizarWhatsapp(bruto: string): string {
   const digitos = bruto.replace(/\D/g, "");
   if (digitos.length === 10 || digitos.length === 11) return `55${digitos}`;
@@ -78,7 +78,7 @@ export async function solicitarContato(
     return {
       ok: false,
       mensagem:
-        "Não conseguimos registrar agora. Fale com a gente direto no WhatsApp que respondemos na hora.",
+        "Nêo conseguimos registrar agora. Fale com a gente direto no WhatsApp que respondemos na hora.",
       erros: {},
     };
   }

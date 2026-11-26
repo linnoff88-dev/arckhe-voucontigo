@@ -60,7 +60,7 @@ export async function enviarLinkMagico(
     email: parsed.data.email,
     options: { emailRedirectTo: `${origem}/login/callback` },
   });
-  if (error) return { erro: "Não foi possível enviar o link agora." };
+  if (error) return { erro: "Nêo foi possível enviar o link agora." };
 
   return { ok: "Link enviado! Confira a caixa de entrada do seu e-mail." };
 }

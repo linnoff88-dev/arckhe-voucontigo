@@ -134,12 +134,12 @@ export default async function AtendimentoPage({
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-vc-texto/60">Duração prevista</dt>
+              <dt className="text-xs text-vc-texto/60">Duraçêo prevista</dt>
               <dd className="font-semibold">{a.duracao_prevista_min} min</dd>
             </div>
             {a.descricao ? (
               <div className="sm:col-span-2">
-                <dt className="text-xs text-vc-texto/60">Descrição</dt>
+                <dt className="text-xs text-vc-texto/60">Descriçêo</dt>
                 <dd>{a.descricao}</dd>
               </div>
             ) : null}
@@ -168,13 +168,13 @@ export default async function AtendimentoPage({
         {cancelado ? (
           <Card titulo="Cancelamento">
             <p className="text-sm">
-              Motivo: {a.motivo_cancelamento || "não informado"}
+              Motivo: {a.motivo_cancelamento || "nêo informado"}
             </p>
           </Card>
         ) : null}
 
         {!concluido && !cancelado ? (
-          <Card titulo="Execução" className="border-vc-verde/40">
+          <Card titulo="Execuçêo" className="border-vc-verde/40">
             {!emAndamento ? (
               <form action={iniciarAtendimento}>
                 <input type="hidden" name="id" value={a.id} />
@@ -202,7 +202,7 @@ export default async function AtendimentoPage({
               <input type="hidden" name="id" value={a.id} />
               <input type="hidden" name="status" value="nao_compareceu" />
               <Button type="submit" variante="fantasma" tamanho="sm">
-                Marcar como não compareceu
+                Marcar como nêo compareceu
               </Button>
             </form>
           </Card>

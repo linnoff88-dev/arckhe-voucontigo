@@ -24,8 +24,8 @@ export const ITENS_EXTRAS: ItemNav[] = [
 
 /**
  * Contadores de pendência (conversas aguardando humano e solicitações).
- * O layout é Server Component e não repassa props para cá, então buscamos
- * via Server Action, refazendo a cada navegação.
+ * O layout é Server Component e nêo repassa props para cá, entêo buscamos
+ * via Server Action, refazendo a cada navegaçêo.
  */
 function usePendencias(pathname: string) {
   const [pendencias, setPendencias] = useState({ inbox: 0, solicitacoes: 0 });
@@ -87,7 +87,7 @@ export function BarraInferior({ ehGestora }: { ehGestora: boolean }) {
 
   return (
     <nav
-      aria-label="Navegação principal"
+      aria-label="Navegaçêo principal"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-vc-bege-escuro bg-vc-creme/95 backdrop-blur md:hidden"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-6">
@@ -163,7 +163,7 @@ export function Sidebar({
           {nome} · {ehGestora ? "gestora" : "acompanhante"}
         </p>
       </div>
-      <nav aria-label="Navegação lateral" className="flex-1 px-3">
+      <nav aria-label="Navegaçêo lateral" className="flex-1 px-3">
         <ul className="space-y-1">
           {itens.map((item) => {
             const on = ativo(pathname, item.href);

@@ -1,6 +1,6 @@
 /**
  * Acesso a dados usado pelo bot e pelos crons. Sempre com service role
- * (`createAdminClient`) — webhook e cron não têm sessão de usuário.
+ * (`createAdminClient`) — webhook e cron nêo têm sessêo de usuário.
  */
 import { createAdminClient } from "@/lib/supabase/admin";
 import type {
@@ -17,11 +17,11 @@ export function admin(): Admin {
 }
 
 // ---------------------------------------------------------------------------
-// Autorização de chat
+// Autorizaçêo de chat
 // ---------------------------------------------------------------------------
 
 /**
- * Autorizado = grupo de gestão (env TELEGRAM_CHAT_GESTAO ou configuracao
+ * Autorizado = grupo de gestêo (env TELEGRAM_CHAT_GESTAO ou configuracao
  * `telegram_chat_gestao`) OU chat cadastrado em `perfil` / `acompanhante`.
  */
 export async function chatAutorizado(
@@ -61,7 +61,7 @@ export async function chatAutorizado(
 }
 
 // ---------------------------------------------------------------------------
-// Configuração
+// Configuraçêo
 // ---------------------------------------------------------------------------
 
 export async function lerConfig(
@@ -149,8 +149,8 @@ export async function atendimentosEntre(
 }
 
 /**
- * Busca por id curto (8 primeiros chars). PostgREST não aceita `ilike` em
- * coluna uuid, então filtramos em JS sobre uma janela recente e limitada.
+ * Busca por id curto (8 primeiros chars). PostgREST nêo aceita `ilike` em
+ * coluna uuid, entêo filtramos em JS sobre uma janela recente e limitada.
  */
 export async function acharPorIdCurto(
   idCurto: string,

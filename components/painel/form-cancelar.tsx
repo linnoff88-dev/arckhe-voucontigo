@@ -47,7 +47,7 @@ export default function FormCancelar({
 
       <Select id="status-cancelamento" name="status" label="Quem cancelou">
         <option value="cancelado_cliente">Cliente</option>
-        <option value="cancelado_operacao">Operação (nós)</option>
+        <option value="cancelado_operacao">Operaçêo (nós)</option>
       </Select>
 
       <Textarea

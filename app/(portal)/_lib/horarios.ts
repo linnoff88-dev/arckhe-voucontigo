@@ -1,6 +1,6 @@
 /**
  * Mensagem de horários livres — stub LOCAL do portal enquanto
- * lib/whatsapp/horarios.ts (agente B) não existe. Função PURA.
+ * lib/whatsapp/horarios.ts (agente B) nêo existe. Funçêo PURA.
  */
 
 import type { SlotDisponivel } from "@/lib/domain/types";
@@ -13,13 +13,13 @@ export function montarMensagemHorariosLivres(
 ): string {
   const ola = nomeCliente ? `Oi, ${nomeCliente.split(" ")[0]}! ` : "Oi! ";
   return (
-    `${ola}Aqui vão os horários livres do Vou Contigo.\n\n` +
+    `${ola}Aqui vêo os horários livres do Vou Contigo.\n\n` +
     `${formatarSlots(slots, duracaoMin)}\n\n` +
     "Para reservar, responda com o dia e o horário — ou peça pelo portal, em /minha-conta."
   );
 }
 
-/** Versão HTML simples para e-mail. */
+/** Versêo HTML simples para e-mail. */
 export function mensagemParaHtml(texto: string): string {
   const escapado = texto
     .replace(/&/g, "&amp;")

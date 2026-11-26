@@ -4,7 +4,7 @@
  *   from(t).insert(row).select().single()
  *   from(t).update(patch).eq()
  *   rpc(nome, args)
- * Emula a violação de chave única (código 23505) — é assim que a idempotência
+ * Emula a violaçêo de chave única (código 23505) — é assim que a idempotência
  * por `wa_message_id` é testada.
  *
  * Arquivo de TESTE, mas fora de `*.test.ts` para poder ser importado por vários.

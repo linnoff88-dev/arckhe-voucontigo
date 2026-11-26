@@ -39,11 +39,11 @@ describe("dobrarLinha", () => {
 });
 
 describe("carimboLocal", () => {
-  it("formata a hora local e soma a duração", () => {
+  it("formata a hora local e soma a duraçêo", () => {
     expect(carimboLocal("2026-09-20", "09:30")).toBe("20260920T093000");
     expect(carimboLocal("2026-09-20", "09:30", 120)).toBe("20260920T113000");
   });
-  it("vira o dia quando a duração passa da meia-noite", () => {
+  it("vira o dia quando a duraçêo passa da meia-noite", () => {
     expect(carimboLocal("2026-09-20", "23:30", 60)).toBe("20260921T003000");
   });
 });
@@ -67,17 +67,17 @@ describe("gerarICS", () => {
     expect(ics).toContain("DTSTAMP:20260914T120000Z");
   });
 
-  it("gera DTSTART/DTEND com TZID e a duração prevista", () => {
+  it("gera DTSTART/DTEND com TZID e a duraçêo prevista", () => {
     expect(ics).toContain("DTSTART;TZID=America/Sao_Paulo:20260920T093000");
     expect(ics).toContain("DTEND;TZID=America/Sao_Paulo:20260920T113000");
   });
 
-  it("monta o SUMMARY no padrão e escapa a LOCATION", () => {
+  it("monta o SUMMARY no padrêo e escapa a LOCATION", () => {
     expect(ics).toContain("SUMMARY:Vou Contigo — Consulta médica — Dona Alzira");
     expect(ics).toContain("LOCATION:Av. Ipiranga\\, 100\\, sala 5 — Porto Alegre");
   });
 
-  it("omite LOCATION quando não há destino", () => {
+  it("omite LOCATION quando nêo há destino", () => {
     const semDestino = gerarICS([{ ...base, destino: null }], { agora: AGORA });
     expect(semDestino).not.toContain("LOCATION:");
   });
@@ -94,7 +94,7 @@ describe("gerarICS", () => {
     expect(vazio).toContain("END:VCALENDAR");
   });
 
-  it("usa 60 minutos quando a duração é inválida", () => {
+  it("usa 60 minutos quando a duraçêo é inválida", () => {
     const ruim = gerarICS([{ ...base, duracao_min: 0 }], { agora: AGORA });
     expect(ruim).toContain("DTEND;TZID=America/Sao_Paulo:20260920T103000");
   });

@@ -119,7 +119,7 @@ export default function FormAtendimento({
         disabled={!clienteId}
         dica={
           clienteId && acompanhadosDoCliente.length === 0
-            ? "Este cliente ainda não tem acompanhado cadastrado."
+            ? "Este cliente ainda nêo tem acompanhado cadastrado."
             : undefined
         }
       >
@@ -171,7 +171,7 @@ export default function FormAtendimento({
           min={15}
           step={15}
           inputMode="numeric"
-          label="Duração prevista (min)"
+          label="Duraçêo prevista (min)"
           required
           defaultValue={valores.duracao_prevista_min ?? 120}
         />
@@ -204,7 +204,7 @@ export default function FormAtendimento({
       <Textarea
         id="descricao"
         name="descricao"
-        label="Descrição / combinados"
+        label="Descriçêo / combinados"
         rows={3}
         defaultValue={valores.descricao ?? ""}
       />

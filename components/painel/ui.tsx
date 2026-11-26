@@ -338,8 +338,8 @@ export function BadgeStatus({ status }: { status: StatusAtendimento }) {
     concluido: "Concluído",
     relatado: "Relatório enviado",
     cancelado_cliente: "Cancelado (cliente)",
-    cancelado_operacao: "Cancelado (operação)",
-    nao_compareceu: "Não compareceu",
+    cancelado_operacao: "Cancelado (operaçêo)",
+    nao_compareceu: "Nêo compareceu",
   };
   return <Badge className={CORES_STATUS[status]}>{LABEL[status]}</Badge>;
 }

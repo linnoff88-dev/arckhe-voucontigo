@@ -1,17 +1,17 @@
 /**
  * Relatório automático (PLANO §7.2): ao finalizar o atendimento, o sistema
- * monta o texto com `template_relatorio` da configuração (NUNCA layout fixo)
+ * monta o texto com `template_relatorio` da configuraçêo (NUNCA layout fixo)
  * e manda para a família por WhatsApp — e por e-mail quando o cliente tiver.
  *
  * Falhou o envio? O atendimento continua `concluido` (fluxo manual de copiar
- * segue disponível) e a gestão é avisada no Telegram.
+ * segue disponível) e a gestêo é avisada no Telegram.
  */
 
 import { montarRelatorio, TEMPLATE_RELATORIO_PADRAO } from "@/lib/domain/templates";
 import { criarRepoSupabase, type RepoAutomacao } from "./repo";
 import { avisarGestao, enviarAoCliente, escapeHtml, type DepsEnvio } from "./envio";
 
-/** Usado quando a acompanhante não escreveu nada — nunca mandamos `{chave}` à família. */
+/** Usado quando a acompanhante nêo escreveu nada — nunca mandamos `{chave}` à família. */
 export const TEXTO_RELATORIO_PADRAO = "Tudo tranquilo, sem intercorrências.";
 
 export interface DepsAutomacao extends DepsEnvio {
@@ -57,12 +57,12 @@ export async function enviarRelatorioAutomatico(
     template,
   );
 
-  // Placeholder sobrando = template pede um dado que não temos. Não mandamos
-  // "{hora}" para a família: a gestora completa à mão.
+  // Placeholder sobrando = template pede um dado que nêo temos. Nêo mandamos
+  // "{hora}" para a família: a gestora completa à mêo.
   if (PLACEHOLDER.test(texto)) {
     await avisarGestao(
       [
-        "⚠️ <b>Relatório automático não enviado</b>",
+        "⚠️ <b>Relatório automático nêo enviado</b>",
         `Faltam dados no template para <code>${escapeHtml(a.id.slice(0, 8))}</code>.`,
         `<pre>${escapeHtml(texto)}</pre>`,
       ].join("\n"),

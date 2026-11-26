@@ -1,12 +1,12 @@
 /**
- * Callbacks inline de solicitação e comandos v2 — tudo com banco e
+ * Callbacks inline de solicitaçêo e comandos v2 — tudo com banco e
  * integrações mockados. Nenhuma chamada real ao Telegram/WhatsApp.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminClient: () => {
-    throw new Error("não deveria criar cliente real neste teste");
+    throw new Error("nêo deveria criar cliente real neste teste");
   },
 }));
 
@@ -58,7 +58,7 @@ beforeEach(() => {
 });
 
 describe("aprovarSolicitacao", () => {
-  it("muda o status para agendado e chama a confirmação", async () => {
+  it("muda o status para agendado e chama a confirmaçêo", async () => {
     const db = criarDbFake({
       atendimento: { data: [atendimentoSolicitado()], error: null },
       evento: { data: [], error: null },
@@ -73,7 +73,7 @@ describe("aprovarSolicitacao", () => {
     expect(enviarConfirmacaoAgendamento).toHaveBeenCalledWith(ID);
   });
 
-  it("recusa aprovar o que já foi tratado e não chama a confirmação", async () => {
+  it("recusa aprovar o que já foi tratado e nêo chama a confirmaçêo", async () => {
     const db = criarDbFake({
       atendimento: { data: [atendimentoSolicitado("agendado")], error: null },
     });
@@ -85,7 +85,7 @@ describe("aprovarSolicitacao", () => {
 });
 
 describe("recusarSolicitacao", () => {
-  it("cancela pela operação e avisa o cliente no WhatsApp", async () => {
+  it("cancela pela operaçêo e avisa o cliente no WhatsApp", async () => {
     const db = criarDbFake({
       atendimento: { data: [atendimentoSolicitado()], error: null },
       evento: { data: [], error: null },
@@ -154,7 +154,7 @@ describe("callback sol:*", () => {
 });
 
 describe("/responder e /liberar", () => {
-  it("/responder envia pela integração de WhatsApp", async () => {
+  it("/responder envia pela integraçêo de WhatsApp", async () => {
     const db = criarDbFake({ evento: { data: [], error: null } });
     const { ctx, reply } = criarCtxFake({
       texto: "/responder 5551999998888 Oi, já te retorno!",

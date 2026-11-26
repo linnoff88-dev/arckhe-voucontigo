@@ -64,7 +64,7 @@ export default async function ConversaPage({
           </Link>
         </Card>
       ) : (
-        <Card titulo="Ainda não é cliente" className="mb-4">
+        <Card titulo="Ainda nêo é cliente" className="mb-4">
           <ConverterEmCliente conversaId={conversa.id} />
         </Card>
       )}

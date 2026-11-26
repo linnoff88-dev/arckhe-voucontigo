@@ -8,7 +8,7 @@ import { enviarConfirmacaoAgendamento, enviarLembretesD1 } from "./lembretes";
 import { verificarRaio } from "./raio";
 import { FakeGeocoder } from "./_compat";
 
-/** Nada de HTTP: WhatsApp e e-mail são sempre Fakes injetados. */
+/** Nada de HTTP: WhatsApp e e-mail sêo sempre Fakes injetados. */
 let wa: FakeWhatsAppClient;
 let email: FakeEmailClient;
 const notificados: string[] = [];
@@ -67,7 +67,7 @@ function atendimento(over: Partial<AtendimentoCompleto> = {}): AtendimentoComple
 }
 
 describe("enviarRelatorioAutomatico", () => {
-  it("usa o template_relatorio da configuração, envia por WhatsApp + e-mail e grava", async () => {
+  it("usa o template_relatorio da configuraçêo, envia por WhatsApp + e-mail e grava", async () => {
     const repo = criarRepoMemoria({
       configuracao: {
         template_relatorio: "Oi {nome}! Relatório de {acompanhado}: {relatorio_texto}",
@@ -91,7 +91,7 @@ describe("enviarRelatorioAutomatico", () => {
     expect(repo.eventos.map((e) => e.tipo)).toContain("relatorio.enviado");
   });
 
-  it("sem texto da acompanhante usa o texto padrão (nunca manda placeholder)", async () => {
+  it("sem texto da acompanhante usa o texto padrêo (nunca manda placeholder)", async () => {
     const repo = criarRepoMemoria({
       atendimentos: [atendimento({ observacoes_internas: null })],
     });
@@ -101,7 +101,7 @@ describe("enviarRelatorioAutomatico", () => {
     expect(r.texto).not.toMatch(/\{[a-zA-Z0-9_]+\}/);
   });
 
-  it("template com variável desconhecida não vai para a família e avisa a gestão", async () => {
+  it("template com variável desconhecida nêo vai para a família e avisa a gestêo", async () => {
     const repo = criarRepoMemoria({
       configuracao: { template_relatorio: "Oi {nome}, o valor foi {campo_inexistente}." },
       atendimentos: [atendimento()],
@@ -116,7 +116,7 @@ describe("enviarRelatorioAutomatico", () => {
     expect(gravado?.status).toBe("concluido");
   });
 
-  it("falha de envio mantém 'concluido' e notifica a gestão", async () => {
+  it("falha de envio mantém 'concluido' e notifica a gestêo", async () => {
     const repo = criarRepoMemoria({
       atendimentos: [
         atendimento({
@@ -131,7 +131,7 @@ describe("enviarRelatorioAutomatico", () => {
     expect(notificados).toHaveLength(1);
   });
 
-  it("não reenvia relatório já enviado", async () => {
+  it("nêo reenvia relatório já enviado", async () => {
     const repo = criarRepoMemoria({
       atendimentos: [atendimento({ relatorio_enviado_em: "2026-09-18T20:00:00.000Z" })],
     });
@@ -146,16 +146,16 @@ describe("lembretes", () => {
 
   it("envia o D-1 ao cliente com template_lembrete_d1", async () => {
     const repo = criarRepoMemoria({
-      configuracao: { template_lembrete_d1: "Oi {nome}, amanhã {dia} às {hora} com {acompanhado}." },
+      configuracao: { template_lembrete_d1: "Oi {nome}, amanhê {dia} às {hora} com {acompanhado}." },
       atendimentos: [agendado],
     });
     const r = await enviarLembretesD1("2026-09-18", { repo, ...deps() });
     expect(r.enviados).toBe(1);
-    expect(wa.envios[0].texto).toBe("Oi Ana, amanhã 18/09 às 14:00 com dona Maria.");
+    expect(wa.envios[0].texto).toBe("Oi Ana, amanhê 18/09 às 14:00 com dona Maria.");
     expect(repo.eventos.filter((e) => e.tipo === "lembrete_d1")).toHaveLength(1);
   });
 
-  it("não duplica: segunda rodada não reenvia nada", async () => {
+  it("nêo duplica: segunda rodada nêo reenvia nada", async () => {
     const repo = criarRepoMemoria({ atendimentos: [agendado] });
 
     const primeira = await enviarLembretesD1("2026-09-18", { repo, ...deps() });
@@ -168,7 +168,7 @@ describe("lembretes", () => {
     expect(repo.eventos.filter((e) => e.tipo === "lembrete_d1")).toHaveLength(1);
   });
 
-  it("template com chave desconhecida não vira mensagem nem evento", async () => {
+  it("template com chave desconhecida nêo vira mensagem nem evento", async () => {
     const repo = criarRepoMemoria({
       configuracao: { template_lembrete_d1: "Oi {nome}, {chave_que_nao_existe}." },
       atendimentos: [agendado],
@@ -180,7 +180,7 @@ describe("lembretes", () => {
     expect(repo.eventos.filter((e) => e.tipo === "lembrete_d1")).toHaveLength(0);
   });
 
-  it("ignora atendimento ainda 'solicitado' (a gestora não aprovou)", async () => {
+  it("ignora atendimento ainda 'solicitado' (a gestora nêo aprovou)", async () => {
     const repo = criarRepoMemoria({
       atendimentos: [atendimento({ status: "solicitado" })],
     });
@@ -189,7 +189,7 @@ describe("lembretes", () => {
     expect(wa.envios).toHaveLength(0);
   });
 
-  it("confirmação de agendamento só sai uma vez", async () => {
+  it("confirmaçêo de agendamento só sai uma vez", async () => {
     const repo = criarRepoMemoria({
       configuracao: { template_confirmacao: "Confirmado, {nome}: {dia} às {hora}." },
       atendimentos: [agendado],
@@ -205,7 +205,7 @@ describe("lembretes", () => {
 });
 
 describe("verificarRaio", () => {
-  it("sem lat_base/lng_base devolve 'não verificado' (null)", async () => {
+  it("sem lat_base/lng_base devolve 'nêo verificado' (null)", async () => {
     const repo = criarRepoMemoria({ configuracao: { raio_km: "20" } });
     const r = await verificarRaio("Clínica Central, 200", { repo, geocoder: null });
     expect(r.dentro).toBeNull();
@@ -213,7 +213,7 @@ describe("verificarRaio", () => {
     expect(r.motivo).toBe("sem_base");
   });
 
-  it("sem geocoder devolve 'não verificado' mesmo com base", async () => {
+  it("sem geocoder devolve 'nêo verificado' mesmo com base", async () => {
     const repo = criarRepoMemoria({
       configuracao: { lat_base: "-30.0346", lng_base: "-51.2177", raio_km: "20" },
     });

@@ -1,5 +1,5 @@
 /**
- * Autorização de chat — nenhuma chamada real ao Supabase nem ao Telegram.
+ * Autorizaçêo de chat — nenhuma chamada real ao Supabase nem ao Telegram.
  * O client admin é mockado; o "banco" é um objeto em memória.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -52,7 +52,7 @@ beforeEach(() => {
 });
 
 describe("chatAutorizado", () => {
-  it("autoriza o chat de gestão vindo da env", async () => {
+  it("autoriza o chat de gestêo vindo da env", async () => {
     process.env.TELEGRAM_CHAT_GESTAO = "-100999";
     expect(await chatAutorizado(-100999)).toBe(true);
     // atalho: nem consulta o banco
@@ -74,7 +74,7 @@ describe("chatAutorizado", () => {
     expect(await chatAutorizado("777")).toBe(false);
   });
 
-  it("autoriza pelo chat de gestão salvo em configuracao", async () => {
+  it("autoriza pelo chat de gestêo salvo em configuracao", async () => {
     banco.configuracao = [{ chave: "telegram_chat_gestao", valor: "-4242" }];
     expect(await chatAutorizado("-4242")).toBe(true);
   });

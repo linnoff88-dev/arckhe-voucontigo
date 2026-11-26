@@ -50,7 +50,7 @@ export default async function HorariosPage({
       <section className="rounded-3xl border border-vc-bege-escuro bg-white/70 p-5 shadow-sm">
         <h1 className="font-serif text-xl font-bold text-vc-verde">Horários livres</h1>
         <p className="mt-2 text-sm text-vc-texto/75">
-          Escolha a duração e veja os próximos horários disponíveis na agenda.
+          Escolha a duraçêo e veja os próximos horários disponíveis na agenda.
         </p>
 
         <div className="mt-4 flex gap-2">
@@ -73,7 +73,7 @@ export default async function HorariosPage({
 
         {porDia.size === 0 ? (
           <p className="mt-5 text-base text-vc-texto/75">
-            Não encontramos horários livres para essa duração nos próximos dias. Chame no WhatsApp
+            Nêo encontramos horários livres para essa duraçêo nos próximos dias. Chame no WhatsApp
             que a gente procura um encaixe.
           </p>
         ) : (

@@ -4,7 +4,7 @@ import BotaoSair from "@/components/portal/botao-sair";
 import { linkWhatsApp } from "@/components/landing/dados";
 
 export const metadata: Metadata = {
-  title: "Não encontramos seu cadastro — Vou Contigo",
+  title: "Nêo encontramos seu cadastro — Vou Contigo",
   robots: { index: false, follow: false },
 };
 
@@ -13,10 +13,10 @@ export default function SemCadastroPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-10">
       <div className="rounded-3xl border border-vc-bege-escuro bg-white/70 p-6 shadow-sm">
         <p className="font-serif text-2xl font-bold text-vc-verde">
-          Não encontramos o seu cadastro
+          Nêo encontramos o seu cadastro
         </p>
         <p className="mt-3 text-base text-vc-texto/80">
-          O e-mail que você usou ainda não está ligado a uma conta do Vou Contigo. Isso costuma
+          O e-mail que você usou ainda nêo está ligado a uma conta do Vou Contigo. Isso costuma
           acontecer quando o cadastro foi feito com outro e-mail ou só pelo WhatsApp.
         </p>
         <p className="mt-3 text-base text-vc-texto/80">
@@ -25,7 +25,7 @@ export default function SemCadastroPage() {
 
         <a
           href={linkWhatsApp(
-            "Olá! Tentei entrar no portal do Vou Contigo e não encontrou meu cadastro.",
+            "Olá! Tentei entrar no portal do Vou Contigo e nêo encontrou meu cadastro.",
           )}
           target="_blank"
           rel="noopener noreferrer"

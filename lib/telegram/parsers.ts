@@ -65,7 +65,7 @@ export function parseAgendar(
     return {
       ok: false,
       erro:
-        "Formato: /agendar cliente | acompanhado | tipo | dd/mm hh:mm | duração min | destino",
+        "Formato: /agendar cliente | acompanhado | tipo | dd/mm hh:mm | duraçêo min | destino",
     };
   }
 
@@ -73,7 +73,7 @@ export function parseAgendar(
   if (partes.length !== 6) {
     return {
       ok: false,
-      erro: `Esperava 6 campos separados por "|", recebi ${partes.length}.\nFormato: /agendar cliente | acompanhado | tipo | dd/mm hh:mm | duração min | destino`,
+      erro: `Esperava 6 campos separados por "|", recebi ${partes.length}.\nFormato: /agendar cliente | acompanhado | tipo | dd/mm hh:mm | duraçêo min | destino`,
     };
   }
 
@@ -133,7 +133,7 @@ export function parseAgendar(
   if (!Number.isInteger(duracao) || duracao < 15 || duracao > 12 * 60) {
     return {
       ok: false,
-      erro: "Duração deve ser um número inteiro de minutos entre 15 e 720.",
+      erro: "Duraçêo deve ser um número inteiro de minutos entre 15 e 720.",
     };
   }
 
@@ -197,7 +197,7 @@ export function parseFinalizar(texto: string): Resultado<FinalizarParsed> {
   const obs: string[] = [];
 
   for (const token of tokens) {
-    const m = token.match(/^([a-zA-Zçã]+)=(.*)$/);
+    const m = token.match(/^([a-zA-Zçê]+)=(.*)$/);
     const chave = m
       ? ALIAS_CAMPO[
           m[1]

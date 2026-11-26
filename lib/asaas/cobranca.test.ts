@@ -74,7 +74,7 @@ describe("gerarCobrancaPix", () => {
     expect(r.pagamento?.pacote_id).toBe("pac-1");
   });
 
-  it("não cria segunda cobrança Asaas para um pagamento já pendente", async () => {
+  it("nêo cria segunda cobrança Asaas para um pagamento já pendente", async () => {
     const { db, asaas } = ambiente();
     const primeira = await gerarCobrancaPix({
       cliente: CLIENTE,
@@ -99,7 +99,7 @@ describe("gerarCobrancaPix", () => {
     expect(asaas.cobrancas).toHaveLength(1);
   });
 
-  it("atualiza um pagamento manual existente que ainda não tem asaas_id", async () => {
+  it("atualiza um pagamento manual existente que ainda nêo tem asaas_id", async () => {
     const { store, db, asaas } = ambiente();
     store.pagamento.push({
       id: "pag-manual",
@@ -164,7 +164,7 @@ describe("gerarCobrancaPix", () => {
     expect(asaas.cobrancas).toHaveLength(0);
   });
 
-  it("devolve erro quando o pagamento informado não existe", async () => {
+  it("devolve erro quando o pagamento informado nêo existe", async () => {
     const { db, asaas } = ambiente();
     const r = await gerarCobrancaPix({
       cliente: CLIENTE,
@@ -244,7 +244,7 @@ describe("enviarCobranca", () => {
     expect(envio.texto).not.toContain("{");
   });
 
-  it("não quebra quando o cliente não tem e-mail", async () => {
+  it("nêo quebra quando o cliente nêo tem e-mail", async () => {
     const { db, asaas, store } = ambiente();
     store.cliente[0].email = null;
     const p = await cobranca(db, asaas);

@@ -1,7 +1,7 @@
 /**
  * Contrato de domínio do Vou Contigo (v1.0.0 — MVP).
  * Espelha o schema em supabase/migrations. Todos os módulos importam daqui.
- * Regra: NÃO existem campos de medicação, prontuário ou procedimentos de saúde.
+ * Regra: NêO existem campos de medicaçêo, prontuário ou procedimentos de saúde.
  */
 
 export type UUID = string;
@@ -125,7 +125,7 @@ export interface Pacote {
   criado_em: ISODateTime;
 }
 
-/** Campos OBRIGATÓRIOS ao finalizar — base da validação de preço (§3 do PLANO). */
+/** Campos OBRIGATÓRIOS ao finalizar — base da validaçêo de preço (§3 do PLANO). */
 export interface ExecucaoAtendimento {
   inicio_real: ISODateTime;
   fim_real: ISODateTime;
@@ -152,7 +152,7 @@ export interface Atendimento {
   hora_prevista_inicio: string; // 'HH:MM'
   duracao_prevista_min: number;
   status: StatusAtendimento;
-  // execução (null até finalizar)
+  // execuçêo (null até finalizar)
   inicio_real: ISODateTime | null;
   fim_real: ISODateTime | null;
   minutos_espera: number | null;
@@ -206,12 +206,12 @@ export type ChaveConfiguracao =
   | "minimo_horas_avulso" // ex.: "2"
   | "raio_km" // ex.: "20"
   | "cidade_base" // ex.: "Porto Alegre"
-  | "tolerancia_espera_min" // minutos de espera que NÃO contam como hora, ex.: "15"
+  | "tolerancia_espera_min" // minutos de espera que NêO contam como hora, ex.: "15"
   | "cancelamento_gratis_horas" // ex.: "24"
   | "cancelamento_taxa_percentual" // ex.: "50"
   | "chave_pix"
   | "whatsapp_empresa" // E.164 sem '+'
-  | "telegram_chat_gestao" // chat id do grupo de gestão
+  | "telegram_chat_gestao" // chat id do grupo de gestêo
   | "saldo_baixo_horas" // ex.: "2"
   | "template_confirmacao"
   | "template_lembrete_d1"
@@ -257,8 +257,8 @@ export const STATUS_ATENDIMENTO_LABEL: Record<StatusAtendimento, string> = {
   concluido: "Concluído",
   relatado: "Relatório enviado",
   cancelado_cliente: "Cancelado pelo cliente",
-  cancelado_operacao: "Cancelado pela operação",
-  nao_compareceu: "Não compareceu",
+  cancelado_operacao: "Cancelado pela operaçêo",
+  nao_compareceu: "Nêo compareceu",
 };
 
 export const MOBILIDADE_LABEL: Record<Mobilidade, string> = {
@@ -325,7 +325,7 @@ export interface ClientePortal {
   auth_user_id: UUID | null;
 }
 
-/** Chaves de configuração acrescentadas na v2. */
+/** Chaves de configuraçêo acrescentadas na v2. */
 export type ChaveConfiguracaoV2 =
   | "horario_inicio" // 'HH:MM' ex.: "07:00"
   | "horario_fim" // 'HH:MM' ex.: "19:00"

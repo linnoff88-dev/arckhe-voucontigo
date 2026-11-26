@@ -30,11 +30,11 @@ export async function enviarLinkFamiliar(
     email: parsed.data.email,
     options: {
       emailRedirectTo: `${origem}/entrar/callback`,
-      // O trigger de signup NÃO cria `perfil` (equipe) para quem entra com este papel.
+      // O trigger de signup NêO cria `perfil` (equipe) para quem entra com este papel.
       data: { papel: "familiar" },
     },
   });
-  if (error) return { erro: "Não conseguimos enviar o link agora. Tente de novo em instantes." };
+  if (error) return { erro: "Nêo conseguimos enviar o link agora. Tente de novo em instantes." };
 
   return {
     ok: "Pronto! Enviamos um link para o seu e-mail. Abra pelo celular e você já entra.",

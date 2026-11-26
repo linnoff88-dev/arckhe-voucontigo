@@ -2,7 +2,7 @@
  * Teste de RLS DE VERDADE: roda supabase/tests/rls_familiar.sh contra o
  * Postgres local do Supabase (container supabase_db_voucontigo).
  *
- * Sem o container de pé o teste é pulado — CI sem banco não quebra.
+ * Sem o container de pé o teste é pulado — CI sem banco nêo quebra.
  */
 import { execFileSync } from "node:child_process";
 import path from "node:path";

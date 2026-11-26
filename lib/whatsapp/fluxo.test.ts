@@ -20,7 +20,7 @@ vi.mock("@/lib/telegram/notificacoes", () => ({
 const { processarMensagemRecebida, enviarMensagemGestao, liberarConversa } = await import("./fluxo");
 
 const NUMERO = "5551999998888";
-const AGORA = new Date("2026-09-15T13:00:00Z"); // terça, 10:00 em São Paulo
+const AGORA = new Date("2026-09-15T13:00:00Z"); // terça, 10:00 em Sêo Paulo
 
 let sb: FakeSupabase;
 let seq = 0;
@@ -41,7 +41,7 @@ function semear() {
     cliente: [{ id: "c1", nome: "Ana Souza", whatsapp: NUMERO }],
     acompanhado: [
       { id: "a1", cliente_id: "c1", nome: "Dona Maria", apelido: null, endereco: "Rua A, 10" },
-      { id: "a2", cliente_id: "c1", nome: "Seu João", apelido: null, endereco: "Rua B, 20" },
+      { id: "a2", cliente_id: "c1", nome: "Seu Joêo", apelido: null, endereco: "Rua B, 20" },
     ],
     atendimento: [],
     pacote: [],
@@ -91,7 +91,7 @@ describe("menu", () => {
     expect(msgs.filter((m) => m.direcao === "entrada")).toHaveLength(1);
   });
 
-  it("texto livre não reconhecido no menu vai para humano", async () => {
+  it("texto livre nêo reconhecido no menu vai para humano", async () => {
     await falar("oi");
     const r = await falar("preciso falar sobre o preço do pacote");
     expect(r.estado).toBe("humano");
@@ -106,7 +106,7 @@ describe("fluxo 1 — agendar", () => {
 
     const acomp = await falar("1");
     expect(acomp.respostas[0]).toContain("1. Dona Maria");
-    expect(acomp.respostas[0]).toContain("2. Seu João");
+    expect(acomp.respostas[0]).toContain("2. Seu Joêo");
 
     const tipo = await falar("1"); // Dona Maria
     expect(tipo.respostas[0]).toContain("1. Consulta médica");
@@ -114,7 +114,7 @@ describe("fluxo 1 — agendar", () => {
     const data = await falar("1"); // consulta
     expect(data.respostas[0]).toContain("Para que dia?");
 
-    const horas = await falar("amanhã");
+    const horas = await falar("amanhê");
     expect(horas.respostas[0]).toContain("1. qua 16/09 às 07:00");
 
     const destino = await falar("1");
@@ -127,7 +127,7 @@ describe("fluxo 1 — agendar", () => {
 
     const fim = await falar("1");
     expect(fim.estado).toBe("menu");
-    expect(fim.respostas[0]).toContain("Recebemos sua solicitação!");
+    expect(fim.respostas[0]).toContain("Recebemos sua solicitaçêo!");
 
     const rpc = sb.ultimaRpc("solicitar_atendimento");
     expect(rpc?.args).toEqual({
@@ -142,10 +142,10 @@ describe("fluxo 1 — agendar", () => {
       p_canal: "whatsapp",
     });
 
-    // o evento é gravado pela própria RPC (canal 'whatsapp'), não pelo fluxo
+    // o evento é gravado pela própria RPC (canal 'whatsapp'), nêo pelo fluxo
     expect(sb.tabela("evento")).toHaveLength(0);
-    // gestão avisada para aprovar
-    expect(notificar.mock.calls.at(-1)?.[0]).toContain("Solicitação pelo WhatsApp");
+    // gestêo avisada para aprovar
+    expect(notificar.mock.calls.at(-1)?.[0]).toContain("Solicitaçêo pelo WhatsApp");
   });
 
   // shape real da RPC `horarios_ocupados` (0005): {data, hora_inicio, duracao_min}
@@ -158,7 +158,7 @@ describe("fluxo 1 — agendar", () => {
     await falar("1");
     await falar("1");
     await falar("1"); // consulta, 240 min
-    const horas = await falar("amanhã");
+    const horas = await falar("amanhê");
     expect(horas.respostas[0]).toContain("12:00");
     expect(horas.respostas[0]).not.toContain("07:00");
   });
@@ -230,7 +230,7 @@ describe("fluxo 2 — cancelar", () => {
 });
 
 describe("fluxo 3 — horários livres", () => {
-  it("pergunta a duração, lista slots e cai no agendamento", async () => {
+  it("pergunta a duraçêo, lista slots e cai no agendamento", async () => {
     await falar("oi");
     const dur = await falar("3");
     expect(dur.respostas[0]).toContain("1. Até 2 horas");
@@ -281,12 +281,12 @@ describe("fluxo 4 — saldo", () => {
   it("sem pacote ativo avisa que é avulso", async () => {
     await falar("oi");
     const r = await falar("4");
-    expect(r.respostas[0]).toContain("não tem pacote ativo");
+    expect(r.respostas[0]).toContain("nêo tem pacote ativo");
   });
 });
 
 describe("estado humano", () => {
-  it("silencia o bot e apenas notifica a gestão", async () => {
+  it("silencia o bot e apenas notifica a gestêo", async () => {
     await falar("oi");
     await falar("5");
     notificar.mockClear();
@@ -315,7 +315,7 @@ describe("estado humano", () => {
 });
 
 describe("número desconhecido", () => {
-  it("manda boas-vindas, cria lead e chama a gestão", async () => {
+  it("manda boas-vindas, cria lead e chama a gestêo", async () => {
     const r = await falar("bom dia, quanto custa?", "5551888887777");
     expect(r.estado).toBe("humano");
     expect(r.respostas[0]).toContain("Vou Contigo");
@@ -325,7 +325,7 @@ describe("número desconhecido", () => {
     expect(notificar).toHaveBeenCalled();
   });
 
-  it("não duplica o lead na segunda mensagem", async () => {
+  it("nêo duplica o lead na segunda mensagem", async () => {
     await falar("oi", "5551888887777");
     await falar("tem vaga?", "5551888887777");
     expect(sb.tabela("lead")).toHaveLength(1);

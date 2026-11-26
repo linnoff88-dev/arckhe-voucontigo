@@ -38,13 +38,13 @@ function revalidarInbox(conversaId?: string) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Contadores da navegação                                                     */
+/* Contadores da navegaçêo                                                     */
 /* -------------------------------------------------------------------------- */
 
 /**
  * O try/catch engole também o `redirect()` de `exigirPerfil()` — tudo bem:
- * o layout do painel já barra quem não está autenticado; aqui só não
- * queremos que um contador quebre a navegação.
+ * o layout do painel já barra quem nêo está autenticado; aqui só nêo
+ * queremos que um contador quebre a navegaçêo.
  */
 export async function contarPendencias(): Promise<{
   inbox: number;
@@ -73,7 +73,7 @@ export async function aprovarSolicitacaoAcao(
 ): Promise<Estado> {
   const { perfil } = await exigirPerfil();
   const id = texto(formData.get("id"));
-  if (!id) return { erro: "Solicitação não identificada." };
+  if (!id) return { erro: "Solicitaçêo nêo identificada." };
 
   const r = await aprovarSolicitacao(id, {
     canal: "painel",
@@ -86,8 +86,8 @@ export async function aprovarSolicitacaoAcao(
   revalidatePath("/painel/agenda");
   return {
     ok: r.confirmacao_enviada
-      ? "Aprovado — confirmação enviada ao cliente."
-      : "Aprovado. Atenção: a confirmação automática não saiu; avise o cliente.",
+      ? "Aprovado — confirmaçêo enviada ao cliente."
+      : "Aprovado. Atençêo: a confirmaçêo automática nêo saiu; avise o cliente.",
   };
 }
 
@@ -97,7 +97,7 @@ export async function recusarSolicitacaoAcao(
 ): Promise<Estado> {
   const { perfil } = await exigirPerfil();
   const id = texto(formData.get("id"));
-  if (!id) return { erro: "Solicitação não identificada." };
+  if (!id) return { erro: "Solicitaçêo nêo identificada." };
 
   const r = await recusarSolicitacao(
     id,
@@ -110,8 +110,8 @@ export async function recusarSolicitacaoAcao(
   revalidatePath("/painel/agenda");
   return {
     ok: r.aviso_enviado
-      ? "Solicitação recusada — o cliente foi avisado."
-      : "Solicitação recusada. Atenção: o aviso não saiu; fale com o cliente.",
+      ? "Solicitaçêo recusada — o cliente foi avisado."
+      : "Solicitaçêo recusada. Atençêo: o aviso nêo saiu; fale com o cliente.",
   };
 }
 
@@ -163,11 +163,11 @@ export async function converterConversaEmClienteAcao(
 ): Promise<Estado> {
   await exigirPerfil();
   const conversaId = texto(formData.get("conversa_id"));
-  if (!conversaId) return { erro: "Conversa não identificada." };
+  if (!conversaId) return { erro: "Conversa nêo identificada." };
 
   const db = admin();
   const conversa = await buscarConversa(conversaId, db);
-  if (!conversa) return { erro: "Conversa não encontrada." };
+  if (!conversa) return { erro: "Conversa nêo encontrada." };
   if (conversa.cliente_id) return { erro: "Esta conversa já tem cliente." };
 
   const whatsapp = conversa.whatsapp;
@@ -187,7 +187,7 @@ export async function converterConversaEmClienteAcao(
       .insert({ nome, whatsapp, origem: "whatsapp" })
       .select("id")
       .single();
-    if (error) return { erro: `Não foi possível criar o cliente: ${error.message}` };
+    if (error) return { erro: `Nêo foi possível criar o cliente: ${error.message}` };
     clienteId = (novo as { id: string }).id;
   }
 

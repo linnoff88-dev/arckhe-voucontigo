@@ -13,7 +13,7 @@ import { Rodape } from "@/components/landing/Rodape";
 
 const TITULO = "Vou Contigo — acompanhamento em consultas, exames e rotina";
 const DESCRICAO =
-  "Sua mãe precisa ir ao médico e você não consegue sair do trabalho? Acompanhamos em consultas, exames, mercado, farmácia e compromissos do dia a dia. Mais autonomia para quem você ama. Mais tranquilidade para você.";
+  "Sua mêe precisa ir ao médico e você nêo consegue sair do trabalho? Acompanhamos em consultas, exames, mercado, farmácia e compromissos do dia a dia. Mais autonomia para quem você ama. Mais tranquilidade para você.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(

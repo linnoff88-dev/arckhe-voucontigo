@@ -140,7 +140,7 @@ export default function FormAcompanhado({
         id={`pref-${valores.id ?? "novo"}`}
         name="preferencias"
         label="Preferências"
-        dica="Ex.: gosta de conversar, não gosta de pressa, prefere sair cedo."
+        dica="Ex.: gosta de conversar, nêo gosta de pressa, prefere sair cedo."
         rows={2}
         defaultValue={valores.preferencias ?? ""}
       />
@@ -149,7 +149,7 @@ export default function FormAcompanhado({
         id={`restr-${valores.id ?? "novo"}`}
         name="restricoes_declaradas"
         label="Restrições declaradas"
-        dica="Só o mínimo necessário para o acompanhamento. NÃO registramos medicação, diagnóstico ou prontuário."
+        dica="Só o mínimo necessário para o acompanhamento. NêO registramos medicaçêo, diagnóstico ou prontuário."
         rows={2}
         defaultValue={valores.restricoes_declaradas ?? ""}
       />

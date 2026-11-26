@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminClient: () => {
-    throw new Error("não deveria consultar o banco neste teste");
+    throw new Error("nêo deveria consultar o banco neste teste");
   },
 }));
 
@@ -32,13 +32,13 @@ describe("guardaAutorizacao", () => {
     expect(reply).not.toHaveBeenCalled();
   });
 
-  it("responde 'não autorizado' com o chat id e bloqueia", async () => {
+  it("responde 'nêo autorizado' com o chat id e bloqueia", async () => {
     const { ctx, reply } = ctxFake(123456);
     const ok = await guardaAutorizacao(ctx, async () => false);
     expect(ok).toBe(false);
     expect(reply).toHaveBeenCalledTimes(1);
     const texto = reply.mock.calls[0][0] as string;
-    expect(texto).toContain("não está autorizado");
+    expect(texto).toContain("nêo está autorizado");
     expect(texto).toContain("123456");
   });
 

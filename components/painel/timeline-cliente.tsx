@@ -16,8 +16,8 @@ const TIPO_LABEL: Record<string, string> = {
   "atendimento.iniciado": "Atendimento iniciado",
   "atendimento.finalizado": "Atendimento concluído",
   "atendimento.cancelado": "Atendimento cancelado",
-  "solicitacao.aprovada": "Solicitação aprovada",
-  "solicitacao.recusada": "Solicitação recusada",
+  "solicitacao.aprovada": "Solicitaçêo aprovada",
+  "solicitacao.recusada": "Solicitaçêo recusada",
   "relatorio.enviado": "Relatório enviado",
   "conversa.respondida": "Resposta no WhatsApp",
   "conversa.liberada": "Conversa devolvida ao bot",
@@ -48,8 +48,8 @@ export default async function TimelineCliente({
   limite?: number;
 }) {
   // `evento` só tem policy de leitura para a gestora (0002_rls.sql); a
-  // acompanhante também precisa ver a linha do tempo, então lemos com service
-  // role depois de confirmar que há sessão.
+  // acompanhante também precisa ver a linha do tempo, entêo lemos com service
+  // role depois de confirmar que há sessêo.
   await exigirPerfil();
   const { data } = await admin()
     .from("evento")

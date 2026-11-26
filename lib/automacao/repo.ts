@@ -1,7 +1,7 @@
 /**
  * Porta de dados de `lib/automacao`. Interface estreita para que os testes
  * usem um repositório em memória (sem simular a cadeia do PostgREST) e a
- * produção use o client admin do Supabase.
+ * produçêo use o client admin do Supabase.
  */
 
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -66,7 +66,7 @@ export interface RepoAutomacao {
 }
 
 // ---------------------------------------------------------------------------
-// Implementação Supabase (service role)
+// Implementaçêo Supabase (service role)
 // ---------------------------------------------------------------------------
 
 type Db = ReturnType<typeof createAdminClient>;
@@ -173,7 +173,7 @@ export function criarRepoSupabase(db: Db = createAdminClient()): RepoAutomacao {
 }
 
 // ---------------------------------------------------------------------------
-// Implementação em memória (testes)
+// Implementaçêo em memória (testes)
 // ---------------------------------------------------------------------------
 
 export interface SementeMemoria {

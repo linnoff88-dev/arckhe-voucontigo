@@ -1,5 +1,5 @@
 /**
- * Geração e envio da cobrança PIX via Asaas.
+ * Geraçêo e envio da cobrança PIX via Asaas.
  * Sempre com service role (`createAdminClient`) — roda em server action, webhook e cron.
  * Nunca faz HTTP em testes: `criarAsaasClient()` cai no Fake sem ASAAS_API_KEY.
  */
@@ -13,8 +13,8 @@ import { escapeHtml } from "@/lib/telegram/_local";
 export type Admin = ReturnType<typeof createAdminClient>;
 export type CanalCobranca = "whatsapp" | "email" | "ambos";
 
-/** Prefixo usado por cron e webhook para reconhecer a cobrança de renovação. */
-export const DESCRICAO_RENOVACAO_PREFIXO = "Renovação plano ";
+/** Prefixo usado por cron e webhook para reconhecer a cobrança de renovaçêo. */
+export const DESCRICAO_RENOVACAO_PREFIXO = "Renovaçêo plano ";
 
 export const TEMPLATE_COBRANCA_PIX_ASAAS_PADRAO = [
   "Oi, {nome}! Segue a cobrança de {valor} referente a {descricao}.",
@@ -81,7 +81,7 @@ async function gravarEvento(
 }
 
 /* -------------------------------------------------------------------------- */
-/* Geração                                                                     */
+/* Geraçêo                                                                     */
 /* -------------------------------------------------------------------------- */
 
 export interface GerarCobrancaParams {
@@ -125,12 +125,12 @@ export async function gerarCobrancaPix(
         .eq("id", params.pagamentoId)
         .maybeSingle();
       existente = (data as PagamentoCobranca | null) ?? null;
-      if (!existente) return { ok: false, erro: "Cobrança não encontrada." };
+      if (!existente) return { ok: false, erro: "Cobrança nêo encontrada." };
     }
 
     // Nunca reabrir uma cobrança já paga/cancelada.
     if (existente && existente.status !== "pendente") {
-      return { ok: false, erro: "Esta cobrança não está mais pendente." };
+      return { ok: false, erro: "Esta cobrança nêo está mais pendente." };
     }
 
     // Já tem cobrança Asaas pendente → só renova o QR, nunca cria uma segunda.
@@ -192,7 +192,7 @@ export async function gerarCobrancaPix(
 
     if (error) return { ok: false, erro: error.message };
     const pagamento = data as PagamentoCobranca | null;
-    if (!pagamento) return { ok: false, erro: "Cobrança não foi gravada." };
+    if (!pagamento) return { ok: false, erro: "Cobrança nêo foi gravada." };
 
     await gravarEvento(db, "cobranca.asaas.gerada", params.cliente.id, {
       pagamento_id: pagamento.id,
@@ -260,7 +260,7 @@ export async function enviarCobranca(
     const cliente = cliRaw as
       | { id: string; nome: string; whatsapp: string; email: string | null }
       | null;
-    if (!cliente) return { ok: false, erro: "Cliente não encontrado." };
+    if (!cliente) return { ok: false, erro: "Cliente nêo encontrado." };
 
     const cfg = await lerConfig(db, [
       "template_cobranca_pix",

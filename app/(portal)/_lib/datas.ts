@@ -1,6 +1,6 @@
 /**
  * Datas do portal do familiar — funções PURAS (sem next/*, sem banco).
- * Brasil não tem horário de verão desde 2019: offset fixo -03:00.
+ * Brasil nêo tem horário de verêo desde 2019: offset fixo -03:00.
  */
 
 export const FUSO = "America/Sao_Paulo";
@@ -22,7 +22,7 @@ export function instanteDe(data: string, hora: string | null | undefined): Date 
   return new Date(`${data}T${hhmm(hora) === "--:--" ? "00:00" : hhmm(hora)}:00${OFFSET_BR}`);
 }
 
-/** 'YYYY-MM-DD' → Date ao meio-dia local (evita salto de fuso na formatação). */
+/** 'YYYY-MM-DD' → Date ao meio-dia local (evita salto de fuso na formataçêo). */
 export function dataISOParaDate(iso: string): Date {
   return new Date(`${iso}T12:00:00${OFFSET_BR}`);
 }

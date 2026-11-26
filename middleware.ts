@@ -2,12 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Padrão oficial @supabase/ssr: renova a sessão e copia os cookies para a
+ * Padrêo oficial @supabase/ssr: renova a sessêo e copia os cookies para a
  * resposta.
  * Painel da equipe: protege /painel e manda quem já está logado de /login para /painel.
  * Portal do familiar: protege /minha-conta e manda quem já está logado de /entrar
- * para /minha-conta. Atenção: o matcher usa "/entrar" EXATO — /entrar/callback e
- * /entrar/sem-cadastro precisam ficar acessíveis com sessão ativa.
+ * para /minha-conta. Atençêo: o matcher usa "/entrar" EXATO — /entrar/callback e
+ * /entrar/sem-cadastro precisam ficar acessíveis com sessêo ativa.
  */
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -33,7 +33,7 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // NÃO remover: getUser() revalida o token no servidor.
+  // NêO remover: getUser() revalida o token no servidor.
   const {
     data: { user },
   } = await supabase.auth.getUser();

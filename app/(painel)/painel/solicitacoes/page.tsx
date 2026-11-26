@@ -17,12 +17,12 @@ export default async function SolicitacoesPage() {
     <>
       <PageHeader
         titulo="Solicitações"
-        subtitulo="Pedidos de agendamento aguardando sua aprovação."
+        subtitulo="Pedidos de agendamento aguardando sua aprovaçêo."
       />
 
       {pendentes.length === 0 ? (
         <EmptyState
-          titulo="Nada aguardando aprovação"
+          titulo="Nada aguardando aprovaçêo"
           descricao="Pedidos feitos pelo WhatsApp ou pelo portal do familiar aparecem aqui."
         />
       ) : (

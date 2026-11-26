@@ -1,6 +1,6 @@
 /**
- * Notificações enviadas PARA o grupo de gestão no Telegram.
- * Todas são silenciosas: sem TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_GESTAO ou com
+ * Notificações enviadas PARA o grupo de gestêo no Telegram.
+ * Todas sêo silenciosas: sem TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_GESTAO ou com
  * erro da API, retornam false e nunca derrubam o fluxo do chamador.
  */
 import type { Atendimento, Lead } from "@/lib/domain/types";
@@ -35,7 +35,7 @@ export async function notificarGestao(
     });
     return true;
   } catch (e) {
-    console.error("[telegram] falha ao notificar gestão:", e);
+    console.error("[telegram] falha ao notificar gestêo:", e);
     return false;
   }
 }
@@ -98,8 +98,8 @@ export async function notificarAtendimentoCancelado(
 // ---------------------------------------------------------------------------
 
 /**
- * Avisa a gestão de um atendimento `solicitado` com os botões inline.
- * Chamada por B (WhatsApp) e D (portal) logo após criar a solicitação.
+ * Avisa a gestêo de um atendimento `solicitado` com os botões inline.
+ * Chamada por B (WhatsApp) e D (portal) logo após criar a solicitaçêo.
  */
 export async function notificarSolicitacao(
   atendimentoId: string,
@@ -116,7 +116,7 @@ export async function notificarSolicitacao(
 // v2 — conversas que precisam de humano
 // ---------------------------------------------------------------------------
 
-/** Avisa a gestão que uma conversa entrou em atendimento humano. */
+/** Avisa a gestêo que uma conversa entrou em atendimento humano. */
 export async function notificarConversaHumana(
   conversa: {
     id: string;

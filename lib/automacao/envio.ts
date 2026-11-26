@@ -1,7 +1,7 @@
 /**
  * Camada de envio ao CLIENTE (família): WhatsApp sempre, e-mail quando houver.
  * Nenhuma regra de negócio aqui — só transporte, HTML simples e o resultado
- * agregado que os módulos de automação registram em `evento`.
+ * agregado que os módulos de automaçêo registram em `evento`.
  */
 
 import { criarWhatsAppClient, type WhatsAppClient } from "@/lib/whatsapp/cliente";
@@ -84,7 +84,7 @@ export async function enviarAoCliente(
   return { ok: canais.length > 0, canais, erros };
 }
 
-/** Avisa a gestão no Telegram sem nunca derrubar o fluxo do chamador. */
+/** Avisa a gestêo no Telegram sem nunca derrubar o fluxo do chamador. */
 export async function avisarGestao(texto: string, deps: DepsEnvio = {}): Promise<boolean> {
   try {
     return await (deps.notificar ?? notificarGestao)(texto);

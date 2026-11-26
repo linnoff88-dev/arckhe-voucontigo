@@ -6,8 +6,8 @@
  *   - `lib/automacao`           → enviarConfirmacaoAgendamento            (agente E)
  *
  * Ambos já existem; este arquivo normaliza as assinaturas para booleanos e
- * garante que nada lance (o bot e as Server Actions não podem cair por causa
- * de uma integração externa). Todos os consumidores importam SOMENTE daqui.
+ * garante que nada lance (o bot e as Server Actions nêo podem cair por causa
+ * de uma integraçêo externa). Todos os consumidores importam SOMENTE daqui.
  */
 import { enviarConfirmacaoAgendamento as confirmarAgendamento } from "@/lib/automacao";
 import {
@@ -26,7 +26,7 @@ export function normalizarWhatsApp(bruto: string): string | null {
 }
 
 /**
- * Envia uma mensagem da gestão para um número de WhatsApp e grava no
+ * Envia uma mensagem da gestêo para um número de WhatsApp e grava no
  * histórico da conversa. Nunca lança.
  */
 export async function enviarMensagemGestao(
@@ -59,12 +59,12 @@ export async function liberarConversa(whatsapp: string): Promise<boolean> {
 }
 
 // ---------------------------------------------------------------------------
-// Automação
+// Automaçêo
 // ---------------------------------------------------------------------------
 
 /**
- * Confirmação de agendamento para o cliente (template Meta).
- * `true` quando a automação de fato disparou algo.
+ * Confirmaçêo de agendamento para o cliente (template Meta).
+ * `true` quando a automaçêo de fato disparou algo.
  */
 export async function enviarConfirmacaoAgendamento(
   atendimentoId: string,

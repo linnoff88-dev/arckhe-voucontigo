@@ -15,7 +15,7 @@ export default async function MaisPage() {
     { href: "/painel/solicitacoes", rotulo: "Solicitações", icone: "🙋" },
     ...(ehGestora
       ? [
-          { href: "/painel/metricas", rotulo: "Métricas de validação", icone: "📊" },
+          { href: "/painel/metricas", rotulo: "Métricas de validaçêo", icone: "📊" },
           { href: "/painel/configuracoes", rotulo: "Configurações", icone: "⚙️" },
         ]
       : []),

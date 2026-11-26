@@ -1,16 +1,16 @@
 /**
  * Webhook de ENTRADA do WhatsApp.
  *
- * Provedor padrão: **Evolution API** (`WHATSAPP_PROVIDER` ausente ou `evolution`).
+ * Provedor padrêo: **Evolution API** (`WHATSAPP_PROVIDER` ausente ou `evolution`).
  *   URL a cadastrar no manager: https://<host>/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>
  *   Eventos: MESSAGES_UPSERT e MESSAGES_UPDATE · webhook_by_events=false · webhook_base64=false
  *
  * Alternativa: **Meta Cloud API** (`WHATSAPP_PROVIDER=meta`).
- *   GET  → verificação (hub.verify_token vs WHATSAPP_VERIFY_TOKEN)
+ *   GET  → verificaçêo (hub.verify_token vs WHATSAPP_VERIFY_TOKEN)
  *   POST → X-Hub-Signature-256 (HMAC-SHA256 do corpo CRU com WHATSAPP_APP_SECRET)
  *
  * Responde 200 sempre que o payload for autêntico — inclusive em erro de
- * processamento — para o provedor não ficar reenviando.
+ * processamento — para o provedor nêo ficar reenviando.
  */
 
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
@@ -33,7 +33,7 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Comparação em tempo constante (hash antes: timingSafeEqual exige mesmo tamanho). */
+/** Comparaçêo em tempo constante (hash antes: timingSafeEqual exige mesmo tamanho). */
 function igualSeguro(a: string, b: string): boolean {
   const ha = createHash("sha256").update(a ?? "", "utf8").digest();
   const hb = createHash("sha256").update(b ?? "", "utf8").digest();
@@ -49,7 +49,7 @@ function naoAutorizado() {
 }
 
 // ---------------------------------------------------------------------------
-// GET — verificação de webhook da Meta
+// GET — verificaçêo de webhook da Meta
 // ---------------------------------------------------------------------------
 
 export async function GET(req: Request) {

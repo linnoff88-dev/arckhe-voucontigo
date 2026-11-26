@@ -1,6 +1,6 @@
 /**
  * Comandos e callbacks da v2: solicitações com botões inline, conversas
- * humanas e resumos. Mesmo padrão de `comandos.ts` — contexto mínimo
+ * humanas e resumos. Mesmo padrêo de `comandos.ts` — contexto mínimo
  * mockável, `db` injetável, nenhuma chamada real ao Telegram nos testes.
  */
 import { admin, type Admin } from "./dados";
@@ -51,7 +51,7 @@ export const AJUDA_V2 = [
 export async function cmdSolicitacoes(ctx: CtxLike, db: Admin = admin()) {
   const pendentes = await listarSolicitacoesPendentes(db);
   if (pendentes.length === 0) {
-    return responder(ctx, "Nenhuma solicitação aguardando aprovação. 👌");
+    return responder(ctx, "Nenhuma solicitaçêo aguardando aprovaçêo. 👌");
   }
   for (const a of pendentes) {
     await ctx.reply(textoSolicitacao(a), {
@@ -73,7 +73,7 @@ async function fechar(ctx: CtxCallback, aviso: string) {
   try {
     await ctx.answerCallbackQuery?.({ text: aviso.slice(0, 190) });
   } catch {
-    /* botão expirado — irrelevante */
+    /* botêo expirado — irrelevante */
   }
 }
 
@@ -102,7 +102,7 @@ export async function tratarCallbackSolicitacao(
     await responder(
       ctx,
       [
-        "✏️ <b>Ajustar solicitação</b>",
+        "✏️ <b>Ajustar solicitaçêo</b>",
         `Id: <code>${idCurto(id)}</code>`,
         `<a href="${escapeHtml(urlPainel(`/painel/agenda/${id}/editar`))}">Abrir no painel</a>`,
       ].join("\n"),
@@ -123,11 +123,11 @@ export async function tratarCallbackSolicitacao(
     await responder(
       ctx,
       [
-        "✅ <b>Solicitação aprovada</b>",
+        "✅ <b>Solicitaçêo aprovada</b>",
         `${escapeHtml(a.acompanhado?.nome ?? "")} · ${escapeHtml(a.data)} ${escapeHtml(a.hora_prevista_inicio.slice(0, 5))}`,
         r.confirmacao_enviada
-          ? "Confirmação enviada ao cliente por WhatsApp."
-          : "⚠️ Confirmação automática não saiu — avise o cliente manualmente.",
+          ? "Confirmaçêo enviada ao cliente por WhatsApp."
+          : "⚠️ Confirmaçêo automática nêo saiu — avise o cliente manualmente.",
         `Id: <code>${idCurto(a.id)}</code>`,
       ].join("\n"),
     );
@@ -145,11 +145,11 @@ export async function tratarCallbackSolicitacao(
   await responder(
     ctx,
     [
-      "❌ <b>Solicitação recusada</b>",
+      "❌ <b>Solicitaçêo recusada</b>",
       `${escapeHtml(r.atendimento.acompanhado?.nome ?? "")} · <code>${idCurto(r.atendimento.id)}</code>`,
       r.aviso_enviado
         ? "O cliente foi avisado pelo WhatsApp."
-        : "⚠️ Não consegui avisar o cliente — fale com ele manualmente.",
+        : "⚠️ Nêo consegui avisar o cliente — fale com ele manualmente.",
     ].join("\n"),
   );
 }

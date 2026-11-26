@@ -114,7 +114,7 @@ export function FormSolicitacao() {
                 id="precisa"
                 name="precisa"
                 rows={4}
-                placeholder="Ex.: minha mãe tem consulta na quinta de manhã e eu trabalho."
+                placeholder="Ex.: minha mêe tem consulta na quinta de manhê e eu trabalho."
                 aria-invalid={Boolean(estado.erros.precisa)}
                 className={campo}
               />

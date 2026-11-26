@@ -123,7 +123,7 @@ describe("parseMeta", () => {
     });
   });
 
-  it("normaliza resposta de botão interativo", () => {
+  it("normaliza resposta de botêo interativo", () => {
     const b = structuredClone(body) as unknown as {
       entry: { changes: { value: { messages: unknown[] } }[] }[];
     };
@@ -136,7 +136,7 @@ describe("parseMeta", () => {
     expect(parseMeta(b as unknown as Parameters<typeof parseMeta>[0])?.texto).toBe("2");
   });
 
-  it("status vira atualização", () => {
+  it("status vira atualizaçêo", () => {
     expect(
       parseMetaStatus({
         entry: [{ changes: [{ value: { statuses: [{ id: "wamid.HB", status: "read" }] } }] }],
@@ -151,14 +151,14 @@ describe("parseMeta", () => {
 });
 
 describe("_compat — agenda", () => {
-  it("duração padrão por tipo", () => {
+  it("duraçêo padrêo por tipo", () => {
     expect(duracaoPadrao("consulta")).toBe(240);
     expect(duracaoPadrao("exame")).toBe(240);
     expect(duracaoPadrao("mercado")).toBe(120);
   });
 
   it("interpreta datas", () => {
-    expect(interpretarData("amanhã", "2026-09-15")).toBe("2026-09-16");
+    expect(interpretarData("amanhê", "2026-09-15")).toBe("2026-09-16");
     expect(interpretarData("24/09", "2026-09-15")).toBe("2026-09-24");
     expect(interpretarData("01/02", "2026-09-15")).toBe("2027-02-01");
     expect(interpretarData("banana", "2026-09-15")).toBeNull();

@@ -8,12 +8,12 @@ export function NaoFazemos() {
     >
       <div className="rounded-2xl border border-vc-marrom/25 bg-white/60 p-6 sm:p-8">
         <h2 className="font-serif text-2xl text-vc-marrom sm:text-3xl">
-          O que não fazemos
+          O que nêo fazemos
         </h2>
         <p className="mt-3 max-w-2xl text-vc-texto/80">
           Preferimos ser claros desde o começo. O Vou Contigo é um serviço de
-          companhia e apoio à rotina — <strong>não</strong> é um serviço de
-          saúde. Não realizamos:
+          companhia e apoio à rotina — <strong>nêo</strong> é um serviço de
+          saúde. Nêo realizamos:
         </p>
 
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -36,7 +36,7 @@ export function NaoFazemos() {
         <p className="mt-5 text-sm text-vc-texto/70">
           Quando o compromisso exigir um profissional de saúde, avisamos e
           ajudamos a família a se organizar — mas quem cuida da parte clínica é
-          sempre quem tem formação para isso.
+          sempre quem tem formaçêo para isso.
         </p>
       </div>
     </section>

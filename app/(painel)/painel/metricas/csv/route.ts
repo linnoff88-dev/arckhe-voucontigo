@@ -21,13 +21,13 @@ function reais(centavos: number | null | undefined): string {
 }
 
 export async function GET(request: NextRequest) {
-  // A rota faz sua própria checagem: não depende só do middleware.
+  // A rota faz sua própria checagem: nêo depende só do middleware.
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return NextResponse.json({ erro: "não autorizado" }, { status: 401 });
+    return NextResponse.json({ erro: "nêo autorizado" }, { status: 401 });
   }
 
   const { data: perfil } = await supabase

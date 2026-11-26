@@ -1,8 +1,8 @@
 /**
  * Webhook do Asaas.
- * Autenticação: header `asaas-access-token` == ASAAS_WEBHOOK_TOKEN (401 senão).
+ * Autenticaçêo: header `asaas-access-token` == ASAAS_WEBHOOK_TOKEN (401 senêo).
  * Idempotência: `webhook_processado (provedor='asaas', evento_id)`.
- * Responde SEMPRE 200 quando autenticado — o Asaas trava a fila em não-2xx.
+ * Responde SEMPRE 200 quando autenticado — o Asaas trava a fila em nêo-2xx.
  */
 import { createAdminClient } from "@/lib/supabase/admin";
 import { notificarGestao } from "@/lib/telegram/notificacoes";
@@ -29,7 +29,7 @@ interface EventoAsaas {
 
 const PAGOS = ["PAYMENT_RECEIVED", "PAYMENT_CONFIRMED"];
 const CANCELA = ["PAYMENT_DELETED", "PAYMENT_REFUNDED", "PAYMENT_REFUND_IN_PROGRESS"];
-/** Estorno atinge cobrança já paga — não pode ter o guarda `neq('status','pago')`. */
+/** Estorno atinge cobrança já paga — nêo pode ter o guarda `neq('status','pago')`. */
 const ESTORNOS = ["PAYMENT_REFUNDED", "PAYMENT_REFUND_IN_PROGRESS"];
 
 function json(corpo: unknown, status = 200): Response {
@@ -58,7 +58,7 @@ async function evento(
   }
 }
 
-/** Cria o pacote seguinte quando a cobrança paga era uma renovação. */
+/** Cria o pacote seguinte quando a cobrança paga era uma renovaçêo. */
 async function ativarRenovacao(
   db: Admin,
   pagamento: { id: string; cliente_id: string; pacote_id: string | null; descricao: string | null },
@@ -136,7 +136,7 @@ export async function POST(request: Request): Promise<Response> {
   const esperado = process.env.ASAAS_WEBHOOK_TOKEN;
   const recebido = request.headers.get("asaas-access-token");
   if (!esperado || recebido !== esperado) {
-    return json({ erro: "não autorizado" }, 401);
+    return json({ erro: "nêo autorizado" }, 401);
   }
 
   let corpo: EventoAsaas;
@@ -197,7 +197,7 @@ export async function POST(request: Request): Promise<Response> {
         ? new Date(pagoEm.length === 10 ? `${pagoEm}T12:00:00-03:00` : pagoEm).toISOString()
         : new Date().toISOString();
 
-      // Transição atômica: só o primeiro de RECEIVED/CONFIRMED pega a linha pendente.
+      // Transiçêo atômica: só o primeiro de RECEIVED/CONFIRMED pega a linha pendente.
       const { data: atualizadas } = await db
         .from("pagamento")
         .update({ status: "pago", pago_em: pagoEmISO })
@@ -220,7 +220,7 @@ export async function POST(request: Request): Promise<Response> {
       await notificarGestao(
         [
           "💰 <b>Pagamento confirmado (Asaas)</b>",
-          `${centavosParaBRL(pagamento.valor_centavos)} · ${pagamento.descricao ?? "sem descrição"}`,
+          `${centavosParaBRL(pagamento.valor_centavos)} · ${pagamento.descricao ?? "sem descriçêo"}`,
           novoPacote ? "Pacote renovado automaticamente." : "",
         ]
           .filter(Boolean)
@@ -238,7 +238,7 @@ export async function POST(request: Request): Promise<Response> {
       await notificarGestao(
         [
           "⏰ <b>Cobrança vencida</b>",
-          `${centavosParaBRL(pagamento.valor_centavos)} · ${pagamento.descricao ?? "sem descrição"}`,
+          `${centavosParaBRL(pagamento.valor_centavos)} · ${pagamento.descricao ?? "sem descriçêo"}`,
         ].join("\n"),
       );
       return json({ ok: true, vencido: true });
@@ -258,7 +258,7 @@ export async function POST(request: Request): Promise<Response> {
         await notificarGestao(
           [
             "↩️ <b>Pagamento estornado (Asaas)</b>",
-            `${centavosParaBRL(pagamento.valor_centavos)} · ${pagamento.descricao ?? "sem descrição"}`,
+            `${centavosParaBRL(pagamento.valor_centavos)} · ${pagamento.descricao ?? "sem descriçêo"}`,
           ].join("\n"),
         );
       }

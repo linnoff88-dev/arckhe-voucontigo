@@ -1,11 +1,11 @@
 /**
- * Resumos enviados ao grupo de gestão no Telegram (v2).
+ * Resumos enviados ao grupo de gestêo no Telegram (v2).
  *
  *  - `resumoDiario()`            — panorama operacional do dia (cron 07h).
  *  - `resumoFinanceiroSemanal()` — dinheiro da semana (cron de segunda-feira).
  *
  * As funções só MONTAM o texto (HTML do Telegram) e nunca lançam: com listas
- * vazias devolvem um texto completo dizendo que não há nada. Quem envia é
+ * vazias devolvem um texto completo dizendo que nêo há nada. Quem envia é
  * `enviarResumoDiario` / `enviarResumoFinanceiroSemanal`.
  */
 import type { MeioPagamento } from "@/lib/domain/types";
@@ -27,11 +27,11 @@ const CANCELADOS = ["cancelado_cliente", "cancelado_operacao"];
 const MEIO_LABEL: Record<MeioPagamento, string> = {
   pix: "PIX",
   dinheiro: "Dinheiro",
-  cartao: "Cartão",
+  cartao: "Cartêo",
   transferencia: "Transferência",
 };
 
-/** 1 = segunda-feira, no fuso de São Paulo. */
+/** 1 = segunda-feira, no fuso de Sêo Paulo. */
 export function diaDaSemanaSP(quando: Date = new Date()): number {
   const iso = dataSP(quando);
   const [a, m, d] = iso.split("-").map(Number);
@@ -108,9 +108,9 @@ export async function resumoDiario(
   }[];
   blocos.push(
     solicitacoes.length === 0
-      ? "🙋 <b>Solicitações</b>\nNenhuma aguardando aprovação."
+      ? "🙋 <b>Solicitações</b>\nNenhuma aguardando aprovaçêo."
       : [
-          `🙋 <b>Solicitações aguardando aprovação (${solicitacoes.length})</b>`,
+          `🙋 <b>Solicitações aguardando aprovaçêo (${solicitacoes.length})</b>`,
           ...solicitacoes.map(
             (s) =>
               `• ${escapeHtml(s.cliente?.nome ?? "Cliente")} — ${ddmm(s.data)} ${escapeHtml(
@@ -273,7 +273,7 @@ export async function resumoFinanceiroSemanal(
     porMeio.set(p.meio, (porMeio.get(p.meio) ?? 0) + v);
   }
 
-  // 2. pendente (tudo que ainda não foi pago) --------------------------------
+  // 2. pendente (tudo que ainda nêo foi pago) --------------------------------
   const { data: pendRaw } = await db
     .from("pagamento")
     .select("valor_centavos")

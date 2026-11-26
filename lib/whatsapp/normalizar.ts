@@ -18,7 +18,7 @@ export interface AtualizacaoStatus {
 
 const RE_NUMERO = /^[0-9]{10,15}$/;
 
-/** "5551999998888@s.whatsapp.net" → "5551999998888"; null se não for número válido. */
+/** "5551999998888@s.whatsapp.net" → "5551999998888"; null se nêo for número válido. */
 export function numeroDoJid(jid: unknown): string | null {
   if (typeof jid !== "string" || jid === "") return null;
   if (jid.includes("@g.us")) return null; // grupo
@@ -117,7 +117,7 @@ const STATUS_EVOLUTION: Record<string, AtualizacaoStatus["status"]> = {
   FAILED: "falhou",
 };
 
-/** `messages.update` → atualização de status (tolerante a variações de shape). */
+/** `messages.update` → atualizaçêo de status (tolerante a variações de shape). */
 export function parseEvolutionStatus(body: EvolutionBody | null | undefined): AtualizacaoStatus | null {
   if (!body) return null;
   const evento = (body.event ?? "").toLowerCase().replace(/_/g, ".");

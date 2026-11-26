@@ -99,7 +99,7 @@ export default function FormCobranca({
         <Select id="meio" name="meio" label="Meio" defaultValue="pix">
           <option value="pix">PIX</option>
           <option value="dinheiro">Dinheiro</option>
-          <option value="cartao">Cartão</option>
+          <option value="cartao">Cartêo</option>
           <option value="transferencia">Transferência</option>
         </Select>
         <Input
@@ -110,7 +110,7 @@ export default function FormCobranca({
         />
       </div>
 
-      <Input id="descricao" name="descricao" label="Descrição" />
+      <Input id="descricao" name="descricao" label="Descriçêo" />
 
       <label className="mb-4 flex items-center gap-2 text-sm text-vc-texto/80">
         <input

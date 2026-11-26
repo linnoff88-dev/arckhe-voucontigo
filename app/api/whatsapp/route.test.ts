@@ -75,7 +75,7 @@ afterEach(() => {
   delete process.env.WHATSAPP_PROVIDER;
 });
 
-describe("Evolution (provedor padrão)", () => {
+describe("Evolution (provedor padrêo)", () => {
   it("processa messages.upsert e responde o menu", async () => {
     const r = await POST(postEvolution(evolutionUpsert()));
     expect(r.status).toBe(200);
@@ -134,7 +134,7 @@ describe("Evolution (provedor padrão)", () => {
     expect(saida.status).toBe("lida");
   });
 
-  it("JSON inválido não derruba o webhook", async () => {
+  it("JSON inválido nêo derruba o webhook", async () => {
     const req = new Request(`https://app.local/api/whatsapp?token=${TOKEN}`, {
       method: "POST",
       body: "{nao-e-json",

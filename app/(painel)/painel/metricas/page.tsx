@@ -33,7 +33,7 @@ export default async function MetricasPage({
   return (
     <>
       <PageHeader
-        titulo="Métricas de validação"
+        titulo="Métricas de validaçêo"
         subtitulo={`${fmtData(de)} a ${fmtData(ate)} · ${resumo.atendimentos} atendimentos concluídos`}
       />
 
@@ -89,7 +89,7 @@ export default async function MetricasPage({
 
       {resumo.atendimentos < 10 ? (
         <Alerta tom="aviso">
-          Ainda são {resumo.atendimentos} atendimentos no período. O plano
+          Ainda sêo {resumo.atendimentos} atendimentos no período. O plano
           recomenda 10–20 antes de revisar o preço.
         </Alerta>
       ) : null}
@@ -119,7 +119,7 @@ export default async function MetricasPage({
           detalhe="considera só atendimentos avulsos cobrados"
         />
         <Metrica
-          rotulo="Ocupação semanal"
+          rotulo="Ocupaçêo semanal"
           valor={fmtHoras(Number(resumo.ocupacao_semanal_horas.toFixed(1)))}
           detalhe="horas reais por semana"
         />
@@ -128,8 +128,8 @@ export default async function MetricasPage({
       <p className="mb-4 text-xs text-vc-texto/50">
         Fonte dos números:{" "}
         {origem === "rpc"
-          ? "função metricas_validacao do banco"
-          : "cálculo local (a função SQL ainda não respondeu)"}
+          ? "funçêo metricas_validacao do banco"
+          : "cálculo local (a funçêo SQL ainda nêo respondeu)"}
         .
       </p>
 

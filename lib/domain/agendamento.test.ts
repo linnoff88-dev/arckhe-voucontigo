@@ -67,7 +67,7 @@ describe("calcularSlotsLivres", () => {
     expect(todos.at(-1)!.hora).toBe("17:00");
   });
 
-  it("não oferece dias fora de dias_semana (domingo)", () => {
+  it("nêo oferece dias fora de dias_semana (domingo)", () => {
     // 2026-09-20 é domingo, 2026-09-21 segunda
     const slots = calcularSlotsLivres({
       de: "2026-09-19",
@@ -97,7 +97,7 @@ describe("calcularSlotsLivres", () => {
     expect(slots).toEqual([]);
   });
 
-  it("não oferece horário no passado", () => {
+  it("nêo oferece horário no passado", () => {
     const slots = calcularSlotsLivres({
       de: "2026-09-14",
       ate: "2026-09-14",

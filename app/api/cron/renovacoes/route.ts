@@ -1,10 +1,10 @@
 /**
- * Cron diário de renovação de pacotes mensais (PLANO §7.2).
+ * Cron diário de renovaçêo de pacotes mensais (PLANO §7.2).
  *
  * 1. Pacotes `pacote_mensal` ativos que vencem em até `renovacao_aviso_dias`
- *    → gera a cobrança PIX de renovação no Asaas (uma só por ciclo) e envia
+ *    → gera a cobrança PIX de renovaçêo no Asaas (uma só por ciclo) e envia
  *      ao cliente por WhatsApp (+ e-mail quando houver).
- * 2. Pacotes ativos já vencidos → status `expirado` + aviso à gestão.
+ * 2. Pacotes ativos já vencidos → status `expirado` + aviso à gestêo.
  *
  * O pacote NOVO só nasce quando o webhook do Asaas marcar a cobrança como paga
  * (`ativarRenovacao` em /api/asaas/webhook) — aqui nada é criado adiantado.
@@ -62,7 +62,7 @@ async function evento(
 
 export async function GET(request: Request): Promise<Response> {
   if (!cronAutorizado(request)) {
-    return respostaJson({ erro: "não autorizado" }, 401);
+    return respostaJson({ erro: "nêo autorizado" }, 401);
   }
 
   const db = createAdminClient();
@@ -101,7 +101,7 @@ export async function GET(request: Request): Promise<Response> {
   const vencidos = pacotes.filter((p) => p.valido_ate < hoje);
 
   /* ---------------------------------------------------------------- */
-  /* 1. Cobranças de renovação                                         */
+  /* 1. Cobranças de renovaçêo                                         */
   /* ---------------------------------------------------------------- */
   const geradas: { pacote_id: string; pagamento_id: string }[] = [];
   const falhas: { pacote_id: string; erro: string }[] = [];
@@ -110,7 +110,7 @@ export async function GET(request: Request): Promise<Response> {
     const plano = porPlano.get(pacote.plano_id);
     if (!plano) continue;
 
-    // Idempotência: já existe cobrança de renovação viva para este pacote?
+    // Idempotência: já existe cobrança de renovaçêo viva para este pacote?
     const { data: jaRaw } = await db
       .from("pagamento")
       .select("id, descricao, status")
@@ -157,7 +157,7 @@ export async function GET(request: Request): Promise<Response> {
 
     await notificarGestao(
       [
-        "🔁 <b>Renovação cobrada</b>",
+        "🔁 <b>Renovaçêo cobrada</b>",
         `${cliente.nome} · ${plano.nome}`,
         `${centavosParaBRL(plano.valor_centavos)} · vence ${pacote.valido_ate}`,
       ].join("\n"),
@@ -179,7 +179,7 @@ export async function GET(request: Request): Promise<Response> {
     if (((data ?? []) as { id: string }[]).length === 0) continue;
     expirados.push(pacote.id);
 
-    // Renovado = já existe cobrança de renovação PAGA para este pacote.
+    // Renovado = já existe cobrança de renovaçêo PAGA para este pacote.
     const { data: pagosRaw } = await db
       .from("pagamento")
       .select("id, descricao")
@@ -199,7 +199,7 @@ export async function GET(request: Request): Promise<Response> {
 
   if (semRenovacao > 0) {
     await notificarGestao(
-      `⚠️ <b>${semRenovacao} pacote(s) expiraram</b> sem renovação. Confira o painel.`,
+      `⚠️ <b>${semRenovacao} pacote(s) expiraram</b> sem renovaçêo. Confira o painel.`,
     );
   }
 

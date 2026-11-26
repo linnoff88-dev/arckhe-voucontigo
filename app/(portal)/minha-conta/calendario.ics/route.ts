@@ -13,14 +13,14 @@ export async function GET() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return new NextResponse("Não autenticado", { status: 401 });
+  if (!user) return new NextResponse("Nêo autenticado", { status: 401 });
 
   const { data: cliente } = await supabase
     .from("cliente")
     .select("id, nome")
     .eq("auth_user_id", user.id)
     .maybeSingle();
-  if (!cliente) return new NextResponse("Cadastro não encontrado", { status: 404 });
+  if (!cliente) return new NextResponse("Cadastro nêo encontrado", { status: 404 });
 
   const { data } = await supabase
     .from("atendimento")

@@ -221,7 +221,7 @@ export default async function FinanceiroPage({
                         · {p.meio}
                       </p>
                       <p className="text-xs text-vc-texto/60">
-                        {p.descricao ?? "sem descrição"}
+                        {p.descricao ?? "sem descriçêo"}
                         {p.vencimento ? ` · vence ${fmtData(p.vencimento)}` : ""}
                       </p>
                     </div>

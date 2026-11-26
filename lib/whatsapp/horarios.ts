@@ -1,6 +1,6 @@
 /**
  * Mensagem de "horários livres" — reutilizada pelo bot de WhatsApp, pelo painel
- * e pelo e-mail. Função PURA: recebe config + ocupados já lidos do banco.
+ * e pelo e-mail. Funçêo PURA: recebe config + ocupados já lidos do banco.
  */
 
 import type { Acompanhado, Cliente, SlotDisponivel } from "@/lib/domain/types";

@@ -5,15 +5,15 @@ export function Hero() {
     <section className="relative overflow-hidden bg-gradient-to-b from-vc-bege/45 to-vc-creme">
       <div className="mx-auto max-w-5xl px-4 py-14 sm:py-20">
         <p className="mb-4 inline-block rounded-full bg-vc-verde/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-vc-verde">
-          Quando a família não pode estar, nós estamos
+          Quando a família nêo pode estar, nós estamos
         </p>
 
         <h1 className="font-serif text-3xl leading-tight text-vc-verde sm:text-5xl sm:leading-[1.15]">
-          Sua mãe precisa ir ao médico e você não consegue sair do trabalho?
+          Sua mêe precisa ir ao médico e você nêo consegue sair do trabalho?
         </h1>
 
         <p className="mt-5 max-w-2xl text-lg text-vc-texto/85 sm:text-xl">
-          Seu pai precisa resolver coisas na rua, mas você prefere que ele não
+          Seu pai precisa resolver coisas na rua, mas você prefere que ele nêo
           vá sozinho?
         </p>
 

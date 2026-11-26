@@ -66,7 +66,7 @@ export default function FormSolicitar({
   if (acompanhados.length === 0) {
     return (
       <p className="text-sm text-vc-texto/70">
-        Ainda não há ninguém cadastrado para acompanhar. Fale com a gente no WhatsApp.
+        Ainda nêo há ninguém cadastrado para acompanhar. Fale com a gente no WhatsApp.
       </p>
     );
   }

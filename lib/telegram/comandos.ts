@@ -1,9 +1,9 @@
 /**
  * Handlers dos comandos do bot (PT-BR). Cada handler recebe um contexto
- * mínimo (`CtxLike`) — não depende do tipo concreto do grammy, o que deixa
+ * mínimo (`CtxLike`) — nêo depende do tipo concreto do grammy, o que deixa
  * tudo testável com um contexto mockado.
  *
- * Toda ação que muda dados grava um `evento` com canal 'telegram'.
+ * Toda açêo que muda dados grava um `evento` com canal 'telegram'.
  */
 import type { Admin, AtendimentoJoin } from "./dados";
 import {
@@ -54,8 +54,8 @@ export async function responder(ctx: CtxLike, texto: string) {
 }
 
 /**
- * Porteiro: responde "não autorizado" (com o chat id, para a gestora poder
- * cadastrar) e devolve false quando o chat não pode usar o bot.
+ * Porteiro: responde "nêo autorizado" (com o chat id, para a gestora poder
+ * cadastrar) e devolve false quando o chat nêo pode usar o bot.
  */
 export async function guardaAutorizacao(
   ctx: CtxLike,
@@ -67,7 +67,7 @@ export async function guardaAutorizacao(
   if (await autorizado(chatId)) return true;
   await ctx.reply(
     [
-      "Este bot é privado do Vou Contigo e este chat não está autorizado.",
+      "Este bot é privado do Vou Contigo e este chat nêo está autorizado.",
       `Se você é da equipe, peça para cadastrar este chat id: ${chatId}`,
     ].join("\n"),
   );
@@ -98,18 +98,18 @@ function textoDe(ctx: CtxLike): string {
 // ---------------------------------------------------------------------------
 
 export const AJUDA = [
-  "<b>Vou Contigo — bot da gestão</b>",
+  "<b>Vou Contigo — bot da gestêo</b>",
   "",
   "<b>Agenda</b>",
   "/hoje · /amanha · /semana — atendimentos do período",
   "",
   "<b>Agendar</b> (linha única, campos separados por <code>|</code>)",
-  "<code>/agendar cliente | acompanhado | tipo | dd/mm hh:mm | duração min | destino</code>",
+  "<code>/agendar cliente | acompanhado | tipo | dd/mm hh:mm | duraçêo min | destino</code>",
   "Ex.: <code>/agendar Maria Silva | Dona Ana | consulta | 12/03 14:30 | 120 | Hospital Moinhos</code>",
   "Tipos: consulta, exame, fisioterapia, mercado, farmacia, banco, passeio, outro.",
-  "O cliente e o acompanhado são buscados por parte do nome.",
+  "O cliente e o acompanhado sêo buscados por parte do nome.",
   "",
-  "<b>Execução</b> (id = os 8 primeiros caracteres mostrados na agenda)",
+  "<b>Execuçêo</b> (id = os 8 primeiros caracteres mostrados na agenda)",
   "/iniciar &lt;id&gt; — marca início real",
   "/finalizar &lt;id&gt; espera=&lt;min&gt; km=&lt;n&gt; estac=&lt;R$&gt; pedagio=&lt;R$&gt; outros=&lt;R$&gt; esforco=&lt;1-5&gt; [obs]",
   "/cancelar &lt;id&gt; [motivo]",
@@ -182,7 +182,7 @@ export async function cmdAgenda(
     periodo === "hoje"
       ? `Hoje — ${ddmm(hoje)} (${diaSemana(hoje)})`
       : periodo === "amanha"
-        ? `Amanhã — ${ddmm(de)} (${diaSemana(de)})`
+        ? `Amanhê — ${ddmm(de)} (${diaSemana(de)})`
         : `Próximos 7 dias — ${ddmm(de)} a ${ddmm(ate)}`;
   const lista = await atendimentosEntre(de, ate, db);
   await responder(ctx, formatarAgenda(titulo, lista, periodo === "semana"));
@@ -319,7 +319,7 @@ export async function cmdIniciar(ctx: CtxLike, db: Admin = admin()) {
   if (!INICIAVEIS.includes(a.status)) {
     return responder(
       ctx,
-      `⚠️ Não dá para iniciar: o atendimento está como <b>${escapeHtml(
+      `⚠️ Nêo dá para iniciar: o atendimento está como <b>${escapeHtml(
         STATUS_ATENDIMENTO_LABEL[a.status as StatusAtendimento] ?? a.status,
       )}</b>.`,
     );
@@ -360,7 +360,7 @@ export async function cmdCancelar(ctx: CtxLike, db: Admin = admin()) {
   if (TERMINAIS_FATURADOS.includes(a.status)) {
     return responder(
       ctx,
-      "⚠️ Atendimento já concluído/relatado — não pode ser cancelado pelo bot.",
+      "⚠️ Atendimento já concluído/relatado — nêo pode ser cancelado pelo bot.",
     );
   }
   const motivo = r.valor.resto;
@@ -413,7 +413,7 @@ async function debitarPacote(
     return null;
   }
   if (ausente) {
-    // Função SQL ainda não existe (outro agente) — débito manual equivalente.
+    // Funçêo SQL ainda nêo existe (outro agente) — débito manual equivalente.
     const { data } = await db
       .from("pacote")
       .select("horas_contratadas, horas_usadas")
@@ -455,7 +455,7 @@ export async function cmdFinalizar(ctx: CtxLike, db: Admin = admin()) {
       ctx,
       a.status === "concluido" || a.status === "relatado"
         ? `⚠️ Esse atendimento já foi finalizado. Use <code>/relatorio ${idCurto(a.id)}</code>.`
-        : `⚠️ Não dá para finalizar: status atual é <b>${escapeHtml(
+        : `⚠️ Nêo dá para finalizar: status atual é <b>${escapeHtml(
             STATUS_ATENDIMENTO_LABEL[a.status as StatusAtendimento] ?? a.status,
           )}</b>.`,
     );
@@ -545,7 +545,7 @@ export async function cmdFinalizar(ctx: CtxLike, db: Admin = admin()) {
     ctx,
     [
       "✅ <b>Concluído</b>",
-      `Duração: ${calc.minutos_brutos} min · espera ${p.minutos_espera} min · ${calc.horas_debitadas}h debitadas`,
+      `Duraçêo: ${calc.minutos_brutos} min · espera ${p.minutos_espera} min · ${calc.horas_debitadas}h debitadas`,
       `Extras: ${reais(extras)} · ${p.km_rodados} km · esforço ${p.nivel_esforco}/5`,
       horasRestantes !== null ? `Saldo do pacote: ${horasRestantes}h` : "",
       aviso,
@@ -574,7 +574,7 @@ export async function cmdRelatorio(ctx: CtxLike, db: Admin = admin()) {
   if (!a.relatorio_texto) {
     return responder(
       ctx,
-      `⚠️ Esse atendimento ainda não tem relatório. Finalize com <code>/finalizar ${idCurto(a.id)} ...</code>`,
+      `⚠️ Esse atendimento ainda nêo tem relatório. Finalize com <code>/finalizar ${idCurto(a.id)} ...</code>`,
     );
   }
 
@@ -637,7 +637,7 @@ export async function cmdSaldo(ctx: CtxLike, db: Admin = admin()) {
   if (pacotes.length === 0) {
     return responder(
       ctx,
-      `<b>${escapeHtml(cli.registro.nome)}</b>\nSem pacote ativo — atendimentos são avulsos.`,
+      `<b>${escapeHtml(cli.registro.nome)}</b>\nSem pacote ativo — atendimentos sêo avulsos.`,
     );
   }
 

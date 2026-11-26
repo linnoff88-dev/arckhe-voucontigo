@@ -1,5 +1,5 @@
 /**
- * Lembretes automáticos ao CLIENTE (PLANO §7.2): D-1, 2h antes e confirmação
+ * Lembretes automáticos ao CLIENTE (PLANO §7.2): D-1, 2h antes e confirmaçêo
  * de agendamento. Texto sempre vem de `configuracao` (template_lembrete_d1,
  * template_lembrete_2h, template_confirmacao) renderizado com `renderTemplate`.
  *
@@ -19,7 +19,7 @@ export interface DepsLembretes extends DepsEnvio {
 }
 
 export const TEMPLATE_D1_PADRAO =
-  "Oi, {nome}! Lembrando que amanhã ({dia}) às {hora} eu acompanho {acompanhado} para {tipo}. Está tudo certo?";
+  "Oi, {nome}! Lembrando que amanhê ({dia}) às {hora} eu acompanho {acompanhado} para {tipo}. Está tudo certo?";
 export const TEMPLATE_2H_PADRAO =
   "Oi, {nome}! Daqui a pouco ({hora}) eu encontro {acompanhado} para {tipo} em {destino}. Já estou me organizando. 💚";
 export const TEMPLATE_CONFIRMACAO_PADRAO =
@@ -27,7 +27,7 @@ export const TEMPLATE_CONFIRMACAO_PADRAO =
 
 const PLACEHOLDER = /\{[a-zA-Z0-9_]+\}/;
 
-/** Status que o cliente pode receber lembrete: `solicitado` ainda não foi aprovado. */
+/** Status que o cliente pode receber lembrete: `solicitado` ainda nêo foi aprovado. */
 export const STATUS_LEMBRETE = ["agendado", "confirmado"];
 
 export interface ItemLembrete {
@@ -43,7 +43,7 @@ export interface ResultadoLembretes {
   pulados: number;
   falhas: number;
   itens: ItemLembrete[];
-  /** Resumo em HTML para o Telegram da gestão (mantém o que já existia). */
+  /** Resumo em HTML para o Telegram da gestêo (mantém o que já existia). */
   resumoTelegram: string;
 }
 
@@ -72,7 +72,7 @@ async function dispararLembrete(
 ): Promise<ItemLembrete> {
   const texto = renderTemplate(template, variaveis(a));
 
-  // Placeholder sobrando = dado faltando. Não mandamos "{acompanhado}" à família.
+  // Placeholder sobrando = dado faltando. Nêo mandamos "{acompanhado}" à família.
   if (PLACEHOLDER.test(texto)) {
     return { atendimento_id: a.id, ok: false, canais: [], texto, erro: "placeholder" };
   }
@@ -143,7 +143,7 @@ async function processar(
   };
 }
 
-/** D-1: todos os atendimentos de `dataAlvo` (normalmente amanhã). */
+/** D-1: todos os atendimentos de `dataAlvo` (normalmente amanhê). */
 export async function enviarLembretesD1(
   dataAlvo: string,
   deps: DepsLembretes = {},
@@ -160,14 +160,14 @@ export async function enviarLembretesD1(
     candidatos,
     "lembrete_d1",
     template,
-    "Lembrete da visita de amanhã",
+    "Lembrete da visita de amanhê",
     "📨 <b>Lembretes D-1 enviados ao cliente</b>",
     repo,
     deps,
   );
 }
 
-/** 2h antes: janela `agora` → `agora + 2h` (hora de parede de São Paulo). */
+/** 2h antes: janela `agora` → `agora + 2h` (hora de parede de Sêo Paulo). */
 export async function enviarLembretes2h(
   agora: Date = new Date(),
   deps: DepsLembretes = {},
@@ -198,7 +198,7 @@ export async function enviarLembretes2h(
   );
 }
 
-/** Confirmação: chamada quando o atendimento vira `agendado`/`confirmado`. */
+/** Confirmaçêo: chamada quando o atendimento vira `agendado`/`confirmado`. */
 export async function enviarConfirmacaoAgendamento(
   atendimentoId: string,
   deps: DepsLembretes = {},
@@ -226,7 +226,7 @@ export async function enviarConfirmacaoAgendamento(
   if (!item.ok) {
     await avisarGestao(
       [
-        "⚠️ <b>Confirmação não enviada ao cliente</b>",
+        "⚠️ <b>Confirmaçêo nêo enviada ao cliente</b>",
         `<code>${escapeHtml(a.id.slice(0, 8))}</code> · ${escapeHtml(item.erro ?? "")}`,
         `<pre>${escapeHtml(item.texto)}</pre>`,
       ].join("\n"),
@@ -265,7 +265,7 @@ export async function enviarHorariosLivresSemanal(
     return { ativo: false, enviados: 0, pulados: 0, falhas: 0, motivo: "desligado" };
   }
 
-  // Sem slots calculados (agente A ainda não entregou `montarSlotsLivres`) não
+  // Sem slots calculados (agente A ainda nêo entregou `montarSlotsLivres`) nêo
   // mandamos nada: melhor silêncio do que avisar "agenda cheia" sem ser verdade.
   if (slots.length === 0) {
     return { ativo: true, enviados: 0, pulados: 0, falhas: 0, motivo: "sem_slots" };

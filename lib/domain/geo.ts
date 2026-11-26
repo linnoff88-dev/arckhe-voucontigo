@@ -1,6 +1,6 @@
 /**
  * Geografia: raio de atendimento (PLANO §7.2 "Regras aplicadas automaticamente").
- * O cálculo é puro; a geocodificação fica atrás de uma interface para que os
+ * O cálculo é puro; a geocodificaçêo fica atrás de uma interface para que os
  * testes nunca façam HTTP real.
  */
 
@@ -29,7 +29,7 @@ export function dentroDoRaio(base: Ponto, ponto: Ponto, raio_km: number): boolea
   return distanciaKm(base, ponto) <= raio_km;
 }
 
-/** Converte texto em coordenadas. Null quando não encontra. */
+/** Converte texto em coordenadas. Null quando nêo encontra. */
 export interface Geocoder {
   geocodificar(endereco: string): Promise<Ponto | null>;
 }
@@ -92,7 +92,7 @@ export class NominatimGeocoder implements Geocoder {
 }
 
 /**
- * Nominatim quando GEOCODING_URL estiver definido; senão um Fake vazio
+ * Nominatim quando GEOCODING_URL estiver definido; senêo um Fake vazio
  * (que devolve null e faz o sistema cair no comportamento manual).
  */
 export function criarGeocoder(env: Record<string, string | undefined> = process.env): Geocoder {

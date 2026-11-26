@@ -25,7 +25,7 @@ export const SERVICOS: Servico[] = [
     emoji: "🚗",
     titulo: "Levar e buscar",
     texto:
-      "Levamos e buscamos em compromissos marcados, sem pressa e com atenção no caminho de ida e de volta.",
+      "Levamos e buscamos em compromissos marcados, sem pressa e com atençêo no caminho de ida e de volta.",
   },
   {
     emoji: "🛒",
@@ -43,7 +43,7 @@ export const SERVICOS: Servico[] = [
     emoji: "🌳",
     titulo: "Passeios e atividades",
     texto:
-      "Acompanhamento em salão, igreja, eventos, caminhadas e passeios — presença para viver bem fora de casa.",
+      "Acompanhamento em salêo, igreja, eventos, caminhadas e passeios — presença para viver bem fora de casa.",
   },
   {
     emoji: "💬",
@@ -125,9 +125,9 @@ export const PLANOS: Plano[] = [
 
 export const NAO_FAZEMOS: string[] = [
   "Cuidados médicos ou de enfermagem",
-  "Administração de medicamentos",
+  "Administraçêo de medicamentos",
   "Curativos, injeções ou qualquer procedimento de saúde",
-  "Orientação ou decisão sobre tratamento",
+  "Orientaçêo ou decisêo sobre tratamento",
 ];
 
 export type PerguntaFaq = { pergunta: string; resposta: string };
@@ -141,12 +141,12 @@ export const FAQ: PerguntaFaq[] = [
   {
     pergunta: "Posso cancelar ou remarcar?",
     resposta:
-      "Pode. Imprevistos acontecem e a gente entende. Basta avisar pelo WhatsApp assim que souber — as condições de cancelamento e remarcação são combinadas na hora do agendamento, de forma clara e sem surpresa.",
+      "Pode. Imprevistos acontecem e a gente entende. Basta avisar pelo WhatsApp assim que souber — as condições de cancelamento e remarcaçêo sêo combinadas na hora do agendamento, de forma clara e sem surpresa.",
   },
   {
-    pergunta: "Qual é a região de atendimento?",
+    pergunta: "Qual é a regiêo de atendimento?",
     resposta:
-      "Atendemos a cidade e a região próxima, dentro do raio combinado no primeiro contato. Destinos mais distantes continuam possíveis, com o deslocamento especial acertado à parte antes do agendamento.",
+      "Atendemos a cidade e a regiêo próxima, dentro do raio combinado no primeiro contato. Destinos mais distantes continuam possíveis, com o deslocamento especial acertado à parte antes do agendamento.",
   },
   {
     pergunta: "Como eu recebo o relatório?",
@@ -156,7 +156,7 @@ export const FAQ: PerguntaFaq[] = [
   {
     pergunta: "Como funciona o pagamento?",
     resposta:
-      "Por PIX, conforme combinado no agendamento — avulso por acompanhamento ou pacote mensal de horas. Custos extras como estacionamento e pedágio, quando houver, são informados e cobrados à parte.",
+      "Por PIX, conforme combinado no agendamento — avulso por acompanhamento ou pacote mensal de horas. Custos extras como estacionamento e pedágio, quando houver, sêo informados e cobrados à parte.",
   },
   {
     pergunta: "Quem vai acompanhar a minha família?",

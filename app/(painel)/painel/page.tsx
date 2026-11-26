@@ -228,7 +228,7 @@ export default async function HojePage() {
         >
           {saldoBaixo.length === 0 ? (
             <p className="text-sm text-vc-texto/60">
-              Todos os pacotes ativos estão com saldo acima de{" "}
+              Todos os pacotes ativos estêo com saldo acima de{" "}
               {fmtHoras(cfg.saldo_baixo_horas)}.
             </p>
           ) : (

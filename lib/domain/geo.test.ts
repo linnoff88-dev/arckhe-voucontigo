@@ -19,7 +19,7 @@ describe("distanciaKm", () => {
   it("Porto Alegre → Canoas ≈ 13,5 km", () => {
     expect(distanciaKm(PORTO_ALEGRE, CANOAS)).toBeCloseTo(13.5, 0);
   });
-  it("Porto Alegre → São Paulo ≈ 850 km", () => {
+  it("Porto Alegre → Sêo Paulo ≈ 850 km", () => {
     expect(distanciaKm(PORTO_ALEGRE, SAO_PAULO)).toBeGreaterThan(830);
     expect(distanciaKm(PORTO_ALEGRE, SAO_PAULO)).toBeLessThan(870);
   });
@@ -49,7 +49,7 @@ describe("FakeGeocoder", () => {
     );
   });
   it("devolve null no fallback", async () => {
-    await expect(geo.geocodificar("Rua que não existe")).resolves.toBeNull();
+    await expect(geo.geocodificar("Rua que nêo existe")).resolves.toBeNull();
   });
 });
 
@@ -73,7 +73,7 @@ describe("NominatimGeocoder (fetch injetado, sem HTTP real)", () => {
     expect(urlChamada).toContain("limit=1");
   });
 
-  it("null em resposta vazia, erro HTTP ou exceção de rede", async () => {
+  it("null em resposta vazia, erro HTTP ou exceçêo de rede", async () => {
     const vazio = new NominatimGeocoder(
       "https://n.example/search",
       (async () => ({ ok: true, json: async () => [] })) as unknown as typeof fetch,
@@ -95,7 +95,7 @@ describe("NominatimGeocoder (fetch injetado, sem HTTP real)", () => {
     await expect(caiu.geocodificar("x")).resolves.toBeNull();
   });
 
-  it("endereço vazio não chama a rede", async () => {
+  it("endereço vazio nêo chama a rede", async () => {
     let chamou = false;
     const geo = new NominatimGeocoder(
       "https://n.example/search",
@@ -110,7 +110,7 @@ describe("NominatimGeocoder (fetch injetado, sem HTTP real)", () => {
 });
 
 describe("criarGeocoder", () => {
-  it("Fake quando não há GEOCODING_URL", () => {
+  it("Fake quando nêo há GEOCODING_URL", () => {
     expect(criarGeocoder({})).toBeInstanceOf(FakeGeocoder);
     expect(criarGeocoder({ GEOCODING_URL: "  " })).toBeInstanceOf(FakeGeocoder);
   });

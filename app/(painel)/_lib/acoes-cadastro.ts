@@ -86,7 +86,7 @@ export async function criarCliente(
     return {
       erro: error.message.includes("cliente_whatsapp_idx")
         ? "Já existe um cliente com esse WhatsApp."
-        : `Não foi possível salvar: ${error.message}`,
+        : `Nêo foi possível salvar: ${error.message}`,
     };
   }
 
@@ -106,7 +106,7 @@ export async function editarCliente(
 ): Promise<Estado> {
   await exigirPerfil();
   const id = String(formData.get("id") ?? "");
-  if (!id) return { erro: "Cliente não identificado." };
+  if (!id) return { erro: "Cliente nêo identificado." };
 
   const parsed = lerCliente(formData);
   if (!parsed.success) {
@@ -127,7 +127,7 @@ export async function editarCliente(
     })
     .eq("id", id);
 
-  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível salvar: ${error.message}` };
 
   revalidatePath("/painel/clientes");
   revalidatePath(`/painel/clientes/${id}`);
@@ -139,7 +139,7 @@ export async function editarCliente(
 /* -------------------------------------------------------------------------- */
 
 const esquemaAcompanhado = z.object({
-  cliente_id: z.string().uuid("Cliente não identificado."),
+  cliente_id: z.string().uuid("Cliente nêo identificado."),
   nome: z.string().trim().min(2, "Informe o nome."),
   apelido: z.string().nullable(),
   data_nascimento: z.string().nullable(),
@@ -187,7 +187,7 @@ export async function salvarAcompanhado(
     ? await supabase.from("acompanhado").update(parsed.data).eq("id", id)
     : await supabase.from("acompanhado").insert(parsed.data);
 
-  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível salvar: ${error.message}` };
 
   await registrarEvento({
     tipo: id ? "acompanhado.editado" : "acompanhado.criado",

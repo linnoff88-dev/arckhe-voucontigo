@@ -62,7 +62,7 @@ describe("GET /api/cron/renovacoes", () => {
     expect((await GET(req("errado"))).status).toBe(401);
   });
 
-  it("gera a cobrança de renovação e avisa o cliente", async () => {
+  it("gera a cobrança de renovaçêo e avisa o cliente", async () => {
     ctx.store = novoStore(somarDias(dataSP(), 2));
 
     const r = await GET(req());
@@ -80,7 +80,7 @@ describe("GET /api/cron/renovacoes", () => {
     expect(ctx.store.evento.some((e) => e.tipo === "renovacao.cobranca_gerada")).toBe(true);
   });
 
-  it("é idempotente: a segunda rodada não gera outra cobrança", async () => {
+  it("é idempotente: a segunda rodada nêo gera outra cobrança", async () => {
     ctx.store = novoStore(somarDias(dataSP(), 2));
     await GET(req());
     const r = await GET(req());
@@ -88,14 +88,14 @@ describe("GET /api/cron/renovacoes", () => {
     expect(ctx.store.pagamento).toHaveLength(1);
   });
 
-  it("ignora pacotes que ainda estão longe do vencimento", async () => {
+  it("ignora pacotes que ainda estêo longe do vencimento", async () => {
     ctx.store = novoStore(somarDias(dataSP(), 20));
     const r = await GET(req());
     expect(await r.json()).toMatchObject({ cobrancas: 0 });
     expect(ctx.store.pagamento).toHaveLength(0);
   });
 
-  it("respeita renovacao_aviso_dias da configuração", async () => {
+  it("respeita renovacao_aviso_dias da configuraçêo", async () => {
     ctx.store = novoStore(somarDias(dataSP(), 8));
     ctx.store.configuracao.push({ chave: "renovacao_aviso_dias", valor: "10" });
     const r = await GET(req());
@@ -115,7 +115,7 @@ describe("GET /api/cron/renovacoes", () => {
     expect((ev.payload as { renovado: boolean }).renovado).toBe(false);
   });
 
-  it("pacote vencido com renovação paga expira sem contar como abandono", async () => {
+  it("pacote vencido com renovaçêo paga expira sem contar como abandono", async () => {
     ctx.store = novoStore(somarDias(dataSP(), -1));
     ctx.store.pagamento.push({
       id: "pag-ren",
@@ -133,7 +133,7 @@ describe("GET /api/cron/renovacoes", () => {
     expect(ctx.store.pacote[0].status).toBe("expirado");
   });
 
-  it("não mexe em pacote de plano avulso", async () => {
+  it("nêo mexe em pacote de plano avulso", async () => {
     ctx.store = novoStore(somarDias(dataSP(), 2));
     ctx.store.pacote[0].plano_id = "pln-2";
     const r = await GET(req());

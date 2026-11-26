@@ -104,7 +104,7 @@ describe("POST /api/asaas/webhook", () => {
     expect(ctx.store.evento.filter((e) => e.tipo === "pagamento.pago")).toHaveLength(1);
   });
 
-  it("RECEIVED e CONFIRMED (ids diferentes) não duplicam o efeito", async () => {
+  it("RECEIVED e CONFIRMED (ids diferentes) nêo duplicam o efeito", async () => {
     ctx.store.pagamento.push(pagamentoPendente());
     await POST(req({ id: "evt_r", event: "PAYMENT_RECEIVED", payment: { id: "pay_1" } }));
     const segundo = await POST(req({ id: "evt_c", event: "PAYMENT_CONFIRMED", payment: { id: "pay_1" } }));
@@ -138,7 +138,7 @@ describe("POST /api/asaas/webhook", () => {
     expect(ctx.store.evento.some((e) => e.tipo === "pagamento.estornado")).toBe(true);
   });
 
-  it("PAYMENT_DELETED não derruba uma cobrança já paga", async () => {
+  it("PAYMENT_DELETED nêo derruba uma cobrança já paga", async () => {
     ctx.store.pagamento.push(
       pagamentoPendente({ status: "pago", pago_em: "2026-09-20T12:00:00Z" }),
     );
@@ -146,7 +146,7 @@ describe("POST /api/asaas/webhook", () => {
     expect(ctx.store.pagamento[0].status).toBe("pago");
   });
 
-  it("renovação paga cria o pacote seguinte (30 dias a partir do fim do atual)", async () => {
+  it("renovaçêo paga cria o pacote seguinte (30 dias a partir do fim do atual)", async () => {
     ctx.store.pacote.push({
       id: "pac-1",
       cliente_id: "cli-1",
@@ -177,7 +177,7 @@ describe("POST /api/asaas/webhook", () => {
     expect(ctx.store.evento.some((e) => e.tipo === "pacote.renovado")).toBe(true);
   });
 
-  it("pagamento comum ligado a pacote NÃO gera renovação", async () => {
+  it("pagamento comum ligado a pacote NêO gera renovaçêo", async () => {
     ctx.store.pacote.push({
       id: "pac-1",
       cliente_id: "cli-1",
@@ -194,7 +194,7 @@ describe("POST /api/asaas/webhook", () => {
     expect(ctx.store.pacote).toHaveLength(1);
   });
 
-  it("pagamento desconhecido responde 200 e registra órfão", async () => {
+  it("pagamento desconhecido responde 200 e registra órfêo", async () => {
     const r = await POST(req({ id: "evt_x", event: "PAYMENT_RECEIVED", payment: { id: "pay_nao_existe" } }));
     expect(r.status).toBe(200);
     expect(ctx.store.evento.some((e) => e.tipo === "asaas.webhook.orfao")).toBe(true);

@@ -1,6 +1,6 @@
 /**
- * Notificação simples para o grupo de gestão no Telegram.
- * Sem dependências (não usa grammy). Falha em silêncio se as env não existirem
+ * Notificaçêo simples para o grupo de gestêo no Telegram.
+ * Sem dependências (nêo usa grammy). Falha em silêncio se as env nêo existirem
  * ou se a API do Telegram responder erro — nunca derruba o fluxo do chamador.
  */
 export async function notificarGestao(texto: string): Promise<boolean> {

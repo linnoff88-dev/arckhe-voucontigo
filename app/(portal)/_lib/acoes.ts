@@ -43,9 +43,9 @@ export async function cancelarAtendimento(
 
   const { cliente } = await exigirFamiliar();
   const atendimento = await buscarAtendimento(cliente.id, parsed.data.atendimento_id);
-  if (!atendimento) return { erro: "Não encontramos esse acompanhamento." };
+  if (!atendimento) return { erro: "Nêo encontramos esse acompanhamento." };
   if (!STATUS_CANCELAVEIS.includes(atendimento.status)) {
-    return { erro: "Esse acompanhamento não pode mais ser cancelado por aqui." };
+    return { erro: "Esse acompanhamento nêo pode mais ser cancelado por aqui." };
   }
 
   const supabase = await createClient();
@@ -54,7 +54,7 @@ export async function cancelarAtendimento(
     p_motivo: parsed.data.motivo,
     p_canal: "painel",
   });
-  if (error) return { erro: "Não conseguimos cancelar agora. Fale com a gente no WhatsApp." };
+  if (error) return { erro: "Nêo conseguimos cancelar agora. Fale com a gente no WhatsApp." };
 
   await registrarEvento(
     cliente.id,
@@ -131,7 +131,7 @@ export async function solicitarAcompanhamento(
     p_canal: "painel",
   });
   if (error) {
-    return { erro: "Não conseguimos registrar o pedido agora. Fale com a gente no WhatsApp." };
+    return { erro: "Nêo conseguimos registrar o pedido agora. Fale com a gente no WhatsApp." };
   }
 
   await registrarEvento(cliente.id, "atendimento.solicitado", "painel", {
@@ -176,7 +176,7 @@ export async function enviarHorariosPorEmail(
 
   const { cliente, userEmail } = await exigirFamiliar();
   const destino = cliente.email ?? userEmail;
-  if (!destino) return { erro: "Não temos um e-mail no seu cadastro." };
+  if (!destino) return { erro: "Nêo temos um e-mail no seu cadastro." };
 
   const { texto } = await montarTextoHorarios(dur.data, cliente.nome);
   const email = criarEmailClient();
@@ -186,7 +186,7 @@ export async function enviarHorariosPorEmail(
     mensagemParaHtml(texto),
     texto,
   );
-  if (!r.ok) return { erro: "Não conseguimos enviar o e-mail agora." };
+  if (!r.ok) return { erro: "Nêo conseguimos enviar o e-mail agora." };
 
   await registrarEvento(cliente.id, "horarios_livres.enviado", "email", {
     duracao_min: dur.data,
@@ -203,12 +203,12 @@ export async function enviarHorariosPorWhatsApp(
   if (!dur.success) return { erro: "Escolha 2h ou 4h." };
 
   const { cliente } = await exigirFamiliar();
-  if (!cliente.whatsapp) return { erro: "Não temos um WhatsApp no seu cadastro." };
+  if (!cliente.whatsapp) return { erro: "Nêo temos um WhatsApp no seu cadastro." };
 
   const { texto } = await montarTextoHorarios(dur.data, cliente.nome);
   const wa = criarWhatsAppClient();
   const r = await wa.enviarTexto(cliente.whatsapp, texto);
-  if (!r.ok) return { erro: "Não conseguimos enviar pelo WhatsApp agora." };
+  if (!r.ok) return { erro: "Nêo conseguimos enviar pelo WhatsApp agora." };
 
   await registrarEvento(cliente.id, "horarios_livres.enviado", "whatsapp", {
     duracao_min: dur.data,
@@ -216,7 +216,7 @@ export async function enviarHorariosPorWhatsApp(
   return { ok: "Enviamos no seu WhatsApp." };
 }
 
-// ---------------------------------------------------------------- sessão
+// ---------------------------------------------------------------- sessêo
 
 export async function sairDoPortal() {
   const supabase = await createClient();

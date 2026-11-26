@@ -75,7 +75,7 @@ export async function contarAguardandoHumano(
   return count ?? 0;
 }
 
-/** Responde pela gestão e registra o evento. */
+/** Responde pela gestêo e registra o evento. */
 export async function responderConversa(
   whatsapp: string,
   texto: string,
@@ -87,7 +87,7 @@ export async function responderConversa(
   if (!texto.trim()) return { ok: false, erro: "Escreva a mensagem." };
 
   const enviado = await enviarMensagemGestao(numero, texto);
-  if (!enviado) return { ok: false, erro: "Não foi possível enviar a mensagem." };
+  if (!enviado) return { ok: false, erro: "Nêo foi possível enviar a mensagem." };
 
   await registrarEvento(db, {
     tipo: "conversa.respondida",
@@ -107,7 +107,7 @@ export async function liberarBot(
   if (!numero) return { ok: false, erro: "Número de WhatsApp inválido." };
 
   const ok = await liberarConversaCompat(numero);
-  if (!ok) return { ok: false, erro: "Não foi possível liberar o bot." };
+  if (!ok) return { ok: false, erro: "Nêo foi possível liberar o bot." };
 
   await registrarEvento(db, {
     tipo: "conversa.liberada",

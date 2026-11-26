@@ -162,7 +162,7 @@ export default async function MinhaContaPage() {
       <section className={CARTAO}>
         <h2 className={TITULO}>Saldo de horas</h2>
         {pacotesAtivos.length === 0 ? (
-          <p className="mt-3 text-base text-vc-texto/75">Você não tem pacote ativo no momento.</p>
+          <p className="mt-3 text-base text-vc-texto/75">Você nêo tem pacote ativo no momento.</p>
         ) : (
           <ul className="mt-4 space-y-4">
             {pacotesAtivos.map((p) => {
@@ -202,7 +202,7 @@ export default async function MinhaContaPage() {
       <section className={CARTAO}>
         <h2 className={TITULO}>Relatórios</h2>
         {relatorios.length === 0 ? (
-          <p className="mt-3 text-base text-vc-texto/75">Ainda não há relatórios por aqui.</p>
+          <p className="mt-3 text-base text-vc-texto/75">Ainda nêo há relatórios por aqui.</p>
         ) : (
           <>
             <ul className="mt-4 space-y-4">
@@ -306,7 +306,7 @@ export default async function MinhaContaPage() {
             rel="noopener noreferrer"
             className="font-semibold text-vc-marrom underline underline-offset-4"
           >
-            Pedir alteração no WhatsApp
+            Pedir alteraçêo no WhatsApp
           </a>
         </p>
       </section>

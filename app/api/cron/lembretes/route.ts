@@ -1,7 +1,7 @@
 /**
  * Cron diário (Vercel Hobby: só diário). Faz, nesta ordem:
  *  1. lembrete D-1 AO CLIENTE (WhatsApp/e-mail) via lib/automacao;
- *  2. resumo interno no Telegram (agenda de amanhã + o que saiu);
+ *  2. resumo interno no Telegram (agenda de amanhê + o que saiu);
  *  3. relatórios pendentes (concluído há > 2h sem relatorio_enviado_em);
  *  4. pacotes com saldo <= saldo_baixo_horas;
  *  5. leads novos sem contato há > 24h;
@@ -26,7 +26,7 @@ const TEMPLATE_SALDO_PADRAO =
 
 export async function GET(request: Request): Promise<Response> {
   if (!cronAutorizado(request)) {
-    return respostaJson({ erro: "não autorizado" }, 401);
+    return respostaJson({ erro: "nêo autorizado" }, 401);
   }
 
   const db = admin();
@@ -39,15 +39,15 @@ export async function GET(request: Request): Promise<Response> {
   const d1 = await enviarLembretesD1(amanha);
   blocos.push(d1.resumoTelegram);
 
-  // 2. agenda de amanhã (visão da gestão) ------------------------------------
+  // 2. agenda de amanhê (visêo da gestêo) ------------------------------------
   const deAmanha = (await atendimentosEntre(amanha, amanha, db)).filter(
     (a) => !["cancelado_cliente", "cancelado_operacao"].includes(a.status),
   );
   blocos.push(
     deAmanha.length === 0
-      ? `📅 <b>Amanhã (${ddmm(amanha)})</b>\nNenhum atendimento.`
+      ? `📅 <b>Amanhê (${ddmm(amanha)})</b>\nNenhum atendimento.`
       : [
-          `📅 <b>Amanhã — ${ddmm(amanha)} (${diaSemana(amanha)})</b>`,
+          `📅 <b>Amanhê — ${ddmm(amanha)} (${diaSemana(amanha)})</b>`,
           ...deAmanha.map(
             (a) =>
               `🕐 <b>${escapeHtml(a.hora_prevista_inicio.slice(0, 5))}</b> — ${escapeHtml(

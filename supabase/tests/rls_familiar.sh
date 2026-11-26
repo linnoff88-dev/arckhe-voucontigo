@@ -5,15 +5,15 @@
 #
 #   bash supabase/tests/rls_familiar.sh
 #
-# Tudo roda dentro de uma transação que termina em ROLLBACK: o banco fica
-# exatamente como estava. Sai com código != 0 se qualquer verificação falhar.
+# Tudo roda dentro de uma transaçêo que termina em ROLLBACK: o banco fica
+# exatamente como estava. Sai com código != 0 se qualquer verificaçêo falhar.
 # =============================================================================
 set -uo pipefail
 
 CONTAINER="${SUPABASE_DB_CONTAINER:-supabase_db_voucontigo}"
 
 if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
-  echo "FALHA: container $CONTAINER não está rodando (npx supabase start)" >&2
+  echo "FALHA: container $CONTAINER nêo está rodando (npx supabase start)" >&2
   exit 1
 fi
 
@@ -76,7 +76,7 @@ begin
   values ('bbbbbbbb-0000-0000-0000-000000000001', c2, a2, 'exame', 'Rua Dois, 2',
           'Laboratório', (current_date + 5), '15:00', 120, 'agendado', 40000);
 
-  -- conversa de WhatsApp (para provar que anon não enxerga nada)
+  -- conversa de WhatsApp (para provar que anon nêo enxerga nada)
   insert into public.conversa_whatsapp (whatsapp, cliente_id) values ('5551900000001', c1);
 end
 $fix$;
@@ -86,7 +86,7 @@ grant all on resultado_teste to authenticated, anon;
 grant all on sequence resultado_teste_ordem_seq to authenticated, anon;
 
 -- ---------------------------------------------------------------------------
--- 1. O trigger de signup NÃO cria perfil para familiar (senão viraria equipe)
+-- 1. O trigger de signup NêO cria perfil para familiar (senêo viraria equipe)
 -- ---------------------------------------------------------------------------
 insert into resultado_teste (caso, ok, detalhe)
 select 'familiar nao tem linha em perfil',
@@ -127,7 +127,7 @@ select 'SELECT acompanhado devolve só o próprio', count(*) = 1 and min(nome) =
        'linhas: ' || count(*) from public.acompanhado;
 
 insert into resultado_teste (caso, ok, detalhe)
-select 'configuracao: vê template_* e horario_*, não vê chave_pix',
+select 'configuracao: vê template_* e horario_*, nêo vê chave_pix',
        count(*) filter (where chave = 'template_confirmacao') = 1
        and count(*) filter (where chave = 'horario_inicio') = 1
        and count(*) filter (where chave = 'dias_semana') = 1
@@ -149,10 +149,10 @@ begin
    where id = 'aaaaaaaa-0000-0000-0000-000000000001';
   get diagnostics n = row_count;
   insert into resultado_teste (caso, ok, detalhe)
-  values ('UPDATE direto do familiar não altera nada', n = 0, 'linhas afetadas: ' || n);
+  values ('UPDATE direto do familiar nêo altera nada', n = 0, 'linhas afetadas: ' || n);
 exception when others then
   insert into resultado_teste (caso, ok, detalhe)
-  values ('UPDATE direto do familiar não altera nada', true, 'negado: ' || sqlerrm);
+  values ('UPDATE direto do familiar nêo altera nada', true, 'negado: ' || sqlerrm);
 end
 $t$;
 
@@ -164,7 +164,7 @@ declare r jsonb;
 begin
   r := public.cancelar_atendimento_familiar('bbbbbbbb-0000-0000-0000-000000000001', 'tentativa');
   insert into resultado_teste (caso, ok, detalhe)
-  values ('cancelar atendimento do cliente 2 falha', false, 'NÃO falhou: ' || r::text);
+  values ('cancelar atendimento do cliente 2 falha', false, 'NêO falhou: ' || r::text);
 exception when others then
   insert into resultado_teste (caso, ok, detalhe)
   values ('cancelar atendimento do cliente 2 falha', true, sqlerrm);
@@ -215,7 +215,7 @@ select 'status e taxa gravados no atendimento',
               'aaaaaaaa-0000-0000-0000-000000000002');
 
 -- ---------------------------------------------------------------------------
--- 6. solicitar_atendimento pelo próprio familiar funciona, para outro não
+-- 6. solicitar_atendimento pelo próprio familiar funciona, para outro nêo
 -- ---------------------------------------------------------------------------
 do $t$
 declare a public.atendimento; c2 uuid; a2 uuid;
@@ -247,7 +247,7 @@ begin
   set local role authenticated;
   perform public.solicitar_atendimento(c2, a2, 'consulta', current_date + 7, '09:00');
   insert into resultado_teste (caso, ok, detalhe)
-  values ('solicitar_atendimento para o cliente 2 falha', false, 'NÃO falhou');
+  values ('solicitar_atendimento para o cliente 2 falha', false, 'NêO falhou');
 exception when others then
   insert into resultado_teste (caso, ok, detalhe)
   values ('solicitar_atendimento para o cliente 2 falha', true, sqlerrm);
@@ -267,11 +267,11 @@ begin
   select count(*) into n from public.conversa_whatsapp;
   reset role;
   insert into resultado_teste (caso, ok, detalhe)
-  values ('anon não lê conversa_whatsapp', n = 0, 'linhas: ' || n);
+  values ('anon nêo lê conversa_whatsapp', n = 0, 'linhas: ' || n);
 exception when others then
   reset role;
   insert into resultado_teste (caso, ok, detalhe)
-  values ('anon não lê conversa_whatsapp', true, 'negado: ' || sqlerrm);
+  values ('anon nêo lê conversa_whatsapp', true, 'negado: ' || sqlerrm);
 end
 $t$;
 
@@ -283,11 +283,11 @@ begin
   values (gen_random_uuid(), 'entrada', 'hack');
   reset role;
   insert into resultado_teste (caso, ok, detalhe)
-  values ('anon não escreve em mensagem_whatsapp', false, 'NÃO falhou');
+  values ('anon nêo escreve em mensagem_whatsapp', false, 'NêO falhou');
 exception when others then
   reset role;
   insert into resultado_teste (caso, ok, detalhe)
-  values ('anon não escreve em mensagem_whatsapp', true, sqlerrm);
+  values ('anon nêo escreve em mensagem_whatsapp', true, sqlerrm);
 end
 $t$;
 
@@ -300,11 +300,11 @@ begin
   select count(*) into n from public.conversa_whatsapp;
   reset role;
   insert into resultado_teste (caso, ok, detalhe)
-  values ('familiar não lê conversa_whatsapp', n = 0, 'linhas: ' || n);
+  values ('familiar nêo lê conversa_whatsapp', n = 0, 'linhas: ' || n);
 exception when others then
   reset role;
   insert into resultado_teste (caso, ok, detalhe)
-  values ('familiar não lê conversa_whatsapp', true, 'negado: ' || sqlerrm);
+  values ('familiar nêo lê conversa_whatsapp', true, 'negado: ' || sqlerrm);
 end
 $t$;
 

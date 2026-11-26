@@ -16,7 +16,7 @@ const ORIGEM_LABEL: Record<OrigemLead, string> = {
   landing: "Site / landing",
   instagram: "Instagram",
   whatsapp: "WhatsApp",
-  indicacao: "Indicação",
+  indicacao: "Indicaçêo",
   clinica: "Clínica parceira",
   outro: "Outro",
 };
@@ -139,8 +139,8 @@ export default function FormCliente({
           />
           <span>
             O cliente autorizou o uso dos dados pessoais dele e da pessoa
-            acompanhada para a prestação do serviço (LGPD). Não registramos
-            medicação, diagnóstico nem prontuário.
+            acompanhada para a prestaçêo do serviço (LGPD). Nêo registramos
+            medicaçêo, diagnóstico nem prontuário.
           </span>
         </label>
         {valores.consentimento_lgpd_em ? (

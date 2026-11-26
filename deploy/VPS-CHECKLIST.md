@@ -5,14 +5,14 @@ A VPS já tem Docker, Caddy (rede `inemadlp_default`, serve dlp.inema.club) e ~1
 
 ## 0. Contas externas (fora da VPS, feitas pela fundadora)
 - [ ] **Supabase Cloud**: criar projeto; anotar URL, anon key, service role key. Em Auth → URL Configuration adicionar Redirect URLs `https://voucontigo.inema.club/entrar/callback` e `https://voucontigo.inema.club/login/callback`.
-- [ ] **Telegram**: criar bot no @BotFather → token; criar grupo de gestão, adicionar o bot, pegar o chat id.
+- [ ] **Telegram**: criar bot no @BotFather → token; criar grupo de gestêo, adicionar o bot, pegar o chat id.
 - [ ] **Asaas**: conta (sandbox primeiro) → API key; em Integrações → Webhooks apontar `https://voucontigo.inema.club/api/asaas/webhook` com token de acesso = `ASAAS_WEBHOOK_TOKEN`.
 - [ ] **Resend** (opcional, e-mail): API key + domínio verificado.
 - [ ] **DNS**: registros A `voucontigo.inema.club` e `evolution.inema.club` → 91.107.207.165.
-- [ ] **Regras do negócio** (vão no painel → Configurações depois): raio km, endereço/lat/lng base, tolerância de espera, cancelamento grátis (h) e taxa (%), chave PIX, WhatsApp da empresa.
+- [ ] **Regras do negócio** (vêo no painel → Configurações depois): raio km, endereço/lat/lng base, tolerância de espera, cancelamento grátis (h) e taxa (%), chave PIX, WhatsApp da empresa.
 
 ## 1. Preparar a VPS
-- [ ] Liberar disco: `docker system prune -f` e `docker builder prune -f` (~5 GB recuperáveis; não remove containers ativos).
+- [ ] Liberar disco: `docker system prune -f` e `docker builder prune -f` (~5 GB recuperáveis; nêo remove containers ativos).
 - [ ] `mkdir -p /root/projetos && cd /root/projetos && git clone https://github.com/inematds/voucontigo.git && cd voucontigo`
 
 ## 2. Banco: aplicar migrations no Supabase Cloud
@@ -40,9 +40,9 @@ A VPS já tem Docker, Caddy (rede `inemadlp_default`, serve dlp.inema.club) e ~1
 - [ ] `cp deploy/vps-cron.example /etc/cron.d/voucontigo`, trocar `CRON_SECRET` pelo valor real; `chmod 644`. Rotas: `/api/cron/lembretes` 07:00, `/api/cron/lembrete-2h` a cada hora, `/api/cron/renovacoes` 06:30.
 - [ ] Testar uma: `curl -H "Authorization: Bearer <CRON_SECRET>" https://voucontigo.inema.club/api/cron/lembretes` → `{"ok":true,...}`.
 
-## 7. Validação ponta a ponta
-- [ ] Mandar "oi" de outro celular para o número do Vou Contigo → bot responde boas-vindas e a gestão recebe aviso no Telegram (lead).
-- [ ] Cadastrar esse número como cliente no painel, mandar "menu" → opções 1–5 funcionam; opção 3 lista horários livres.
+## 7. Validaçêo ponta a ponta
+- [ ] Mandar "oi" de outro celular para o número do Vou Contigo → bot responde boas-vindas e a gestêo recebe aviso no Telegram (lead).
+- [ ] Cadastrar esse número como cliente no painel, mandar "menu" → opções 1–5 funcionam; opçêo 3 lista horários livres.
 - [ ] Criar um atendimento, iniciar/finalizar no painel → relatório chega no WhatsApp do cliente.
 - [ ] Gerar PIX no financeiro (sandbox Asaas) → QR aparece; simular pagamento no sandbox → status vira pago.
 - [ ] Familiar entra em `/entrar` com e-mail cadastrado → vê visitas, saldo, relatórios.

@@ -1,6 +1,6 @@
 /**
  * Contrato de envio de e-mail transacional (horários livres, relatórios, cobranças).
- * Implementação real: Resend via REST (sem SDK). Sem RESEND_API_KEY → Fake compartilhado.
+ * Implementaçêo real: Resend via REST (sem SDK). Sem RESEND_API_KEY → Fake compartilhado.
  */
 
 export interface ResultadoEmail {

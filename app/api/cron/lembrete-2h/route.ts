@@ -1,10 +1,10 @@
 /**
- * Cron horário. Atendimentos que começam nas próximas 2h e ainda não têm
+ * Cron horário. Atendimentos que começam nas próximas 2h e ainda nêo têm
  * evento 'lembrete_2h' → a mensagem vai DIRETO ao cliente (WhatsApp/e-mail)
- * via lib/automacao, e a gestão recebe o resumo no Telegram.
+ * via lib/automacao, e a gestêo recebe o resumo no Telegram.
  *
- * Fuso: `data` + `hora_prevista_inicio` são horário de parede de São Paulo
- * (-03:00, sem horário de verão); a Vercel roda em UTC.
+ * Fuso: `data` + `hora_prevista_inicio` sêo horário de parede de Sêo Paulo
+ * (-03:00, sem horário de verêo); a Vercel roda em UTC.
  */
 import { admin, registrarEvento } from "@/lib/telegram/dados";
 import { notificarGestao } from "@/lib/telegram/notificacoes";
@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request): Promise<Response> {
   if (!cronAutorizado(request)) {
-    return respostaJson({ erro: "não autorizado" }, 401);
+    return respostaJson({ erro: "nêo autorizado" }, 401);
   }
 
   const agora = new Date();

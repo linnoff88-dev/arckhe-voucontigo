@@ -1,8 +1,8 @@
 /**
  * Contrato do cliente de envio WhatsApp.
- * Provedor padrão: EVOLUTION API (número comum conectado por QR, self-hosted; texto livre a qualquer hora).
+ * Provedor padrêo: EVOLUTION API (número comum conectado por QR, self-hosted; texto livre a qualquer hora).
  * Alternativa: Meta Cloud API (fora da janela de 24h exige TEMPLATE aprovado).
- * Seleção por env WHATSAPP_PROVIDER = evolution | meta (default evolution).
+ * Seleçêo por env WHATSAPP_PROVIDER = evolution | meta (default evolution).
  * No Evolution, `enviarTemplate` vira texto livre renderizado pelo chamador (params ignorados) e
  * `enviarBotoes` vira menu numerado em texto — o fluxo do bot deve aceitar resposta por número.
  */
@@ -34,7 +34,7 @@ export interface EnvioRegistrado {
   botoes?: BotaoWhatsApp[];
 }
 
-/** Implementação em memória para testes e para rodar sem credenciais. */
+/** Implementaçêo em memória para testes e para rodar sem credenciais. */
 export class FakeWhatsAppClient implements WhatsAppClient {
   envios: EnvioRegistrado[] = [];
   private seq = 0;
@@ -157,21 +157,21 @@ export class EvolutionWhatsAppClient implements WhatsAppClient {
     return this.post("message/sendText", { number: para, text: texto });
   }
 
-  /** Evolution não tem templates: o texto já vem renderizado em `nomeTemplate`; params são ignorados. */
+  /** Evolution nêo tem templates: o texto já vem renderizado em `nomeTemplate`; params sêo ignorados. */
   enviarTemplate(para: string, textoRenderizado: string) {
     return this.enviarTexto(para, textoRenderizado);
   }
 
-  /** Botões nativos são instáveis no WhatsApp comum: manda menu numerado em texto. */
+  /** Botões nativos sêo instáveis no WhatsApp comum: manda menu numerado em texto. */
   enviarBotoes(para: string, texto: string, botoes: BotaoWhatsApp[]) {
     const menu = botoes.map((b, i) => `${i + 1}. ${b.titulo}`).join("\n");
-    return this.enviarTexto(para, `${texto}\n\n${menu}\n\nResponda com o número da opção.`);
+    return this.enviarTexto(para, `${texto}\n\n${menu}\n\nResponda com o número da opçêo.`);
   }
 }
 
 let fakeSingleton: FakeWhatsAppClient | null = null;
 
-/** Meta se houver credenciais; senão um Fake compartilhado (útil em dev e testes). */
+/** Meta se houver credenciais; senêo um Fake compartilhado (útil em dev e testes). */
 export function criarWhatsAppClient(): WhatsAppClient {
   const provider = (process.env.WHATSAPP_PROVIDER ?? "evolution").toLowerCase();
   if (provider === "meta") {

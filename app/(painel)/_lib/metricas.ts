@@ -56,7 +56,7 @@ export async function lerAtendimentosPeriodo(
   return (data ?? []) as unknown as LinhaMetrica[];
 }
 
-/** Cálculo em TypeScript — fallback quando a RPC metricas_validacao não existe. */
+/** Cálculo em TypeScript — fallback quando a RPC metricas_validacao nêo existe. */
 export function calcularResumo(
   linhas: LinhaMetrica[],
   de: string,
@@ -127,7 +127,7 @@ export async function lerMetricas(
         unknown
       > | null;
       if (bruto && typeof bruto === "object") {
-        // A função SQL devolve jsonb; `numeric` chega como string.
+        // A funçêo SQL devolve jsonb; `numeric` chega como string.
         const n = (chave: string, padrao: number) => {
           const v = Number(bruto[chave]);
           return Number.isFinite(v) ? v : padrao;

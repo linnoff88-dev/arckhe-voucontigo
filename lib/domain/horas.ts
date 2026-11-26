@@ -3,7 +3,7 @@
  * Espelham as funções SQL de supabase/migrations/0003_funcoes.sql.
  *
  * Regra central (PLANO §3 "Política de espera"):
- *   horas cobráveis = (duração real + espera que excede a tolerância),
+ *   horas cobráveis = (duraçêo real + espera que excede a tolerância),
  *   arredondadas para CIMA em blocos de 30 minutos.
  */
 
@@ -42,7 +42,7 @@ export function calcularHorasAtendimento(entrada: EntradaHoras): number {
   const total = minutosServico + esperaExcedente;
   if (total <= 0) return 0;
 
-  // ceil com correção de ponto flutuante (evita 120.00000000001 virar 2.5h)
+  // ceil com correçêo de ponto flutuante (evita 120.00000000001 virar 2.5h)
   const blocos = Math.ceil(Number((total / BLOCO_MINUTOS).toFixed(6)));
   return Number((blocos * (BLOCO_MINUTOS / 60)).toFixed(2));
 }
@@ -116,7 +116,7 @@ export interface Extras {
   outros_centavos: number;
   total_centavos: number;
   km_rodados: number;
-  /** true quando não houve nenhum custo extra. */
+  /** true quando nêo houve nenhum custo extra. */
   vazio: boolean;
 }
 

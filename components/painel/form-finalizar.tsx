@@ -122,7 +122,7 @@ export default function FormFinalizar({ id }: { id: string }) {
         id="observacoes_internas"
         name="observacoes_internas"
         label="Observações internas"
-        dica="Só a equipe vê. Não entra no relatório da família."
+        dica="Só a equipe vê. Nêo entra no relatório da família."
         rows={3}
       />
 

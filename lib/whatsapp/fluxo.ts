@@ -7,7 +7,7 @@
  *
  * Regras duras:
  *  - `estado = humano` silencia o bot por completo (nem "menu" reativa) até a
- *    gestão chamar `liberarConversa`.
+ *    gestêo chamar `liberarConversa`.
  *  - Nada aqui lança: falha vira log + resposta genérica, o webhook responde 200.
  */
 
@@ -52,8 +52,8 @@ import {
 import type { MensagemNormalizada } from "./normalizar";
 
 /** As RPCs `solicitar_atendimento` e `cancelar_atendimento_familiar` (0005) já
- *  gravam `evento` com o `p_canal` recebido — o fluxo NÃO grava de novo, senão a
- *  timeline do painel mostra cada ação do WhatsApp duas vezes. */
+ *  gravam `evento` com o `p_canal` recebido — o fluxo NêO grava de novo, senêo a
+ *  timeline do painel mostra cada açêo do WhatsApp duas vezes. */
 const REGISTRAR_EVENTO_NO_FLUXO = false;
 
 const STATUS_ABERTOS = ["solicitado", "agendado", "confirmado"] as const;
@@ -158,7 +158,7 @@ async function carregarConversa(sb: SB, whatsapp: string): Promise<ConversaRow |
     .select("id, whatsapp, cliente_id, estado, dados")
     .single();
   if (error) {
-    // corrida: outra requisição criou primeiro
+    // corrida: outra requisiçêo criou primeiro
     const { data: existente } = await sb
       .from("conversa_whatsapp")
       .select("id, whatsapp, cliente_id, estado, dados")
@@ -267,7 +267,7 @@ async function avisarGestao(linhas: string[]) {
   try {
     await notificarGestao(linhas.filter(Boolean).join("\n"));
   } catch (e) {
-    console.error("[whatsapp] falha ao notificar gestão:", e);
+    console.error("[whatsapp] falha ao notificar gestêo:", e);
   }
 }
 
@@ -443,7 +443,7 @@ async function rotear(
   const texto = msg.texto.trim();
 
   // "menu" / "0" / "voltar" volta ao início de QUALQUER estado (menos `humano`,
-  // tratado antes — o cliente não pode se desilenciar sozinho).
+  // tratado antes — o cliente nêo pode se desilenciar sozinho).
   if (pediuMenu(texto)) {
     await mostrarMenu(sb, conversa, msg, responder);
     return;
@@ -522,9 +522,9 @@ async function menuPrincipal(
     case "4":
       return mostrarSaldo(sb, conversa, msg, responder);
     case "5":
-      return encaminharHumano(sb, conversa, "opção 5 do menu", texto, responder);
+      return encaminharHumano(sb, conversa, "opçêo 5 do menu", texto, responder);
     default:
-      // texto livre não reconhecido no menu → humano (PLANO §7.2)
+      // texto livre nêo reconhecido no menu → humano (PLANO §7.2)
       return encaminharHumano(sb, conversa, "texto livre fora do menu", texto, responder);
   }
 }
@@ -630,7 +630,7 @@ async function perguntarData(
   responder: (t: string) => Promise<void>,
 ) {
   await salvarConversa(sb, conversa, { estado: "agendar_data", dados: { rascunho } });
-  await responder("Para que dia? Pode responder *amanhã* ou a data no formato *dd/mm*.");
+  await responder("Para que dia? Pode responder *amanhê* ou a data no formato *dd/mm*.");
 }
 
 async function passoData(
@@ -647,7 +647,7 @@ async function passoData(
   const hoje = dataLocal(agora);
   const data = interpretarData(texto, hoje);
   if (!data || data < hoje) {
-    return responder("Não consegui entender a data. Tente *amanhã* ou *dd/mm* (ex.: 24/09).");
+    return responder("Nêo consegui entender a data. Tente *amanhê* ou *dd/mm* (ex.: 24/09).");
   }
 
   const { agenda, templates } = await carregarConfig(sb);
@@ -656,7 +656,7 @@ async function passoData(
 
   if (livres.length === 0) {
     return responder(
-      `Não tenho horário livre em ${formatarData(data)}. Me diga outro dia, ou mande *3* para ver os próximos horários.`,
+      `Nêo tenho horário livre em ${formatarData(data)}. Me diga outro dia, ou mande *3* para ver os próximos horários.`,
     );
   }
 
@@ -784,7 +784,7 @@ async function passoConfirmar(
 
   if (error) {
     console.error("[whatsapp] solicitar_atendimento falhou:", error);
-    return encaminharHumano(sb, conversa, "falha ao registrar solicitação", texto, responder);
+    return encaminharHumano(sb, conversa, "falha ao registrar solicitaçêo", texto, responder);
   }
 
   const atendimento_id = extrairId(data);
@@ -811,7 +811,7 @@ async function passoConfirmar(
 
   const cliente = conversa.cliente_id ? await buscarCliente(sb, conversa.cliente_id) : null;
   await avisarGestao([
-    "🟡 <b>Solicitação pelo WhatsApp — aprovar</b>",
+    "🟡 <b>Solicitaçêo pelo WhatsApp — aprovar</b>",
     `${escapeHtml(cliente?.nome ?? "—")} · ${escapeHtml(rascunho.acompanhado_nome ?? "")}`,
     `${escapeHtml(TIPO_ATENDIMENTO_LABEL[rascunho.tipo as TipoAtendimento] ?? String(rascunho.tipo))}`,
     `${escapeHtml(formatarData(rascunho.data!))} às ${escapeHtml(rascunho.hora ?? "")}`,
@@ -845,7 +845,7 @@ async function iniciarCancelamento(
   const lista = await listarProximos(sb, conversa.cliente_id!, hoje);
   if (lista.length === 0) {
     await salvarConversa(sb, conversa, { estado: "menu", dados: {} });
-    return responder("Não encontrei atendimentos marcados. Mande *1* para agendar um novo.");
+    return responder("Nêo encontrei atendimentos marcados. Mande *1* para agendar um novo.");
   }
 
   const acompanhados = await listarAcompanhados(sb, conversa.cliente_id!);
@@ -1070,7 +1070,7 @@ async function mostrarSaldo(
   }[];
 
   if (ativos.length === 0) {
-    linhas.push("Você não tem pacote ativo no momento — os atendimentos são cobrados avulsos.");
+    linhas.push("Você nêo tem pacote ativo no momento — os atendimentos sêo cobrados avulsos.");
   } else {
     const total = ativos.reduce(
       (acc, p) => acc + horasRestantes(p.horas_contratadas, p.horas_usadas),
@@ -1084,7 +1084,7 @@ async function mostrarSaldo(
   const hoje = dataLocal(new Date());
   const proximos = await listarProximos(sb, cliente_id, hoje);
   if (proximos.length === 0) {
-    linhas.push("", "Não há visita marcada. Mande *1* para agendar.");
+    linhas.push("", "Nêo há visita marcada. Mande *1* para agendar.");
   } else {
     const acompanhados = await listarAcompanhados(sb, cliente_id);
     const nomes = new Map(acompanhados.map((a) => [a.id, nomeAcompanhado(a)]));
@@ -1106,7 +1106,7 @@ async function mostrarSaldo(
 // API para o painel / inbox
 // ===========================================================================
 
-/** Envia uma mensagem escrita manualmente pela gestão e grava como saída. */
+/** Envia uma mensagem escrita manualmente pela gestêo e grava como saída. */
 export async function enviarMensagemGestao(
   whatsapp: string,
   texto: string,

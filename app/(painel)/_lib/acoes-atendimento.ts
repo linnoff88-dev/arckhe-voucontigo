@@ -24,7 +24,7 @@ import { renderTemplate } from "@/lib/domain/templates";
 
 export type Estado = { erro?: string; ok?: string };
 
-/** Nunca deixa a automação derrubar uma ação do painel. */
+/** Nunca deixa a automaçêo derrubar uma açêo do painel. */
 async function semQuebrar<T>(fn: () => Promise<T>): Promise<T | null> {
   try {
     return await fn();
@@ -42,7 +42,7 @@ function envioAutomaticoLigado(formData: FormData): boolean {
   const valores = formData.getAll("enviar_relatorio_automatico");
   if (valores.length === 0) return true;
   const ultimo = String(valores[valores.length - 1]).trim().toLowerCase();
-  return !["0", "false", "nao", "não", "off"].includes(ultimo);
+  return !["0", "false", "nao", "nêo", "off"].includes(ultimo);
 }
 
 /** Verifica o raio e registra o aviso no histórico do atendimento. */
@@ -62,7 +62,7 @@ async function registrarAvisoRaio(
 }
 
 /**
- * Consulta de raio para o formulário (aviso em tela, não bloqueia).
+ * Consulta de raio para o formulário (aviso em tela, nêo bloqueia).
  * Exportada como server action para `components/painel/form-atendimento.tsx`.
  */
 export async function verificarRaioDestino(
@@ -109,7 +109,7 @@ const esquemaAtendimento = z.object({
   duracao_prevista_min: z.coerce
     .number()
     .int()
-    .min(15, "A duração precisa ter ao menos 15 minutos."),
+    .min(15, "A duraçêo precisa ter ao menos 15 minutos."),
 });
 
 function lerFormAtendimento(formData: FormData) {
@@ -145,7 +145,7 @@ export async function criarAtendimento(
     .select("id")
     .single();
 
-  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível salvar: ${error.message}` };
 
   await registrarEvento({
     tipo: "atendimento.criado",
@@ -154,7 +154,7 @@ export async function criarAtendimento(
     payload: { data: parsed.data.data, hora: parsed.data.hora_prevista_inicio },
   });
 
-  // Regras automáticas (§7.2): raio + confirmação ao cliente. Nunca bloqueiam.
+  // Regras automáticas (§7.2): raio + confirmaçêo ao cliente. Nunca bloqueiam.
   await registrarAvisoRaio(data.id, parsed.data.cliente_id, parsed.data.endereco_destino);
   await semQuebrar(() => enviarConfirmacaoAgendamento(data.id));
 
@@ -169,7 +169,7 @@ export async function editarAtendimento(
 ): Promise<Estado> {
   await exigirPerfil();
   const id = String(formData.get("id") ?? "");
-  if (!id) return { erro: "Atendimento não identificado." };
+  if (!id) return { erro: "Atendimento nêo identificado." };
 
   const parsed = lerFormAtendimento(formData);
   if (!parsed.success) {
@@ -181,7 +181,7 @@ export async function editarAtendimento(
     .from("atendimento")
     .update(parsed.data)
     .eq("id", id);
-  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível salvar: ${error.message}` };
 
   await registrarEvento({
     tipo: "atendimento.editado",
@@ -235,7 +235,7 @@ export async function mudarStatus(formData: FormData): Promise<void> {
   revalidatePath(`/painel/atendimentos/${id}`);
 }
 
-/** Botão INICIAR da tela de execução. */
+/** Botêo INICIAR da tela de execuçêo. */
 export async function iniciarAtendimento(formData: FormData): Promise<void> {
   await exigirPerfil();
   const id = String(formData.get("id") ?? "");
@@ -260,14 +260,14 @@ export async function iniciarAtendimento(formData: FormData): Promise<void> {
 }
 
 const esquemaFinalizar = z.object({
-  id: z.string().uuid("Atendimento não identificado."),
+  id: z.string().uuid("Atendimento nêo identificado."),
   minutos_espera: z.coerce
     .number({ error: "Informe os minutos de espera." })
     .int("Minutos de espera precisa ser um número inteiro.")
-    .min(0, "Minutos de espera não pode ser negativo."),
+    .min(0, "Minutos de espera nêo pode ser negativo."),
   km_rodados: z.coerce
     .number({ error: "Informe os km rodados." })
-    .min(0, "Km rodados não pode ser negativo."),
+    .min(0, "Km rodados nêo pode ser negativo."),
   nivel_esforco: z.coerce
     .number({ error: "Escolha o nível de esforço." })
     .int()
@@ -312,7 +312,7 @@ export async function finalizarAtendimento(
     .single<Atendimento>();
 
   if (erroLeitura || !atendimento) {
-    return { erro: "Atendimento não encontrado." };
+    return { erro: "Atendimento nêo encontrado." };
   }
 
   const inicio = atendimento.inicio_real ?? new Date().toISOString();
@@ -358,9 +358,9 @@ export async function finalizarAtendimento(
     })
     .eq("id", parsed.data.id);
 
-  if (error) return { erro: `Não foi possível finalizar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível finalizar: ${error.message}` };
 
-  // Débito de horas do pacote: usa a função SQL; se ela ainda não existir,
+  // Débito de horas do pacote: usa a funçêo SQL; se ela ainda nêo existir,
   // cai para o débito manual para que o fluxo nunca trave.
   if (atendimento.pacote_id) {
     const { error: erroRpc } = await supabase.rpc("debitar_horas_pacote", {
@@ -399,7 +399,7 @@ export async function finalizarAtendimento(
   revalidatePath(`/painel/atendimentos/${parsed.data.id}`);
 
   // Relatório automático (§7.2). Falhou? Fica em `concluido` e a gestora copia
-  // o texto à mão — a gestão já foi avisada no Telegram por lib/automacao.
+  // o texto à mêo — a gestêo já foi avisada no Telegram por lib/automacao.
   if (!envioAutomaticoLigado(formData)) {
     return { ok: "Atendimento finalizado. Agora é só enviar o relatório." };
   }
@@ -413,7 +413,7 @@ export async function finalizarAtendimento(
     };
   }
   return {
-    ok: "Atendimento finalizado. O envio automático do relatório não saiu — confira o texto e envie manualmente.",
+    ok: "Atendimento finalizado. O envio automático do relatório nêo saiu — confira o texto e envie manualmente.",
   };
 }
 
@@ -426,7 +426,7 @@ export async function cancelarAtendimento(
   const motivo = String(formData.get("motivo_cancelamento") ?? "").trim();
   const status = String(formData.get("status") ?? "cancelado_cliente");
 
-  if (!id) return { erro: "Atendimento não identificado." };
+  if (!id) return { erro: "Atendimento nêo identificado." };
   if (motivo.length < 3) return { erro: "Descreva o motivo do cancelamento." };
   if (status !== "cancelado_cliente" && status !== "cancelado_operacao") {
     return { erro: "Tipo de cancelamento inválido." };
@@ -472,7 +472,7 @@ export async function cancelarAtendimento(
   }
 
   const { error } = await supabase.from("atendimento").update(patch).eq("id", id);
-  if (error) return { erro: `Não foi possível cancelar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível cancelar: ${error.message}` };
 
   await registrarEvento({
     tipo: "atendimento.cancelado",
@@ -505,10 +505,10 @@ export async function cancelarAtendimento(
             ? "Oi, {nome}! Cancelamento confirmado para {dia} às {hora}. Como foi com menos antecedência do que a política prevê, fica uma taxa de {taxa}. Qualquer dúvida, é só chamar. 💚"
             : "Oi, {nome}! Cancelamento confirmado para {dia} às {hora}, sem nenhuma taxa. Qualquer dúvida, é só chamar. 💚")
         : bruta.template_cancelamento_operacao?.trim() ||
-          "Oi, {nome}! Precisamos cancelar o acompanhamento de {dia} às {hora}. Não há nenhuma cobrança. Já já te chamo para remarcar. 💚";
+          "Oi, {nome}! Precisamos cancelar o acompanhamento de {dia} às {hora}. Nêo há nenhuma cobrança. Já já te chamo para remarcar. 💚";
 
     const texto = renderTemplate(template, vars);
-    // Placeholder sobrando = dado faltando; melhor não mandar nada à família.
+    // Placeholder sobrando = dado faltando; melhor nêo mandar nada à família.
     if (!/\{[a-zA-Z0-9_]+\}/.test(texto)) {
       await semQuebrar(() =>
         enviarAoCliente(a.cliente, texto, "Cancelamento do acompanhamento"),
@@ -534,7 +534,7 @@ export async function salvarRelatorio(
   await exigirPerfil();
   const id = String(formData.get("id") ?? "");
   const texto = String(formData.get("relatorio_texto") ?? "").trim();
-  if (!id) return { erro: "Atendimento não identificado." };
+  if (!id) return { erro: "Atendimento nêo identificado." };
   if (!texto) return { erro: "Escreva o relatório antes de salvar." };
 
   const supabase = await createClient();
@@ -542,7 +542,7 @@ export async function salvarRelatorio(
     .from("atendimento")
     .update({ relatorio_texto: texto })
     .eq("id", id);
-  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível salvar: ${error.message}` };
 
   revalidatePath(`/painel/atendimentos/${id}`);
   return { ok: "Relatório salvo." };
@@ -555,7 +555,7 @@ export async function marcarRelatorioEnviado(
   await exigirPerfil();
   const id = String(formData.get("id") ?? "");
   const texto = String(formData.get("relatorio_texto") ?? "").trim();
-  if (!id) return { erro: "Atendimento não identificado." };
+  if (!id) return { erro: "Atendimento nêo identificado." };
   if (!texto) return { erro: "Escreva o relatório antes de marcar como enviado." };
 
   const supabase = await createClient();
@@ -568,7 +568,7 @@ export async function marcarRelatorioEnviado(
       status: "relatado",
     })
     .eq("id", id);
-  if (error) return { erro: `Não foi possível marcar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível marcar: ${error.message}` };
 
   await registrarEvento({
     tipo: "relatorio.enviado",

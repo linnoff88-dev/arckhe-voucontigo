@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminClient: () => {
-    throw new Error("não deveria criar cliente real neste teste");
+    throw new Error("nêo deveria criar cliente real neste teste");
   },
 }));
 
@@ -20,7 +20,7 @@ const {
 } = await import("./resumos");
 
 describe("resumoDiario", () => {
-  it("não quebra com tudo vazio e traz todas as seções", async () => {
+  it("nêo quebra com tudo vazio e traz todas as seções", async () => {
     const db = criarDbFake({});
     const { texto, contagem } = await resumoDiario(
       db as never,
@@ -31,7 +31,7 @@ describe("resumoDiario", () => {
     expect(texto).not.toContain("NaN");
     expect(texto).not.toContain("undefined");
     expect(texto).toContain("Nenhum atendimento");
-    expect(texto).toContain("Nenhuma aguardando aprovação");
+    expect(texto).toContain("Nenhuma aguardando aprovaçêo");
     expect(texto).toContain("Ninguém esperando atendimento humano");
     expect(contagem).toEqual({
       agenda: 0,
@@ -78,7 +78,7 @@ describe("resumoDiario", () => {
 });
 
 describe("resumoFinanceiroSemanal", () => {
-  it("com semana vazia não divide por zero nem mostra NaN", async () => {
+  it("com semana vazia nêo divide por zero nem mostra NaN", async () => {
     const db = criarDbFake({});
     const { texto, contagem } = await resumoFinanceiroSemanal(
       db as never,

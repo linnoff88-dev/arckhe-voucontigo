@@ -61,7 +61,7 @@ export async function venderPacote(
       nome: string;
     }>();
 
-  if (!plano) return { erro: "Plano não encontrado." };
+  if (!plano) return { erro: "Plano nêo encontrado." };
 
   const { data: pacote, error } = await supabase
     .from("pacote")
@@ -77,7 +77,7 @@ export async function venderPacote(
     .select("id")
     .single();
 
-  if (error) return { erro: `Não foi possível vender: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível vender: ${error.message}` };
 
   if (formData.get("gerar_cobranca") === "on") {
     await supabase.from("pagamento").insert({
@@ -145,7 +145,7 @@ export async function criarCobranca(
     .select("id")
     .single();
 
-  if (error) return { erro: `Não foi possível criar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível criar: ${error.message}` };
 
   await registrarEvento({
     tipo: "cobranca.criada",
@@ -221,7 +221,7 @@ export async function converterLeadEmCliente(
 ): Promise<Estado> {
   await exigirPerfil();
   const id = String(formData.get("id") ?? "");
-  if (!id) return { erro: "Lead não identificado." };
+  if (!id) return { erro: "Lead nêo identificado." };
 
   const supabase = await createClient();
   const { data: lead } = await supabase
@@ -237,7 +237,7 @@ export async function converterLeadEmCliente(
       cliente_id: string | null;
     }>();
 
-  if (!lead) return { erro: "Lead não encontrado." };
+  if (!lead) return { erro: "Lead nêo encontrado." };
   if (lead.cliente_id) return { erro: "Este lead já virou cliente." };
 
   const { data: existente } = await supabase
@@ -259,7 +259,7 @@ export async function converterLeadEmCliente(
       })
       .select("id")
       .single();
-    if (error) return { erro: `Não foi possível converter: ${error.message}` };
+    if (error) return { erro: `Nêo foi possível converter: ${error.message}` };
     clienteId = novo.id;
   }
 
@@ -280,7 +280,7 @@ export async function converterLeadEmCliente(
 }
 
 /* -------------------------------------------------------------------------- */
-/* Configuração (só gestora)                                                   */
+/* Configuraçêo (só gestora)                                                   */
 /* -------------------------------------------------------------------------- */
 
 export async function salvarConfiguracao(
@@ -304,7 +304,7 @@ export async function salvarConfiguracao(
     .from("configuracao")
     .upsert(linhas, { onConflict: "chave" });
 
-  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível salvar: ${error.message}` };
 
   revalidatePath("/painel/configuracoes");
   return { ok: "Configurações salvas." };
@@ -344,7 +344,7 @@ export async function salvarAcompanhante(
     ? await supabase.from("acompanhante").update(parsed.data).eq("id", id)
     : await supabase.from("acompanhante").insert(parsed.data);
 
-  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  if (error) return { erro: `Nêo foi possível salvar: ${error.message}` };
 
   revalidatePath("/painel/configuracoes");
   return { ok: id ? "Acompanhante atualizada." : "Acompanhante cadastrada." };
