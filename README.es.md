@@ -10,7 +10,7 @@ El sistema saca el negocio de la libreta y del WhatsApp desorganizado **sin quit
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/voucontigo/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 Plan de implementación completo (v1, v2 con lo que quedó ✅/⚠️, v3, modelo de datos, plantillas): [PLANO.md](PLANO.md).
 
@@ -63,7 +63,7 @@ Plan de implementación completo (v1, v2 con lo que quedó ✅/⚠️, v3, model
 Requisitos previos: Node 20+, npm y Docker (para Supabase local). El flujo de la v1 no cambió.
 
 ```bash
-git clone https://github.com/inematds/voucontigo.git
+git clone https://github.com/linnoff88-dev/voucontigo.git
 cd voucontigo
 npm install
 
@@ -127,7 +127,7 @@ Vacío = desactivado, no = error: sin `ASAAS_API_KEY` no hay PIX automático, si
 
 ## Iniciar Evolution API en la VPS
 
-Evolution se ejecuta junto a la app, en la misma red Docker (`inemadlp_default`), y conversa con WhatsApp mediante un **número común leído por QR** — sin verificación de Meta ni plantillas aprobadas.
+Evolution se ejecuta junto a la app, en la misma red Docker (`ARCKHÉdlp_default`), y conversa con WhatsApp mediante un **número común leído por QR** — sin verificación de Meta ni plantillas aprobadas.
 
 **1. Configurar e iniciar**
 
@@ -142,7 +142,7 @@ Usa siempre `-p voucontigo` (o ejecútalo desde un directorio llamado `voucontig
 
 **2. Crear la instancia y leer el QR**
 
-Abre `https://evolution.inema.club/manager` e inicia sesión con `EVOLUTION_API_KEY`. Crea la instancia con el nombre **`voucontigo`** (el mismo valor de `EVOLUTION_INSTANCE`), solicita el código QR y escanéalo con el **celular del número de Vou Contigo** (WhatsApp → Dispositivos vinculados). La sesión queda en el volumen `evolution_instances` y persiste tras reinicios.
+Abre `https://evolution.ARCKHÉ AI/manager` e inicia sesión con `EVOLUTION_API_KEY`. Crea la instancia con el nombre **`voucontigo`** (el mismo valor de `EVOLUTION_INSTANCE`), solicita el código QR y escanéalo con el **celular del número de Vou Contigo** (WhatsApp → Dispositivos vinculados). La sesión queda en el volumen `evolution_instances` y persiste tras reinicios.
 
 **3. Configurar el webhook de la instancia**
 
@@ -150,7 +150,7 @@ Abre `https://evolution.inema.club/manager` e inicia sesión con `EVOLUTION_API_
 
 | Campo | Valor |
 |---|---|
-| URL | `https://voucontigo.inema.club/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>` |
+| URL | `https://voucontigo.ARCKHÉ AI/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>` |
 | Eventos | `MESSAGES_UPSERT` e `MESSAGES_UPDATE` |
 | `webhook_by_events` | **false** (todos los eventos en la misma URL) |
 | `webhook_base64` | **false** (no queremos medios en base64) |
@@ -170,7 +170,7 @@ WHATSAPP_WEBHOOK_TOKEN=<o mesmo da URL do webhook>
 ## Asaas (cobro por PIX)
 
 1. Crea la cuenta y empieza en **sandbox** (`https://sandbox.asaas.com`): genera la API key y colócala en `ASAAS_API_KEY`, con `ASAAS_BASE_URL=https://sandbox.asaas.com/api/v3`.
-2. Registra el webhook apuntando a `https://voucontigo.inema.club/api/asaas/webhook`, con un **token de autenticación** — Asaas lo envía en el header **`asaas-access-token`**, y la ruta lo compara con `ASAAS_WEBHOOK_TOKEN` (401 si no coincide).
+2. Registra el webhook apuntando a `https://voucontigo.ARCKHÉ AI/api/asaas/webhook`, con un **token de autenticación** — Asaas lo envía en el header **`asaas-access-token`**, y la ruta lo compara con `ASAAS_WEBHOOK_TOKEN` (401 si no coincide).
 3. Eventos relevantes: `PAYMENT_RECEIVED` / `PAYMENT_CONFIRMED` (marca como pagado) y `PAYMENT_DELETED` / `PAYMENT_REFUNDED` (revierte el cambio). La ruta siempre responde 200 si está autenticada — Asaas bloquea la cola ante cualquier respuesta que no sea 2xx — y elimina duplicados mediante `webhook_processado`.
 4. Solo después de completar un cobro de punta a punta en sandbox, cambia a producción: `ASAAS_BASE_URL=https://api.asaas.com/v3` y la clave de producción (la config `asaas_ambiente` registra qué entorno está en uso).
 
@@ -205,7 +205,7 @@ git push
 docker compose -p voucontigo -f docker-compose.vps.yml --env-file .env up -d --build
 ```
 
-- Caddy del host se encarga de TLS y del proxy: añade `deploy/Caddyfile.snippet` al Caddyfile (`voucontigo.inema.club` → `voucontigo-app-1:3000`, `evolution.inema.club` → `voucontigo-evolution-1:8080`).
+- Caddy del host se encarga de TLS y del proxy: añade `deploy/Caddyfile.snippet` al Caddyfile (`voucontigo.ARCKHÉ AI` → `voucontigo-app-1:3000`, `evolution.ARCKHÉ AI` → `voucontigo-evolution-1:8080`).
 - Las variables `NEXT_PUBLIC_*` se incluyen como **build args** (quedan incorporadas en el bundle); las demás vienen de `.env` en tiempo de ejecución.
 - Los jobs pasan a ser cron del sistema: copia `deploy/vps-cron.example` a `/etc/cron.d/voucontigo`, cambia `CRON_SECRET` y el dominio. Usa `CRON_TZ=America/Sao_Paulo` y ejecuta recordatorios a las `07:00`, renovaciones a las `06:30` y el recordatorio de 2h **cada hora**.
 

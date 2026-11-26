@@ -134,18 +134,18 @@ Evento (auditoria / linha do tempo)
 
 ## 5. Stack técnica
 
-Escolhida para bater com o ecossistema já usado nos projetos INEMA (Next.js na Vercel, Supabase), o que reduz custo de manutençêo.
+Escolhida para bater com o ecossistema já usado nos projetos ARCKHÉ (Next.js na Vercel, Supabase), o que reduz custo de manutençêo.
 
 | Camada | Escolha | Por quê |
 |---|---|---|
-| Web (landing, painel, portal) | **Next.js 15 (App Router) + TypeScript + Tailwind** | Mesmo padrêo do portal inema.club; deploy automático por git → Vercel |
-| Banco, auth, storage | **Supabase** (Postgres + RLS + Auth + Storage) | Já usado nas áreas logadas inema.pro; RLS resolve multi-papel; Storage para fotos consentidas |
+| Web (landing, painel, portal) | **Next.js 15 (App Router) + TypeScript + Tailwind** | Mesmo padrêo do portal ARCKHÉ AI; deploy automático por git → Vercel |
+| Banco, auth, storage | **Supabase** (Postgres + RLS + Auth + Storage) | Já usado nas áreas logadas ARCKHÉ.pro; RLS resolve multi-papel; Storage para fotos consentidas |
 | Jobs agendados (lembretes, renovações) | **Vercel Cron** (`vercel.json`) ou **cron do sistema na VPS** (`deploy/vps-cron.example`) chamando as rotas `/api/cron/*` | Sem infra própria; na VPS o cron horário nêo depende de plano pago |
 | Bot Telegram (gestêo) | **grammY** rodando em rota Next.js (webhook) | Grátis, simples, ótimo para notificar e comandar |
 | WhatsApp | v1: **WhatsApp Business app** (manual, com templates copiáveis) · v2: **Evolution API** self-hosted (ver decisêo §7.1; Meta Cloud API mantida como alternativa por env) | Número comum via QR, sem templates aprovados, custo zero por mensagem |
 | Cobrança | v1: PIX manual (chave + comprovante) · v2: **Asaas** (PIX + boleto + cartêo, webhook) | Asaas é o mais simples para MEI/pequeno no Brasil |
 | Hospedagem | **Vercel** (deploy via `git push`, regra da casa) | — |
-| Repositório | `inematds/voucontigo` (nome = pasta local) | Regra da casa |
+| Repositório | `linnoff88-dev/voucontigo` (nome = pasta local) | Regra da casa |
 
 **Identidade visual (do logo):** verde-oliva `#636751`, marrom `#7a583f`, bege `#ddcdb4`, bege-claro `#ccb99f`, creme de fundo `#fef9f3`. Tipografia serifada humanista no nome, sans espaçada nos subtítulos. Tom: acolhedor, sem estética hospitalar.
 
@@ -332,10 +332,10 @@ O código das duas versões está pronto. O que falta é **ligar as contas exter
    - `${NEXT_PUBLIC_SITE_URL}/login/callback` (painel da equipe)
    Depois criar a conta da gestora e promovê-la (`update public.perfil set papel = 'gestora' ...`).
 2. **Bot de Telegram** — `@BotFather` → token; criar o grupo privado da gestêo, pegar o `chat_id`, rodar `npx tsx scripts/telegram-set-webhook.ts`.
-3. **Evolution API na VPS** — subir `docker-compose.evolution.yml`, abrir `https://evolution.inema.club/manager`, criar a instância `voucontigo`, **ler o QR com o celular do número do Vou Contigo** e cadastrar o webhook `https://voucontigo.inema.club/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>` com `MESSAGES_UPSERT` + `MESSAGES_UPDATE`, `webhook_by_events=false`, `webhook_base64=false`.
+3. **Evolution API na VPS** — subir `docker-compose.evolution.yml`, abrir `https://evolution.ARCKHÉ AI/manager`, criar a instância `voucontigo`, **ler o QR com o celular do número do Vou Contigo** e cadastrar o webhook `https://voucontigo.ARCKHÉ AI/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>` com `MESSAGES_UPSERT` + `MESSAGES_UPDATE`, `webhook_by_events=false`, `webhook_base64=false`.
 4. **Asaas** — começar em **sandbox** (`ASAAS_BASE_URL=https://sandbox.asaas.com/api/v3`), testar uma cobrança PIX de ponta a ponta com o webhook (header `asaas-access-token`), e **só entêo** trocar `ASAAS_API_KEY` e `ASAAS_BASE_URL` para produçêo (a config `asaas_ambiente` existe no catálogo e serve como registro do ambiente em uso).
 5. **Resend** (opcional, mas recomendado) — verificar o domínio do `EMAIL_FROM`; sem `RESEND_API_KEY` o e-mail simplesmente nêo sai (modo Fake) e tudo vai só por WhatsApp.
-6. **DNS** — apontar `voucontigo.inema.club` (app) e `evolution.inema.club` (Evolution) para a VPS e acrescentar o trecho de `deploy/Caddyfile.snippet`. Instalar `deploy/vps-cron.example` em `/etc/cron.d/` (na VPS o cron é do sistema; na Vercel o cron horário exigiria plano Pro).
+6. **DNS** — apontar `voucontigo.ARCKHÉ AI` (app) e `evolution.ARCKHÉ AI` (Evolution) para a VPS e acrescentar o trecho de `deploy/Caddyfile.snippet`. Instalar `deploy/vps-cron.example` em `/etc/cron.d/` (na VPS o cron é do sistema; na Vercel o cron horário exigiria plano Pro).
 
 **B. Regras de negócio que só a fundadora decide** (painel → Configurações; defaults em `supabase/seed.sql`)
 

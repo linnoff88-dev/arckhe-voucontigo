@@ -2,7 +2,7 @@
 # Uso: docker compose -f docker-compose.evolution.yml --env-file .env.evolution up -d
 # Depois: abrir https://evolution.<dominio>/manager, criar a instância "voucontigo", ler o QR com o
 # celular do número do Vou Contigo e configurar o webhook:
-#   URL: https://voucontigo.inema.club/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>
+#   URL: https://voucontigo.ARCKHÉ AI/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>
 #   Eventos: MESSAGES_UPSERT, MESSAGES_UPDATE  (webhook_by_events = false, webhook_base64 = false)
 # Memória: ~350 MB (evolution) + ~60 MB (postgres). Cabe na VPS Tiza ao lado do app.
 services:
@@ -10,7 +10,7 @@ services:
     image: atendai/evolution-api:v2.2.3
     restart: unless-stopped
     environment:
-      SERVER_URL: ${EVOLUTION_SERVER_URL:-https://evolution.inema.club}
+      SERVER_URL: ${EVOLUTION_SERVER_URL:-https://evolution.ARCKHÉ AI}
       AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:?defina EVOLUTION_API_KEY}
       DATABASE_ENABLED: "true"
       DATABASE_PROVIDER: postgresql
@@ -60,4 +60,4 @@ volumes:
 networks:
   web:
     external: true
-    name: inemadlp_default
+    name: ARCKHÉdlp_default
