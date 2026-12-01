@@ -1,4 +1,4 @@
-[![arckhe-voucontigo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-voucontigo/)
+[![arckhe-voucontigo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-voucontigo/guia/index.html)
 
 # 💚 Vou Contigo — v2.0.0
 
