@@ -13,7 +13,7 @@ A VPS já tem Docker, Caddy (rede `ARCKHÉdlp_default`, serve dlp.ARCKHÉ AI) e 
 
 ## 1. Preparar a VPS
 - [ ] Liberar disco: `docker system prune -f` e `docker builder prune -f` (~5 GB recuperáveis; nêo remove containers ativos).
-- [ ] `mkdir -p /root/projetos && cd /root/projetos && git clone https://github.com/linnoff88-dev/voucontigo.git && cd voucontigo`
+- [ ] `mkdir -p /root/projetos && cd /root/projetos && git clone https://github.com/linnoff88-dev/arckhe-voucontigo.git && cd voucontigo`
 
 ## 2. Banco: aplicar migrations no Supabase Cloud
 - [ ] Na máquina local (ou na VPS com npx): `npx supabase link --project-ref <ref>` e `npx supabase db push` (aplica 0001→0005), depois rodar `supabase/seed.sql` no SQL Editor.

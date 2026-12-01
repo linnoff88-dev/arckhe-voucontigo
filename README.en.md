@@ -10,7 +10,7 @@ The system moves the business out of notebooks and scattered WhatsApp chats **wi
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-voucontigo/guia/en/**
 
 Complete implementation plan (v1, v2 with what’s ✅/⚠️, v3, data model, templates): [PLANO.md](PLANO.md).
 
@@ -63,7 +63,7 @@ Complete implementation plan (v1, v2 with what’s ✅/⚠️, v3, data model, t
 Prerequisites: Node 20+, npm, and Docker (for local Supabase). The v1 workflow hasn’t changed.
 
 ```bash
-git clone https://github.com/linnoff88-dev/voucontigo.git
+git clone https://github.com/linnoff88-dev/arckhe-voucontigo.git
 cd voucontigo
 npm install
 

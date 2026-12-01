@@ -10,7 +10,7 @@ El sistema saca el negocio de la libreta y del WhatsApp desorganizado **sin quit
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-voucontigo/guia/es/**
 
 Plan de implementación completo (v1, v2 con lo que quedó ✅/⚠️, v3, modelo de datos, plantillas): [PLANO.md](PLANO.md).
 
@@ -63,7 +63,7 @@ Plan de implementación completo (v1, v2 con lo que quedó ✅/⚠️, v3, model
 Requisitos previos: Node 20+, npm y Docker (para Supabase local). El flujo de la v1 no cambió.
 
 ```bash
-git clone https://github.com/linnoff88-dev/voucontigo.git
+git clone https://github.com/linnoff88-dev/arckhe-voucontigo.git
 cd voucontigo
 npm install
 
