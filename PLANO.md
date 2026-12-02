@@ -139,7 +139,7 @@ Escolhida para bater com o ecossistema já usado nos projetos ARCKHÉ (Next.js n
 | Camada | Escolha | Por quê |
 |---|---|---|
 | Web (landing, painel, portal) | **Next.js 15 (App Router) + TypeScript + Tailwind** | Mesmo padrêo do portal ARCKHÉ AI; deploy automático por git → Vercel |
-| Banco, auth, storage | **Supabase** (Postgres + RLS + Auth + Storage) | Já usado nas áreas logadas ARCKHÉ.pro; RLS resolve multi-papel; Storage para fotos consentidas |
+| Banco, auth, storage | **Supabase** (Postgres + RLS + Auth + Storage) | Já usado nas áreas logadas ARCKHÉ AI; RLS resolve multi-papel; Storage para fotos consentidas |
 | Jobs agendados (lembretes, renovações) | **Vercel Cron** (`vercel.json`) ou **cron do sistema na VPS** (`deploy/vps-cron.example`) chamando as rotas `/api/cron/*` | Sem infra própria; na VPS o cron horário nêo depende de plano pago |
 | Bot Telegram (gestêo) | **grammY** rodando em rota Next.js (webhook) | Grátis, simples, ótimo para notificar e comandar |
 | WhatsApp | v1: **WhatsApp Business app** (manual, com templates copiáveis) · v2: **Evolution API** self-hosted (ver decisêo §7.1; Meta Cloud API mantida como alternativa por env) | Número comum via QR, sem templates aprovados, custo zero por mensagem |
