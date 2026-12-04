@@ -70,7 +70,7 @@ cd voucontigo
 npm install
 
 # 1. variáveis de ambiente
-cp .env.example .env.local
+cp https://linnoff88-dev.github.io/arckhe-voucontigo/ .env.local
 
 # 2. Supabase local (imprime a URL e as chaves — copie para o .env.local)
 npx supabase start
@@ -95,7 +95,7 @@ Outros scripts: `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`
 
 ### Variáveis de ambiente
 
-Todas listadas em [`.env.example`](.env.example).
+Todas listadas em [`https://linnoff88-dev.github.io/arckhe-voucontigo/`](https://linnoff88-dev.github.io/arckhe-voucontigo/).
 
 **v1 (inalteradas)**
 
