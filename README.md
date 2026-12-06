@@ -1,4 +1,4 @@
-[![arckhe-voucontigo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-voucontigo/)
+[![arckhe-voucontigo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-voucontigo/guia/)
 
 # 💚 Vou Contigo — v2.0.0
 
@@ -70,7 +70,7 @@ cd voucontigo
 npm install
 
 # 1. variáveis de ambiente
-cp https://linnoff88-dev.github.io/arckhe-voucontigo/ .env.local
+cp https://linnoff88-dev.github.io/arckhe-voucontigo/guia/ .env.local
 
 # 2. Supabase local (imprime a URL e as chaves — copie para o .env.local)
 npx supabase start
@@ -95,7 +95,7 @@ Outros scripts: `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`
 
 ### Variáveis de ambiente
 
-Todas listadas em [`https://linnoff88-dev.github.io/arckhe-voucontigo/`](https://linnoff88-dev.github.io/arckhe-voucontigo/).
+Todas listadas em [`https://linnoff88-dev.github.io/arckhe-voucontigo/guia/](https://linnoff88-dev.github.io/arckhe-voucontigo/guia/).
 
 **v1 (inalteradas)**
 
@@ -144,7 +144,7 @@ Use sempre `-p voucontigo` (ou rode de um diretório chamado `voucontigo`): o `d
 
 **2. Criar a instância e ler o QR**
 
-Abra `https://evolution.https://linnoff88-dev.github.io/arckhe-voucontigo/manager` e entre com a `EVOLUTION_API_KEY`. Crie a instância com o nome **`voucontigo`** (o mesmo valor de `EVOLUTION_INSTANCE`), peça o QR Code e leia com o **celular do número do Vou Contigo** (WhatsApp → Aparelhos conectados). A sessão fica no volume `evolution_instances` e sobrevive a reinícios.
+Abra `https://linnoff88-dev.github.io/arckhe-voucontigo/manager/ e entre com a `EVOLUTION_API_KEY`. Crie a instância com o nome **`voucontigo`** (o mesmo valor de `EVOLUTION_INSTANCE`), peça o QR Code e leia com o **celular do número do Vou Contigo** (WhatsApp → Aparelhos conectados). A sessão fica no volume `evolution_instances` e sobrevive a reinícios.
 
 **3. Configurar o webhook da instância**
 
@@ -152,7 +152,7 @@ Abra `https://evolution.https://linnoff88-dev.github.io/arckhe-voucontigo/manage
 
 | Campo | Valor |
 |---|---|
-| URL | `https://voucontigo.https://linnoff88-dev.github.io/arckhe-voucontigo/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN>` |
+| URL | `https://linnoff88-dev.github.io/arckhe-voucontigo/api/whatsapp?token=<WHATSAPP_WEBHOOK_TOKEN/>` |
 | Eventos | `MESSAGES_UPSERT` e `MESSAGES_UPDATE` |
 | `webhook_by_events` | **false** (todos os eventos na mesma URL) |
 | `webhook_base64` | **false** (não queremos mídia em base64) |
@@ -172,7 +172,7 @@ WHATSAPP_WEBHOOK_TOKEN=<o mesmo da URL do webhook>
 ## Asaas (cobrança PIX)
 
 1. Crie a conta e comece em **sandbox** (`https://sandbox.asaas.com`): gere a API key e ponha em `ASAAS_API_KEY`, com `ASAAS_BASE_URL=https://sandbox.asaas.com/api/v3`.
-2. Cadastre o webhook apontando para `https://voucontigo.https://linnoff88-dev.github.io/arckhe-voucontigo/api/asaas/webhook`, com um **token de autenticação** — o Asaas o envia no header **`asaas-access-token`**, e a rota compara com `ASAAS_WEBHOOK_TOKEN` (401 se não bater).
+2. Cadastre o webhook apontando para `https://linnoff88-dev.github.io/arckhe-voucontigo/api/asaas/webhook/, com um **token de autenticação** — o Asaas o envia no header **`asaas-access-token`**, e a rota compara com `ASAAS_WEBHOOK_TOKEN` (401 se não bater).
 3. Eventos que importam: `PAYMENT_RECEIVED` / `PAYMENT_CONFIRMED` (marca pago) e `PAYMENT_DELETED` / `PAYMENT_REFUNDED` (desfaz). A rota responde 200 sempre que autenticada — o Asaas trava a fila em qualquer resposta não-2xx — e deduplica por `webhook_processado`.
 4. Só depois de uma cobrança de ponta a ponta no sandbox troque para produção: `ASAAS_BASE_URL=https://api.asaas.com/v3` e a chave de produção (a config `asaas_ambiente` registra qual ambiente está em uso).
 
@@ -207,7 +207,7 @@ git push
 docker compose -p voucontigo -f docker-compose.vps.yml --env-file .env up -d --build
 ```
 
-- O Caddy do host faz TLS e proxy: acrescente `deploy/Caddyfile.snippet` ao Caddyfile (`voucontigo.https://linnoff88-dev.github.io/arckhe-voucontigo` → `voucontigo-app-1:3000`, `evolution.https://linnoff88-dev.github.io/arckhe-voucontigo` → `voucontigo-evolution-1:8080`).
+- O Caddy do host faz TLS e proxy: acrescente `deploy/Caddyfile.snippet` ao Caddyfile (`voucontigo.https://linnoff88-dev.github.io/arckhe-voucontigo/guia/ → `voucontigo-app-1:3000`, `evolution.https://linnoff88-dev.github.io/arckhe-voucontigo/guia/ → `voucontigo-evolution-1:8080`).
 - As variáveis `NEXT_PUBLIC_*` entram como **build args** (ficam embutidas no bundle), as demais vêm do `.env` em runtime.
 - Os jobs viram cron do sistema: copie `deploy/vps-cron.example` para `/etc/cron.d/voucontigo`, troque o `CRON_SECRET` e o domínio. Ele usa `CRON_TZ=America/Sao_Paulo` e roda `07:00` lembretes, `06:30` renovações e **de hora em hora** o lembrete de 2h.
 
