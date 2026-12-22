@@ -277,3 +277,11 @@ Antes disso, as lacunas conhecidas da v2 (§7.2 do PLANO): OTP por WhatsApp no p
 ---
 
 Documentos: [PLANO.md](PLANO.md) · [docs/conversa-original.md](docs/conversa-original.md)
+
+## Na mesma família (N9)
+
+Outros projetos do núcleo **N9** — Verticais de negócio / atendimento (atende-*, reserva-*):
+
+- [visagismo-b](https://linnoff88-dev.github.io/arckhe-visagismo-b/guia/)
+- [alerta-conserta-motor](https://linnoff88-dev.github.io/arckhe-alerta-conserta-motor/guia/)
+- [atende-leads](https://linnoff88-dev.github.io/arckhe-atende-leads/guia/)
